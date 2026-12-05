@@ -1,4 +1,4 @@
-# core-skills
+# reasoning-skills
 
 Independent, platform-agnostic skills for clear, evidence-based work with AI agents. Each works on its own; none requires a particular model, subagent, or orchestration engine.
 
@@ -20,7 +20,7 @@ Independent, platform-agnostic skills for clear, evidence-based work with AI age
 Claude Code:
 
 ```text
-/plugin install core-skills --marketplace bassemZohdy/core-skills
+/plugin install reasoning-skills --marketplace bassemZohdy/core-skills
 ```
 
 Codex:
@@ -35,7 +35,7 @@ Cursor, GitHub Copilot (VS Code and Copilot CLI), Google Antigravity, OpenClaw, 
 
 ## Use
 
-- Claude Code: plugin skills are namespaced, for example `/core-skills:plan`. Skills also load automatically when a task matches their description.
+- Claude Code: plugin skills are namespaced, for example `/reasoning-skills:plan`. Skills also load automatically when a task matches their description.
 - Codex: mention a skill with `$`, for example `$plan`, or use `/skills`.
 
 ## Layout

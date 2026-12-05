@@ -1,5 +1,5 @@
 {
-  "name": "core-skills",
+  "name": "reasoning-skills",
   "version": "0.1.0",
   "description": "Portable, independent skills for defining, researching, analyzing, evaluating, reviewing, validating, planning, and investigating.",
   "author": {
@@ -18,7 +18,7 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Core Skills",
+    "displayName": "Reasoning Skills",
     "shortDescription": "Reasoning and quality skills",
     "longDescription": "Independent, portable instruction skills: Define, Research, Analyze, Evaluate, Review, Validate, Plan, and Investigate. Each skill focuses on a distinct reasoning or quality task, scopes its evidence and conclusions, and can run without a particular model, vendor, orchestration system, or peer skill. The package contains no MCP server, app connection, executable tool, remote service, or background automation. Results depend on host tools, available evidence, and the user's task.",
     "developerName": "Bassem Zohdy",

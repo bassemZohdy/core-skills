@@ -1,6 +1,6 @@
 # Release checklist
 
-- [x] Create a single repository and plugin identity: `core-skills`.
+- [x] Create a single repository and plugin identity. The plugin identity is `reasoning-skills` (renamed from `core-skills` after the Claude directory refused that name); the repository stays `core-skills`.
 - [x] Preserve the reviewed `define`, `review`, and `validate` definitions from `ai-skills`.
 - [x] Scaffold the other five skills.
 - [x] Replace five initial placeholders with their existing upstream implementations from merged PRs #21–#24.

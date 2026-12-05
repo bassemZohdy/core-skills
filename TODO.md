@@ -265,6 +265,8 @@ Do the baseline run (T11–T12) **before** the content rewrites in the next sect
 | D4 | Keep the generic names, or prefix them? | Keep; the plugin namespace covers Claude Code. Document the collisions (T09) and discourage the copy install. |
 | D5 | Submit to the Claude and Codex directories? This decides whether the icon and listing work in T30a is needed. | Defer until the evals show a positive delta. **Decided 2026-11-11: defer.** |
 
+Note (2026-12-05): the Claude directory refused the plugin name `core-skills` with "Name is too close to another name" (checked at commit 8312153). The plugin and marketplace identity was renamed to `reasoning-skills` (display name `Reasoning Skills`); the GitHub repository stays `bassemZohdy/core-skills`. The resubmission is not recorded here yet.
+
 ## Suggested order
 
 1. P0: T01–T05 (small, mostly text).
