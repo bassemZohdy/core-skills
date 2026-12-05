@@ -267,6 +267,8 @@ Do the baseline run (T11–T12) **before** the content rewrites in the next sect
 
 Note (2026-12-05): the Claude directory refused the plugin name `core-skills` with "Name is too close to another name" (checked at commit 8312153). The plugin and marketplace identity was renamed to `reasoning-skills` (display name `Reasoning Skills`); the GitHub repository stays `bassemZohdy/core-skills`. The resubmission is not recorded here yet.
 
+Note (2026-12-05, supersedes D2): the Claude manifest now pins `version` `0.1.0`, matching the Codex and Antigravity manifests, to force a fresh directory scan after the rename. `claude plugin validate` no longer warns about a missing version; a pinned version blocks Claude Code updates until it is bumped.
+
 ## Suggested order
 
 1. P0: T01–T05 (small, mostly text).

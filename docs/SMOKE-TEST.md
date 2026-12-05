@@ -10,7 +10,7 @@ claude plugin install reasoning-skills@reasoning-skills
 claude plugin list
 ```
 
-Expect: the plugin is `enabled`, and eight `skills/<name>/SKILL.md` files exist under `<config>/plugins/cache/reasoning-skills/reasoning-skills/<version>/`. With no `version` in the manifest, the version shown is the source commit's short SHA. To see the registered names in a session, run `claude -p --plugin-dir ./plugin --output-format stream-json --verbose --max-turns 1 "ok"` and read the `skills` list in the `init` event: eight `reasoning-skills:<name>` entries and no bare `plan` or `review`.
+Expect: the plugin is `enabled`, and eight `skills/<name>/SKILL.md` files exist under `<config>/plugins/cache/reasoning-skills/reasoning-skills/<version>/`. The Claude manifest pins `0.1.0`, so that is the version shown (before 2026-12-05 it had none and showed the source commit's short SHA). To see the registered names in a session, run `claude -p --plugin-dir ./plugin --output-format stream-json --verbose --max-turns 1 "ok"` and read the `skills` list in the `init` event: eight `reasoning-skills:<name>` entries and no bare `plan` or `review`.
 
 ## Codex
 
