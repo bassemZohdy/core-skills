@@ -1,11 +1,11 @@
 {
-  "name": "core-skills",
+  "name": "reasoning-skills",
   "interface": {
-    "displayName": "Core Skills"
+    "displayName": "Reasoning Skills"
   },
   "plugins": [
     {
-      "name": "core-skills",
+      "name": "reasoning-skills",
       "source": {
         "source": "local",
         "path": "./plugin"

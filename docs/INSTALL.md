@@ -1,4 +1,4 @@
-# Install Core Skills
+# Install Reasoning Skills
 
 One source of skill definitions at `plugin/skills/`, packaged for both Claude and Codex. Do not copy the definitions into separate platform folders.
 
@@ -9,12 +9,12 @@ One source of skill definitions at `plugin/skills/`, packaged for both Claude an
 Install from the GitHub marketplace, either in one step or in two:
 
 ```text
-/plugin install core-skills --marketplace bassemZohdy/core-skills
+/plugin install reasoning-skills --marketplace bassemZohdy/core-skills
 ```
 
 ```text
 /plugin marketplace add bassemZohdy/core-skills
-/plugin install core-skills@core-skills
+/plugin install reasoning-skills@reasoning-skills
 ```
 
 To try a local clone without installing:
@@ -23,9 +23,9 @@ To try a local clone without installing:
 claude --plugin-dir ./plugin
 ```
 
-After editing a skill, run `/reload-plugins` in the session. Then inspect the skill list and run one targeted prompt per skill. Plugin skills are invoked as `/core-skills:<skill>`.
+After editing a skill, run `/reload-plugins` in the session. Then inspect the skill list and run one targeted prompt per skill. Plugin skills are invoked as `/reasoning-skills:<skill>`.
 
-> **Submitted to the Claude directory 2026-11-22** (claude.ai/directory/manage, Plugin bundle from `plugin/` on `main`, auto-publish on). The name `core-skills` is held for reviewer checks because it resembles other listings; the plugin is not listed and approval is not guaranteed.
+> **Submitted to the Claude directory 2026-11-22** under the name `core-skills` (claude.ai/directory/manage, Plugin bundle from `plugin/` on `main`, auto-publish on). The directory refused that name ("Name is too close to another name"), so the plugin was renamed to `reasoning-skills` (display name `Reasoning Skills`). The plugin is not listed and approval is not guaranteed.
 
 ## Codex / ChatGPT plugin-capable environments
 
@@ -33,7 +33,7 @@ After editing a skill, run `/reload-plugins` in the session. Then inspect the sk
 
 ```text
 codex plugin marketplace add bassemZohdy/core-skills
-codex plugin add core-skills@core-skills
+codex plugin add reasoning-skills@reasoning-skills
 ```
 
 Or run `codex` and open `/plugins` to browse and install. The Codex plugin manifest is at `plugin/.codex-plugin/plugin.json` and references `./skills/`; the repository marketplace file is `.agents/plugins/marketplace.json`. Mention a skill with `$<skill>` or use `/skills`.
@@ -52,7 +52,7 @@ These clients read the Agent Plugins 1.0 manifest `plugin/plugin.json` (skills f
 
 ```text
 copilot plugin marketplace add bassemZohdy/core-skills
-copilot plugin install core-skills@core-skills
+copilot plugin install reasoning-skills@reasoning-skills
 ```
 
 In VS Code, run **Chat: Install Plugin from Source** with `https://github.com/bassemZohdy/core-skills`, or add the marketplace in the Agent Customizations editor.
@@ -77,8 +77,8 @@ agy plugin install ./core-skills/plugin
 > **Not tested.** Written from docs.openclaw.ai/plugins/bundles (read 2026-11-22). OpenClaw detects the Claude, Codex, Cursor and Agent Plugins formats as bundles and maps their skills; it reads Claude marketplaces from a git or GitHub source.
 
 ```text
-openclaw plugins install core-skills --marketplace bassemZohdy/core-skills
-openclaw plugins inspect core-skills
+openclaw plugins install reasoning-skills --marketplace bassemZohdy/core-skills
+openclaw plugins inspect reasoning-skills
 ```
 
 ## Gemini CLI
@@ -129,7 +129,7 @@ Copy the skill directories to a user-level skills directory:
 cp -r plugin/skills/* ~/.agents/skills/
 ```
 
-Prefer the plugin install on Claude Code. Plugin skills are registered only under the namespace (`/core-skills:plan`, `/core-skills:review`, and so on); with the plugin loaded, no bare `plan` or `review` entry is added (checked 2026-11-11 on Claude Code 2.1.322 by listing the session's slash commands). A user-level copy is different: a copy of `plan` and `review` in `~/.claude/skills/` registers the bare names `plan` and `review`, and if the plugin is also installed both sets appear. Claude Code's docs say a personal skill replaces a built-in command of the same name but not its aliases; whether the built-in `/plan` or `/review` is shadowed in an interactive session was not tested here. Codex does not merge skills with duplicate names; both can appear in its selector.
+Prefer the plugin install on Claude Code. Plugin skills are registered only under the namespace (`/reasoning-skills:plan`, `/reasoning-skills:review`, and so on); with the plugin loaded, no bare `plan` or `review` entry is added (checked 2026-11-11 on Claude Code 2.1.322 by listing the session's slash commands). A user-level copy is different: a copy of `plan` and `review` in `~/.claude/skills/` registers the bare names `plan` and `review`, and if the plugin is also installed both sets appear. Claude Code's docs say a personal skill replaces a built-in command of the same name but not its aliases; whether the built-in `/plan` or `/review` is shadowed in an interactive session was not tested here. Codex does not merge skills with duplicate names; both can appear in its selector.
 
 ## Checking a clone
 

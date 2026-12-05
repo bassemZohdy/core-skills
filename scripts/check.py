@@ -1,4 +1,4 @@
-"""Dependency-free structural and packaging validation for core-skills.
+"""Dependency-free structural and packaging validation for reasoning-skills.
 
 Usage: python scripts/check.py
 
@@ -21,7 +21,7 @@ MAX_DESCRIPTION = 1024
 MAX_LINES = 500
 MIN_BODY_WORDS = 200
 EXPECTED_LICENSE = "Apache-2.0"
-PLUGIN_NAME = "core-skills"
+PLUGIN_NAME = "reasoning-skills"
 AGENT_PLUGINS_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 # Bold labels that appear in relationship sections but are not skills.
 NON_SKILL_TERMS = set()

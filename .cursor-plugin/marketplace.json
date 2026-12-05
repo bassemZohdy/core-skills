@@ -1,5 +1,5 @@
 {
-  "name": "core-skills",
+  "name": "reasoning-skills",
   "owner": {
     "name": "Bassem Zohdy"
   },
@@ -8,7 +8,7 @@
   },
   "plugins": [
     {
-      "name": "core-skills",
+      "name": "reasoning-skills",
       "source": "plugin",
       "description": "Portable, independent skills for defining, researching, analyzing, evaluating, reviewing, validating, planning, and investigating."
     }
