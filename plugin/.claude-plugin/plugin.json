@@ -1,5 +1,6 @@
 {
   "name": "reasoning-skills",
+  "version": "0.1.0",
   "description": "Portable, independent skills for defining, researching, analyzing, evaluating, reviewing, validating, planning, and investigating.",
   "author": {
     "name": "Bassem Zohdy"
