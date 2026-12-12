@@ -179,7 +179,7 @@ def check_cursor_and_agent_plugins(root, plugin_dir, claude, errors):
     if cursor.get("skills") != "./skills/":
         errors.append("Cursor skill path must be ./skills/")
     logo = cursor.get("logo")
-    if not (isinstance(logo, str) and (plugin_dir / logo).is_file()):
+    if logo is not None and not (isinstance(logo, str) and (plugin_dir / logo).is_file()):
         errors.append("Cursor logo must be a relative path to an existing file")
     entries = market.get("plugins", [])
     if market.get("name") != PLUGIN_NAME or not market.get("owner", {}).get("name"):
@@ -208,7 +208,7 @@ def check_antigravity(plugin_dir, claude, codex, root, errors):
     if ag.get("version") != codex.get("version"):
         errors.append("Antigravity version must match the Codex version")
     logo = ag.get("logo")
-    if not (isinstance(logo, str) and (plugin_dir / logo).is_file()):
+    if logo is not None and not (isinstance(logo, str) and (plugin_dir / logo).is_file()):
         errors.append("Antigravity logo must be a relative path to an existing file")
     prompts = ag.get("suggestedPrompts", [])
     if not (isinstance(prompts, list) and len(prompts) <= 3 and all(isinstance(p, str) and p.strip() for p in prompts)):
@@ -282,10 +282,23 @@ def check_codex_listing(codex, market_codex, plugin_dir, errors):
         errors.append("Codex interface.defaultPrompt must be at most 3 strings of at most 128 characters")
     for key in ("composerIcon", "logo"):
         icon = interface.get(key)
-        if not (isinstance(icon, str) and icon.startswith("./") and (plugin_dir / icon[2:]).is_file()):
+        if icon is not None and not (isinstance(icon, str) and icon.startswith("./") and (plugin_dir / icon[2:]).is_file()):
             errors.append(f"Codex interface.{key} must be a './' path to an existing file")
     if not market_codex.get("interface", {}).get("displayName"):
         errors.append("Codex marketplace: missing interface.displayName")
+
+
+# The Claude plugin directory refuses image and font files it cannot check ("Images or fonts
+# that can't be checked", seen 2026-12 on todo-skills and progress-bar-skills), so plugin/ ships
+# none. The icon lives in branding/ and is uploaded on the directory's Listing tab instead.
+IMAGE_FONT_EXTENSIONS = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".bmp", ".svg",
+                         ".ttf", ".otf", ".woff", ".woff2", ".eot")
+
+
+def check_no_images_or_fonts(root, errors):
+    for path in sorted((root / "plugin").rglob("*")):
+        if path.is_file() and path.suffix.lower() in IMAGE_FONT_EXTENSIONS:
+            errors.append(f"image or font file in plugin/: {path.relative_to(root).as_posix()}")
 
 
 def check_readme_table(root, names, errors):
@@ -306,6 +319,7 @@ def run_checks(root=ROOT_DEFAULT):
     errors = []
     names = check_skills(root, errors)
     check_manifests(root, errors)
+    check_no_images_or_fonts(root, errors)
     check_readme_table(root, names, errors)
     for required in ("LICENSE", "docs/INSTALL.md"):
         if not (root / required).is_file():

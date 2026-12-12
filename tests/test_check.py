@@ -187,6 +187,15 @@ class CheckTests(unittest.TestCase):
         self.edit_json("plugin/.antigravity-plugin/plugin.json", lambda d: d.update(description="Drifted"))
         self.assertFails("Antigravity and Claude manifests differ on description")
 
+    def test_image_in_plugin_fails(self):
+        (self.root / "plugin" / "assets").mkdir(exist_ok=True)
+        (self.root / "plugin" / "assets" / "icon.svg").write_text("<svg/>", encoding="utf-8")
+        self.assertFails("image or font file in plugin/: plugin/assets/icon.svg")
+
+    def test_font_in_plugin_fails(self):
+        (self.root / "plugin" / "Font.WOFF2").write_bytes(b"x")
+        self.assertFails("image or font file in plugin/: plugin/Font.WOFF2")
+
     def test_license_mismatch(self):
         self.edit_json("plugin/.claude-plugin/plugin.json", lambda d: d.update(license="MIT"))
         self.assertFails("Claude manifest license mismatch")
