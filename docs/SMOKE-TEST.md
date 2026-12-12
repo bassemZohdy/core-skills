@@ -21,7 +21,7 @@ codex plugin add reasoning-skills@reasoning-skills
 codex plugin list
 ```
 
-Expect: `reasoning-skills@reasoning-skills` shows `installed, enabled` at version `0.1.0`, and eight `skills/<name>/SKILL.md` files plus `assets/icon.svg` under `<CODEX_HOME>/plugins/cache/reasoning-skills/reasoning-skills/0.1.0/`. Invoking a skill (`$plan`) needs a signed-in Codex, which a scratch home does not have; run `codex exec '$plan ...'` in your real config, then run `codex plugin remove` and `codex plugin marketplace remove` to undo it.
+Expect: `reasoning-skills@reasoning-skills` shows `installed, enabled` at version `0.1.1`, and eight `skills/<name>/SKILL.md` files under `<CODEX_HOME>/plugins/cache/reasoning-skills/reasoning-skills/0.1.1/` (no icon since 0.1.1; it lives in `branding/` for listing uploads). Invoking a skill (`$plan`) needs a signed-in Codex, which a scratch home does not have; run `codex exec '$plan ...'` in your real config, then run `codex plugin remove` and `codex plugin marketplace remove` to undo it.
 
 ## Record
 

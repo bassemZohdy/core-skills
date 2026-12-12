@@ -15,6 +15,5 @@
     "validation",
     "planning"
   ],
-  "logo": "assets/icon.svg",
   "skills": "./skills/"
 }

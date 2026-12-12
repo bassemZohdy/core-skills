@@ -4,6 +4,9 @@ All notable changes to this repository. The first tag is `v0.1.0`.
 
 ## Unreleased
 
+### Fixed
+- Version 0.1.1: `plugin/` ships no image or font file, because the Claude plugin directory now refuses files it cannot check ("Images or fonts that can't be checked"). The icon moved to `branding/icon.svg`; the Codex `composerIcon` and `logo`, the Cursor `logo` and the Antigravity `logo` were removed. Upload the icon on each directory's listing page instead. `scripts/check.py` treats the icons as optional and fails on any image or font file under `plugin/`.
+
 ### Added
 - Cursor: `.cursor-plugin/marketplace.json` and `plugin/.cursor-plugin/plugin.json`.
 - Agent Plugins 1.0 manifest `plugin/plugin.json`, read by GitHub Copilot (VS Code, Copilot CLI) and Cursor; Copilot also reads the existing `.claude-plugin/marketplace.json`.

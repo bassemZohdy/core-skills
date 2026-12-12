@@ -2,9 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "reasoning-skills",
   "displayName": "Reasoning Skills",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Portable, independent skills for defining, researching, analyzing, evaluating, reviewing, validating, planning, and investigating.",
-  "logo": "assets/icon.svg",
   "suggestedPrompts": [
     "Research this technical question and distinguish verified facts from uncertainty",
     "Review this design and prioritize evidence-backed findings",

@@ -267,6 +267,8 @@ Do the baseline run (T11–T12) **before** the content rewrites in the next sect
 
 Note (2026-12-05): the Claude directory refused the plugin name `core-skills` with "Name is too close to another name" (checked at commit 8312153). The plugin and marketplace identity was renamed to `reasoning-skills` (display name `Reasoning Skills`); the GitHub repository stays `bassemZohdy/core-skills`. The resubmission is not recorded here yet.
 
+Note (2026-12-12): version 0.1.1 removes the SVG icon from `plugin/` (now `branding/icon.svg`) and the icon fields from the Codex, Cursor and Antigravity manifests, because the Claude directory now refuses image and font files in a plugin (it refused todo-skills 0.6.4 and progress-bar-skills for this). Upload the icon on each listing page. Resubmit `reasoning-skills` 0.1.1 and record the answer here.
+
 Note (2026-12-05, supersedes D2): the Claude manifest now pins `version` `0.1.0`, matching the Codex and Antigravity manifests, to force a fresh directory scan after the rename. `claude plugin validate` no longer warns about a missing version; a pinned version blocks Claude Code updates until it is bumped.
 
 ## Suggested order
