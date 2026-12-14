@@ -152,6 +152,13 @@ def check_marketplace(label, marketplace, root, plugin_dir, manifest_rel, errors
         errors.append(f"{label}: no {manifest_rel} under {source!r}")
 
 
+def check_repository_matches(label, manifest, claude, errors):
+    """Only the Claude manifest carries the repository link: the directory scan flags web
+    addresses in every other file of the plugin folder. Others may omit it, never differ."""
+    if manifest.get("repository") not in (None, claude.get("repository")):
+        errors.append(f"{label} and Claude manifests differ on repository")
+
+
 def check_cursor_and_agent_plugins(root, plugin_dir, claude, errors):
     """Agent Plugins 1.0 manifest (Cursor, VS Code, Copilot) and the Cursor listing.
 
@@ -161,7 +168,9 @@ def check_cursor_and_agent_plugins(root, plugin_dir, claude, errors):
     agent = load_json(plugin_dir / "plugin.json", root, errors)
     cursor = load_json(plugin_dir / ".cursor-plugin" / "plugin.json", root, errors)
     market = load_json(root / ".cursor-plugin" / "marketplace.json", root, errors)
-    if agent.get("$schema") != AGENT_PLUGINS_SCHEMA:
+    # The directory scan flags web addresses in files outside the Claude manifest, so the
+    # schema URL is optional; when present it must still be the 1.0.0 schema.
+    if agent.get("$schema", AGENT_PLUGINS_SCHEMA) != AGENT_PLUGINS_SCHEMA:
         errors.append("Agent Plugins: plugin/plugin.json must declare the 1.0.0 $schema")
     allowed = {"$schema", "name", "version", "description", "author", "homepage",
                "repository", "license", "keywords", "extensions"}
@@ -173,9 +182,10 @@ def check_cursor_and_agent_plugins(root, plugin_dir, claude, errors):
             errors.append(f"{label}: wrong plugin name")
         if manifest.get("license") != EXPECTED_LICENSE:
             errors.append(f"{label} manifest license mismatch")
-        for key in ("description", "repository", "keywords"):
+        for key in ("description", "keywords"):
             if manifest.get(key) is None or manifest.get(key) != claude.get(key):
                 errors.append(f"{label} and Claude manifests differ on {key}")
+        check_repository_matches(label, manifest, claude, errors)
     if cursor.get("skills") != "./skills/":
         errors.append("Cursor skill path must be ./skills/")
     logo = cursor.get("logo")
@@ -202,9 +212,10 @@ def check_antigravity(plugin_dir, claude, codex, root, errors):
     ag = load_json(plugin_dir / ".antigravity-plugin" / "plugin.json", root, errors)
     if ag.get("name") != PLUGIN_NAME or not re.fullmatch(r"[A-Za-z0-9_-]+", ag.get("name", "")):
         errors.append("Antigravity: wrong plugin name")
-    for key in ("description", "repository", "license"):
+    for key in ("description", "license"):
         if ag.get(key) is None or ag.get(key) != claude.get(key):
             errors.append(f"Antigravity and Claude manifests differ on {key}")
+    check_repository_matches("Antigravity", ag, claude, errors)
     if ag.get("version") != codex.get("version"):
         errors.append("Antigravity version must match the Codex version")
     logo = ag.get("logo")
@@ -247,9 +258,11 @@ def check_manifests(root, errors):
                     *(e.get("description") for e in market_claude.get("plugins", []) if isinstance(e, dict))}
     if len(descriptions) != 1:
         errors.append(f"manifest descriptions differ: {len(descriptions)} distinct values")
-    for key in ("repository", "keywords"):
-        if claude.get(key) is None or claude.get(key) != codex.get(key):
-            errors.append(f"Claude and Codex manifests differ on {key}")
+    if claude.get("keywords") is None or claude.get("keywords") != codex.get("keywords"):
+        errors.append("Claude and Codex manifests differ on keywords")
+    if claude.get("repository") is None:
+        errors.append("Claude manifest needs repository")
+    check_repository_matches("Codex", codex, claude, errors)
     check_marketplace("Claude", market_claude, root, plugin_dir, Path(".claude-plugin/plugin.json"), errors)
     check_marketplace("Codex", market_codex, root, plugin_dir, Path(".codex-plugin/plugin.json"), errors)
     check_codex_listing(codex, market_codex, plugin_dir, errors)
