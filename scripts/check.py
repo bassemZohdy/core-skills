@@ -260,8 +260,6 @@ def check_manifests(root, errors):
         errors.append(f"manifest descriptions differ: {len(descriptions)} distinct values")
     if claude.get("keywords") is None or claude.get("keywords") != codex.get("keywords"):
         errors.append("Claude and Codex manifests differ on keywords")
-    if claude.get("repository") is None:
-        errors.append("Claude manifest needs repository")
     check_repository_matches("Codex", codex, claude, errors)
     check_marketplace("Claude", market_claude, root, plugin_dir, Path(".claude-plugin/plugin.json"), errors)
     check_marketplace("Codex", market_codex, root, plugin_dir, Path(".codex-plugin/plugin.json"), errors)

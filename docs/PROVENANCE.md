@@ -23,7 +23,7 @@ The upstream repository has not been changed by this migration.
 | investigate | `c0cfc157180736009a06ab10df1cd11417d08a2a` | Edited here (TODO T01: removed reference to a non-existent Interview skill; T06/T07: description); also T10/T24/T28 (relationships, removed disclaimers, untrusted-content wording) |
 | plan | `0c4b632338d53118f3dfad8e07cbd63ccdb66446` | Edited here (TODO T06/T07): description rewritten as a trigger; also T10/T24/T28 (relationships, removed disclaimers, untrusted-content wording) |
 | research | `cc5bea16921dbd2b77bb2988dc77a9d8eb307d18` | Edited here (TODO T01: removed upstream-only references; T06/T07: description); also T10/T24/T28 (relationships, removed disclaimers, untrusted-content wording) |
-| review | `51cbe0c3ccdce587630565e24a60f881ff049761` | Edited here (TODO T06/T07): description rewritten as a trigger; also T10/T28 (relationships, untrusted-content wording); description extended 2026-11-19 for the `trigger-validate-yes-3` miss (re-run 3/3) |
+| review | `51cbe0c3ccdce587630565e24a60f881ff049761` | Edited here (TODO T06/T07): description rewritten as a trigger; also T10/T28 (relationships, untrusted-content wording); description extended 2026-11-19 for the `trigger-validate-yes-3` miss (re-run 3/3); example file name in the Major finding reworded 2026-12-14 for the directory text scan |
 | validate | `82817581c798104852f1a6d47c5d2de89d4c6268` | Edited here (TODO T06/T07): description rewritten as a trigger; also T10/T28 (relationships, untrusted-content wording) |
 
 `LICENSE` (Apache-2.0) is identical to upstream: `d645695673349e3947e8e5ae42332d0ac3164cd7`.

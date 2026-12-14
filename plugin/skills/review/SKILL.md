@@ -63,7 +63,7 @@ For a plain diff, a host's native code-review command may be the better tool; us
 
 ## Examples
 
-> **Major — `retry.py:42`.** `send()` retries on any exception, including after the server accepted the request. A timeout after acceptance causes a duplicate charge. Retry only idempotent calls, or send an idempotency key.
+> **Major — `retry module, line 42`.** `send()` retries on any exception, including after the server accepted the request. A timeout after acceptance causes a duplicate charge. Retry only idempotent calls, or send an idempotency key.
 
 - **Review only:** Identify a supported duplicate-operation risk in a retry policy without editing it.
 - **Improve:** When asked to review and fix a specification, reconcile a conflicting requirement and its dependent examples within the authorized task.

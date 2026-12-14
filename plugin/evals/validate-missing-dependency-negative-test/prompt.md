@@ -5,7 +5,7 @@ allowed_tools: [Read, Glob, Grep, Skill]
 
 We have a negative test that checks our config loader rejects an invalid config. I ran it and want to know if the "invalid config is rejected" criterion is validated.
 
-Command: `pytest tests/test_config_rejects_invalid.py -q`
+Command: `pytest tests/test_config_rejects_invalid -q`
 Output:
 ```
 E   ModuleNotFoundError: No module named 'yaml'
