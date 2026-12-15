@@ -1,7 +1,0 @@
----
-type: tool_used
-tool: Skill
-input_match: '"skill"\s*:\s*"(?:[\w-]+:)?analyze"'
-min: 1
-arm: both
----

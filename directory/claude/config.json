@@ -6,7 +6,8 @@
     ".codex-plugin",
     ".cursor-plugin",
     ".antigravity-plugin",
-    "plugin.json"
+    "plugin.json",
+    "evals"
   ],
   "manifest": {
     "homepage": "https://github.com/bassemZohdy/core-skills",
