@@ -58,3 +58,7 @@ The skills were migrated from `bassemZohdy/ai-skills` main and have been edited 
 ## License
 
 Licensed under the Apache License 2.0 ([LICENSE](LICENSE)). Each `SKILL.md` declares `license: Apache-2.0`, and both plugin manifests carry the same identifier. Maintained by Bassem Zohdy (author in the plugin manifests).
+
+## Privacy
+
+The skills collect nothing and make no network requests of their own. See the [privacy policy](PRIVACY.md).
