@@ -25,7 +25,7 @@ claude --plugin-dir ./plugin
 
 After editing a skill, run `/reload-plugins` in the session. Then inspect the skill list and run one targeted prompt per skill. Plugin skills are invoked as `/reasoning-skills:<skill>`.
 
-> **Submitted to the Claude directory 2026-11-22** under the name `core-skills` (claude.ai/directory/manage, Plugin bundle from `plugin/` on `main`, auto-publish on). The directory refused that name ("Name is too close to another name"), so the plugin was renamed to `reasoning-skills` (display name `Reasoning Skills`). The plugin is not listed and approval is not guaranteed.
+> **Submitted to the Claude directory 2026-11-22** under the name `core-skills` (claude.ai/directory/manage, Plugin bundle from `plugin/` on `main`, auto-publish on). The directory refused that name ("Name is too close to another name"), so the plugin was renamed to `reasoning-skills` (display name `Reasoning Skills`). On 2026-12-15 a new submission from `directory/claude/reasoning-skills` (version 0.1.1, `main @ 078ac5d`, without `evals/`) passed the checks and was published; the portal shows it live, the public page was not opened from the session that published it. The earlier listing from `plugin/` is delisted.
 
 ## Codex / ChatGPT plugin-capable environments
 
