@@ -1,0 +1,21 @@
+{
+  "name": "reasoning-skills",
+  "version": "0.1.1",
+  "description": "Portable, independent skills for defining, researching, analyzing, evaluating, reviewing, validating, planning, and investigating.",
+  "author": {
+    "name": "Bassem Zohdy"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "skills",
+    "reasoning",
+    "research",
+    "review",
+    "validation",
+    "planning"
+  ],
+  "homepage": "https://github.com/bassemZohdy/core-skills",
+  "repository": "https://github.com/bassemZohdy/core-skills",
+  "documentationUrl": "https://github.com/bassemZohdy/core-skills#readme",
+  "supportUrl": "https://github.com/bassemZohdy/core-skills/issues"
+}
