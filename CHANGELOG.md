@@ -1,8 +1,12 @@
 # Changelog
 
-All notable changes to this repository. The first tag is `v0.1.0`.
+All notable changes to this repository. The first tag is `v0.1.0`; `v0.1.1` is the second.
 
 ## Unreleased
+
+## 0.1.1 - 2026-12-18
+
+Published in the Claude plugin directory as Reasoning Skills on 2026-12-15, from the generated edition `directory/claude/reasoning-skills` (the plugin without `evals/`, plus the listing links and icon). `PRIVACY.md` and `SECURITY.md` added.
 
 ### Fixed
 - Version 0.1.1: `plugin/` ships no image or font file, because the Claude plugin directory now refuses files it cannot check ("Images or fonts that can't be checked"). The icon moved to `branding/icon.svg`; the Codex `composerIcon` and `logo`, the Cursor `logo` and the Antigravity `logo` were removed. Upload the icon on each directory's listing page instead. `scripts/check.py` treats the icons as optional and fails on any image or font file under `plugin/`.
