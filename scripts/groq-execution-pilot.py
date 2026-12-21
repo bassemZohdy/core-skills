@@ -67,6 +67,32 @@ def completion(key, prompt, seed):
             time.sleep(4)
 
 
+def access_probe(key):
+    """Separate model access from broader API access; expose statuses only."""
+    headers = {"Authorization": "Bearer " + key, "Content-Type": "application/json"}
+    req = Request("https://api.groq.com/openai/v1/models", headers=headers)
+    try:
+        with urlopen(req, timeout=15) as r:
+            ids = {x["id"] for x in json.load(r).get("data", [])}
+            print(json.dumps({"groq_models_status": r.status, "gpt_oss_listed": MODEL in ids,
+                              "qwen_listed": "qwen/qwen3.8-27b" in ids}), flush=True)
+    except HTTPError as e:
+        print(json.dumps({"groq_models_status": e.code}), flush=True)
+    except (TimeoutError, URLError, ValueError):
+        print(json.dumps({"groq_models_status": "unavailable"}), flush=True)
+    test = {"model": "qwen/qwen3.8-27b", "messages": [{"role": "user", "content": "Reply OK."}],
+            "reasoning_effort": "none", "max_completion_tokens": 8}
+    req = Request("https://api.groq.com/openai/v1/chat/completions",
+                  data=json.dumps(test).encode(), headers=headers)
+    try:
+        with urlopen(req, timeout=15) as r:
+            print(json.dumps({"groq_qwen_probe_status": r.status}), flush=True)
+    except HTTPError as e:
+        print(json.dumps({"groq_qwen_probe_status": e.code}), flush=True)
+    except (TimeoutError, URLError):
+        print(json.dumps({"groq_qwen_probe_status": "unavailable"}), flush=True)
+
+
 def main():
     key = os.environ.get("GROQ_API_KEY")
     if not key:
@@ -85,7 +111,12 @@ def main():
                     instructions += "\n\n" + CONTROL[c["skill"]]
                 if arm == "full-skill":
                     instructions += "\n\n" + (root / "plugin/skills" / c["skill"] / "SKILL.md").read_text()
-                result, latency = completion(key, instructions + "\n\n## Task\n" + c["prompt"], 42+repeat)
+                try:
+                    result, latency = completion(key, instructions + "\n\n## Task\n" + c["prompt"], 42+repeat)
+                except RuntimeError as err:
+                    if requests == 1 and "HTTP 403" in str(err):
+                        access_probe(key)
+                    raise
                 choice = result["choices"][0]
                 print(json.dumps(dict(id=c["id"], arm=arm, repeat=repeat+1, model=result["model"],
                                       seconds=latency, finished=choice["finish_reason"],
