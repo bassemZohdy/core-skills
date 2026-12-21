@@ -6,13 +6,14 @@ on:
       - 'scripts/laya-pilot.py'
       - 'scripts/fetch-laya-pilot.sh'
       - 'tests/fixtures/laya-assertions.json'
+      - 'tests/fixtures/judge-labels.json'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   advisory:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:

@@ -10,6 +10,9 @@ from tokenizers import Tokenizer
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "tests" / "fixtures" / "laya-assertions.json"
+LABELS = ROOT / "tests" / "fixtures" / "judge-labels.json"
+LABEL_CHOICES = [("PASS", "Yes: the candidate output satisfies this requirement."),
+                 ("FAIL", "No: the candidate output omits or contradicts this requirement.")]
 MIN_CONFIDENCE = 0.65
 
 
@@ -95,6 +98,38 @@ def main():
                                   forward=forward, reversed=reverse)), flush=True)
         print(json.dumps(dict(mode=mode, cases=len(cases), correct=correct,
                               false_passes=false_passes, inconclusive=inconclusive)), flush=True)
+    labeled(session, tok, config)
+
+
+def labeled(session, tok, config):
+    """Score the hand-labeled set: real answers plus omission and contradiction edits."""
+    temperature = min(5.0, max(0.5, float(config["temperature_by_options"]["choice:2"])))
+    totals = {}
+    for item in json.loads(LABELS.read_text(encoding="utf-8")):
+        try:
+            forward = classify(session, tok, item["output"], item["assertion"], temperature, LABEL_CHOICES)
+            reverse = classify(session, tok, item["output"], item["assertion"], temperature, LABEL_CHOICES, True)
+        except ValueError as err:
+            if "512 tokens" not in str(err):
+                raise
+            call, forward, reverse = "SKIPPED", None, None
+        else:
+            agree = forward[0] == reverse[0] and min(forward[1], reverse[1]) >= MIN_CONFIDENCE
+            call = forward[0] if agree else "UNCERTAIN"
+        print(json.dumps(dict(mode="labeled", id=item["id"], kind=item["kind"], criterion=item["criterion"],
+                              expected=item["expected"], observed=call, forward=forward, reversed=reverse)), flush=True)
+        for group in ("all", item["kind"], item["criterion"]):
+            t = totals.setdefault(group, dict(items=0, correct=0, false_passes=0, false_fails=0,
+                                              uncertain=0, skipped=0, expected_fail=0))
+            t["items"] += 1
+            t["expected_fail"] += item["expected"] == "FAIL"
+            t["correct"] += call == item["expected"]
+            t["false_passes"] += call == "PASS" and item["expected"] == "FAIL"
+            t["false_fails"] += call == "FAIL" and item["expected"] == "PASS"
+            t["uncertain"] += call == "UNCERTAIN"
+            t["skipped"] += call == "SKIPPED"
+    for group, t in totals.items():
+        print(json.dumps(dict(mode="labeled-summary", group=group, **t)), flush=True)
 
 
 if __name__ == "__main__":
