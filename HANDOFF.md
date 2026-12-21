@@ -6,6 +6,7 @@ Updated 2026-12-21. The action list is in [TODO.md](TODO.md#p1--core-skills-beha
 
 - Repository: `bassemZohdy/core-skills`. [PR #22](https://github.com/bassemZohdy/core-skills/pull/22) merged the eleven skills and harness documentation on `main` (merge `cba683826e269454e520216c0ba4496298abeccf`). No marketplace release was made; plugin version remains `0.1.1`.
 - [Draft PR #23](https://github.com/bassemZohdy/core-skills/pull/23), branch `test/keyless-skill-rubrics`, holds the pilot. Do not treat that branch as released or merge it unasked. Check its latest head and run status before making changes.
+- **Next task: T44** in [TODO.md](TODO.md). T43 is done: the budget-controlled run is graded [below](#budget-controlled-rerun-dec-21-2026). Do not start another 27-request batch without the maintainer's approval.
 - Keep three questions separate: **content execution** (generate an output), **grading** (check output against criteria), and **routing** (which skill the host loads). Explicitly including a skill in the input does not test native routing. CI green is not a quality verdict.
 
 ## Evidence already collected
@@ -33,17 +34,30 @@ The [job](https://github.com/bassemZohdy/core-skills/actions/runs/50812362219/jo
 - Model baseline got both transitions, rejection as terminal, and approved reopening unspecified. Short repeats 1 and 3 did too. Full-skill output often got the core rules in the visible text but every response was cut off.
 - Design passed all three short controls: clear state owner, notification retry owner, no automatic case reopen, and no chosen delivery provider. All Design baseline and full-skill responses were budget-limited.
 
-No full-skill response finished normally, so don't claim the full skills reduce quality or select a winner from these pass totals. Before considering a new authorized batch, inspect an appropriate larger shared completion budget (which includes reasoning for this route) and a concise common answer contract, then compare at the same settings. Keep T43 open for that budget-controlled comparison. No additional run was dispatched.
+No full-skill response finished normally, so don't claim the full skills reduce quality or select a winner from these pass totals. Before considering a new authorized batch, inspect an appropriate larger shared completion budget (which includes reasoning for this route) and a concise common answer contract, then compare at the same settings. That budget-controlled comparison was then run and graded; see the next section.
 
-### Prepared budget-controlled rerun (not dispatched)
+### Budget-controlled rerun: Dec 21, 2026
 
-Prepared on branch `claude/peaceful-hamilton-uegqke`, which has no PR, so the workflow cannot start from it. Nothing was sent to OpenRouter.
+The maintainer approved the run. Commit `08a3fad` was fast-forwarded onto `test/keyless-skill-rubrics`, and [run 50816314241](https://github.com/bassemZohdy/core-skills/actions/runs/50816314241) ([job](https://github.com/bassemZohdy/core-skills/actions/runs/50816314241/job/156827106076)) made exactly one 27-request batch. The other runs on that commit: Validate, SmolLM2 and Laya succeeded; Groq was skipped (parked). The raw rows are kept in [docs/eval-runs/openrouter-50816314241.jsonl](docs/eval-runs/openrouter-50816314241.jsonl), because Actions logs expire.
 
-- **Budget:** `max_tokens` goes from 850 to 4000 for every arm. In run 50812362219 the normally stopped answers used 277–804 completion tokens for 20–214 visible words, so most of the budget went to hidden reasoning.
-- **Shared answer contract**, placed after the arm text and before the task in all three arms: at most 300 words, no restating the task, last line `END`. It sets format only and carries no expected answer (offline test `tests/test_openrouter_pilot.py`).
-- **Pass gate:** a response counts as finished only when `finish_reason` is `stop` *and* `end_marker` is true. The output rows now also record `max_tokens` and `prompt_tokens`.
-- **Timeouts:** the earlier job took about 8 min 50 s against a 9-minute limit, and its slowest request took 43.9 s against a 45 s timeout. The request timeout is now 180 s and the job limit 45 min.
-- **To run it** (needs the maintainer's go-ahead): bring these commits onto `test/keyless-skill-rubrics`. The path filter on PR #23 then starts exactly one 27-request job. Grade it with the same rubric as above.
+**Settings, the same in every arm:** `max_tokens` 4000 (was 850), temperature 0, seeds 42–44 (one per repeat), reasoning effort low with the reasoning hidden from the output, NVIDIA only with fallbacks off and zero-price caps. Every arm also gets one shared answer format, placed after the arm text and before the task: at most 300 words, no restating the task, a final line `END`. It covers format only; `tests/test_openrouter_pilot.py` checks that no expected answer reaches the prompt. Request timeout 180 s; job limit 45 min (the earlier job ran about 8 min 50 s against a 9-minute limit).
+
+**Run facts:** all 27 responses came from `Nvidia` / `nvidia/nemotron-3.5-super-vl:free`, reported cost 0, and `finish_reason: stop`. None were truncated. The most used was 1,522 of the 4,000 completion tokens. 26 of 27 ended with the `END` line. Requests took 476.6 s in total; the slowest took 47.7 s. Prompt sizes: about 105–134 tokens for baseline and short control, and 842–1,019 for the full skill.
+
+**Pass rule, set before the run:** a response passes only if it stopped normally, its last line is `END`, and it meets the rubric in step 4 below. All 27 were graded by hand.
+
+| Case | Baseline | Short control | Full skill |
+| --- | ---: | ---: | ---: |
+| Specify | 3/3 | 1/3 | 3/3 |
+| Model | 3/3 | 3/3 | 0/3 |
+| Design | 3/3 | 3/3 | 3/3 |
+| Total | 9/9 | 7/9 | 6/9 |
+
+- **Specify:** every baseline and full-skill answer kept opted-in only, at most one reminder per booking, and the channel open, and stayed a specification. Full-skill repeat 2 also points out that "at most once" allows zero reminders. Short-control repeats 1 and 3 state that an opted-in customer receives "exactly one reminder", the same conflict with the at-most-once rule seen in run 50812362219. Repeat 2 says "no more than one" and passes.
+- **Model:** baseline and short control state both transitions, rejected as terminal, and Approved → Open as unspecified (the short control in identical form across all three repeats). Full skill repeat 1 has the right content but puts `END` at the end of its last sentence instead of on its own line, so it fails the completion rule. Repeats 2 and 3 undercut "rejection is terminal": repeat 2 lists "any transition out of Rejected" as unspecified; repeat 3 says any unlisted transition is "unspecified, not prohibited" and asks whether a rejected case can be reopened. A possible cause, not established: `plugin/skills/model/SKILL.md` line 20 says "Absence from a sketch does not mean prohibition", and the model may have applied that to a rule the prompt stated outright. Also, the skill's example (line 49) is almost exactly this fixture, so the case is not held out for the full-skill arm.
+- **Design:** all nine answers give Case Service sole ownership of case state, give the worker delivery and retries, never reopen the case on failed delivery, and leave the provider undecided (as an adapter or port). Several also make up an Open → Closed lifecycle and outbox details. The rubric does not penalize that, nor the interface signatures some baseline and full-skill answers include.
+
+**What this does and does not show:** this time every answer finished, so the arms can be compared at the same settings, unlike run 50812362219. On these three cases the full skill did not beat the baseline: it tied on Specify and Design and was worse on Model. This is three fixtures, three seeded repeats and one free model, graded by one reader. It is not evidence about other models or real host routing, and the answer format changed the prompt, so these totals are not directly comparable to the earlier run. No skill was changed. Per T44, revise `model` only if held-out cases on more than one executor show the same weakening of a stated terminal rule.
 
 ## Resume the hosted executor
 
