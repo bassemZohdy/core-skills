@@ -70,6 +70,8 @@ Default to a concise explanation of criteria, material evidence, and a recommend
 
 ## Relationship to other skills
 
+- **Design:** creates a solution and records its design choices; Evaluate compares candidates against explicit criteria.
+
 - **Analyze:** explains structures and causes. Evaluate applies criteria to judge suitability.
 - **Research:** supplies external evidence and provenance. Evaluate owns criteria, gates, judgments, and the recommendation.
 - **Review:** finds defects and improvements in an artifact. Evaluate judges fitness against a purpose, optionally among alternatives.

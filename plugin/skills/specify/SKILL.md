@@ -39,6 +39,9 @@ Return a concise specification: objective, scope and non-goals, required behavio
 
 ## Relationship to other skills
 
+- **Model:** represents concepts, relationships, or behavior explicitly; Specify decides which behavior is required and how to accept it.
+- **Design:** chooses solution structure and mechanisms; Specify leaves them open unless mandated by a requirement.
+
 - **Define:** Settles the meaning and boundary of a term. Specify turns agreed meanings into requirements and acceptance criteria. It does not require define when the vocabulary is already clear.
 - **Investigate:** Discovers missing facts or needs; specify records the agreed requirements without inventing answers.
 - **Research:** Finds and weighs external evidence that can support a requirement.

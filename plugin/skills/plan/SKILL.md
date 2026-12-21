@@ -99,6 +99,8 @@ When revising an existing plan, preserve accepted decisions and completed work, 
 
 ## Relationship to other skills
 
+- **Design:** chooses how the solution is structured; Plan orders delivery work and dependencies.
+
 - **Specify:** fixes the required behavior and acceptance criteria; plan sequences the work to achieve them.
 
 - **Investigate:** discovers what is unknown about the goal. Plan organizes action once the goal is sufficiently understood.

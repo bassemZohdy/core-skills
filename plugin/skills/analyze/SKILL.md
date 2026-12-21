@@ -93,6 +93,8 @@ For complex analyses, use a concise summary followed by supporting detail. Use q
 
 ## Relationship to other skills
 
+- **Model:** builds an explicit representation of a system; Analyze explains findings, relationships, and causes.
+
 - **Investigate:** discovers missing facts from people, systems, or files. Analyze works on evidence already in hand.
 - **Evaluate:** judges options against criteria and recommends. Analyze explains structure, causes, and trade-offs without choosing.
 - **Research:** finds and assesses external sources. Analyze interprets evidence once it exists, and may call on Research when a gap matters.
