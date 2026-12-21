@@ -1,0 +1,37 @@
+name: Jev key probe
+# Manual only. Checks that the TYPESAFE_API_KEY secret reaches the TypeSafe API.
+# It lists models and sends no fixture, answer or other content to the judge.
+# The endpoint comes from third-party guides; a failure here is a finding, not a retry signal.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.repository == 'bassemZohdy/core-skills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: List models with the stored key
+        env:
+          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+        shell: python
+        run: |
+          import json, os, sys, urllib.error, urllib.request
+          key = os.environ.get("TYPESAFE_API_KEY")
+          if not key:
+              sys.exit("TYPESAFE_API_KEY is not set as an Actions secret")
+          request = urllib.request.Request("https://api.typesafe.ai/v1/models",
+                                           headers={"Authorization": "Bearer " + key})
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  body = json.load(response)
+          except urllib.error.HTTPError as err:
+              sys.exit(f"TypeSafe API HTTP {err.code}; key, plan or endpoint not confirmed")
+          except (urllib.error.URLError, TimeoutError, ValueError) as err:
+              sys.exit(f"TypeSafe API not reachable or not JSON ({type(err).__name__})")
+          models = body.get("data", body) if isinstance(body, dict) else body
+          ids = sorted(str(m.get("id")) for m in models if isinstance(m, dict)) if isinstance(models, list) else []
+          print(json.dumps({"status": 200, "models": ids}))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("### Jev key probe\n\nHTTP 200. Model ids: " + (", ".join(ids) or "none listed") + "\n")

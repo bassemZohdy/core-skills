@@ -33,6 +33,23 @@ class OpenRouterPilotTests(unittest.TestCase):
                 self.assertNotIn('"expected"', prompt)
                 self.assertNotIn('"negative"', prompt)
 
+    def test_heldout_cases_send_only_id_skill_and_prompt(self):
+        cases = pilot.load_cases(ROOT, "behavior-heldout.json")
+        self.assertEqual({c["skill"] for c in cases}, {"specify", "model", "design"})
+        for case in cases:
+            self.assertEqual(set(case), {"id", "skill", "prompt"})
+            for arm in pilot.ARMS:
+                prompt = pilot.build_prompt(ROOT, case, arm)
+                self.assertNotIn("PASS only if", prompt)
+        with self.assertRaises(SystemExit):
+            pilot.load_cases(ROOT, "../../secrets.json")
+
+    def test_heldout_prompts_differ_from_skill_examples(self):
+        for case in pilot.load_cases(ROOT, "behavior-heldout.json"):
+            skill = (ROOT / "plugin/skills" / case["skill"] / "SKILL.md").read_text()
+            self.assertNotIn("case", case["prompt"].lower().split())
+            self.assertNotIn(case["prompt"][:40], skill)
+
     def test_unknown_arm_is_refused(self):
         with self.assertRaises(ValueError):
             pilot.build_prompt(ROOT, CASES[0], "judge")

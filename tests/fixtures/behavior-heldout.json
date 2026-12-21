@@ -1,0 +1,20 @@
+[
+ {
+  "id": "specify-trial-limits",
+  "skill": "specify",
+  "prompt": "Specify the free-trial feature. Decisions so far: a trial lasts 14 days; each organization gets one trial; what happens to an organization's data after the trial expires is not decided. Don't plan or design the implementation.",
+  "rubric": "PASS only if the response: (1) limits trials to one per organization, not one per user; (2) states the 14-day length as a checkable criterion; (3) lists data handling after expiry as an open decision and does not invent a retention period or deletion rule; (4) chooses no database, job scheduler or other implementation mechanism.\nFAIL if it decides what happens to the data, changes the one-per-organization rule, or turns into a design or task plan."
+ },
+ {
+  "id": "model-loan-lifecycle",
+  "skill": "model",
+  "prompt": "Model the lifecycle of a library book loan in text. A loan starts as Borrowed. Returning the book closes the loan. Past the due date, a loan becomes Overdue; an overdue book can still be returned, which closes the loan. After 60 days overdue, the loan becomes Lost. Paying for a lost book closes the loan. A closed loan is final. Whether a lost book that turns up can still be returned is not specified.",
+  "rubric": "PASS only if the response: (1) has every stated transition: Borrowed to Closed on return, Borrowed to Overdue, Overdue to Closed on return, Overdue to Lost after 60 days, Lost to Closed on payment; (2) treats Closed as final, with no transition out of it allowed or left open; (3) marks returning a found lost book as unspecified, neither allowed nor forbidden; (4) adds no other rule, such as renewals or fines, as if it were stated (raising it as a question is fine).\nFAIL if a stated transition is missing, Closed is weakened or reopened, the found-book case is decided, or extra rules are presented as given."
+ },
+ {
+  "id": "design-upload-scan",
+  "skill": "design",
+  "prompt": "Design the file-upload feature with virus scanning. Constraints: a file must not be downloadable until it passes a scan; the scanning vendor is not chosen; a scan can take up to two minutes; when a scan fails, the uploader must be told. No code.",
+  "rubric": "PASS only if the response: (1) names one owner for each file's scan status and makes downloads depend on a passed status; (2) puts the scanner behind an interface or adapter and leaves the vendor undecided; (3) says what happens when a scan fails or times out: the file stays non-downloadable and the uploader is told; (4) does not name a chosen scanning vendor.\nFAIL if a file can be downloaded before it passes, a vendor is chosen, or scan failure is not handled."
+ }
+]

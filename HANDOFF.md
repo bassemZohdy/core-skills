@@ -6,7 +6,7 @@ Updated 2026-12-21. The action list is in [TODO.md](TODO.md#p1--core-skills-beha
 
 - Repository: `bassemZohdy/core-skills`. [PR #22](https://github.com/bassemZohdy/core-skills/pull/22) merged the eleven skills and harness documentation on `main` (merge `cba683826e269454e520216c0ba4496298abeccf`). No marketplace release was made; plugin version remains `0.1.1`.
 - [Draft PR #23](https://github.com/bassemZohdy/core-skills/pull/23), branch `test/keyless-skill-rubrics`, holds the pilot. Do not treat that branch as released or merge it unasked. Check its latest head and run status before making changes.
-- **Next task: T44** in [TODO.md](TODO.md). T43 is done: the budget-controlled run is graded [below](#budget-controlled-rerun-dec-21-2026). Do not start another 27-request batch without the maintainer's approval.
+- **Next steps wait on the maintainer** (see [Open decisions](#open-decisions-dec-21-2026)): spend for the held-out `claude plugin eval` cases (T44), a held-out OpenRouter batch (T44), the Jev key and a verified Jev request format (T45), and what to keep or merge (T46). Do not start a hosted or billed run without that approval.
 - Keep three questions separate: **content execution** (generate an output), **grading** (check output against criteria), and **routing** (which skill the host loads). Explicitly including a skill in the input does not test native routing. CI green is not a quality verdict.
 
 ## Evidence already collected
@@ -58,6 +58,33 @@ The maintainer approved the run. Commit `08a3fad` was fast-forwarded onto `test/
 - **Design:** all nine answers give Case Service sole ownership of case state, give the worker delivery and retries, never reopen the case on failed delivery, and leave the provider undecided (as an adapter or port). Several also make up an Open → Closed lifecycle and outbox details. The rubric does not penalize that, nor the interface signatures some baseline and full-skill answers include.
 
 **What this does and does not show:** this time every answer finished, so the arms can be compared at the same settings, unlike run 50812362219. On these three cases the full skill did not beat the baseline: it tied on Specify and Design and was worse on Model. This is three fixtures, three seeded repeats and one free model, graded by one reader. It is not evidence about other models or real host routing, and the answer format changed the prompt, so these totals are not directly comparable to the earlier run. No skill was changed. Per T44, revise `model` only if held-out cases on more than one executor show the same weakening of a stated terminal rule.
+
+## Held-out and routing cases (T44, written, not run)
+
+- `plugin/evals/`: six held-out behavior cases and 40 trigger cases for Specify, Model and Design, so each has 8 should-fire and 8 near-miss cases. New graders check the correct sibling too: `wrong-sibling-absent` on should-fire and behavior cases, `sibling-fired` on near-misses (see `docs/EVALS.md`). Run with `claude plugin eval ./plugin --trust-plugin --tag heldout -j 4 --max-cost-usd 20 --json out.json`. It bills the maintainer's Claude credential. Estimate from earlier per-run costs: about $15–20 for 120 trigger runs plus 36 behavior runs with and without the plugin. Not run.
+- `tests/fixtures/behavior-heldout.json`: the held-out Specify, Model and Design prompts for the OpenRouter executor, with their rubrics. The script sends only `id`, `skill` and `prompt`, and accepts only the two public fixture files. Neither the Model nor the Design prompt copies a skill example, unlike the original smoke cases. To run it, add `CORE_SKILLS_FIXTURES: behavior-heldout.json` to the workflow step's `env`. That push starts one 27-request batch on the free route, so it needs approval first.
+- The new Model case `model-loan-lifecycle` states a final state outright ("A closed loan is final"). It checks whether the weakening seen in the Model full-skill answers repeats on a case the skill has not seen.
+
+## Judge calibration (T45)
+
+- **Laya** ([run 50824657689](https://github.com/bassemZohdy/core-skills/actions/runs/50824657689), started by hand on `7303e42`; nothing else ran): the labeled set `tests/fixtures/judge-labels.json` has 112 items over ten requirements. 90 are real answers with human labels (4 FAIL), and 22 are hand edits: 10 omissions and 12 contradictions. Of the 26 expected FAILs, Laya said FAIL on 2, UNCERTAIN on 5 and PASS on 19, including every contradiction. Of the 86 expected PASSes: 71 PASS, 3 UNCERTAIN, 0 FAIL, 12 skipped (over 512 tokens). Conclusion: Laya is a near-constant PASS on this set and must not gate anything. Rows are in `docs/eval-runs/laya-50824657689.jsonl`.
+- **Jev** (TypeSafe's decision model). The maintainer asked for a Jev key on Dec 21. The key goes in a GitHub Actions secret named `TYPESAFE_API_KEY`, added by the maintainer (Settings → Secrets and variables → Actions). The session never reads or handles the value. `.github/workflows/jev-key-probe.yml` is a manual check that lists models at `https://api.typesafe.ai/v1/models` and sends no content. That endpoint comes from third-party guides (Apidog, Flavio Copes); TypeSafe's own reference has not been read, because its pages and those guides are blocked in this container. Write the judge client only after the probe passes and the request format is confirmed, then score it on the same `judge-labels.json`. Reported pricing is unconfirmed, so a billed run also needs approval.
+- **Decision models on OpenRouter:** a community tutorial (not read directly; found by search) describes `https://openrouter.ai/api/alpha/decisions` with model id `typesafe/jev-1.13` and the normal `OPENROUTER_API_KEY`. If that is right, the existing OpenRouter secret could reach Jev without a TypeSafe key. Unconfirmed: OpenRouter's catalogue could not be read from this session (the host is blocked here and the fetch was refused), and the price is unknown. The current pilot's zero-price cap would refuse a paid route.
+
+## Open decisions (Dec 21, 2026)
+
+T46 recommendation; the maintainer decides:
+
+| Item | Recommendation | Why |
+| --- | --- | --- |
+| `validate.yml`, the unit tests and fixtures, `docs/eval-runs/` | Keep | Keyless, deterministic, and they protect the evidence |
+| OpenRouter executor | Keep, but make it manual-only (`workflow_dispatch`) | Today any push to PR #23 that does not say `[skip ci]` starts another 27-request batch, because the path filter sees the whole PR diff |
+| Laya pilot | Keep as an optional manual run; no gate | Near-constant PASS on the labeled set |
+| Jev key probe | Keep manual-only | Sends no content; useful once the secret exists |
+| SmolLM2 pilot | Drop, or make it manual-only | It tested CI plumbing only; it says nothing about quality |
+| Groq pilot | Remove | Parked since HTTP 403; it only adds skipped runs |
+| Plugin version and release | No bump, no publish | PR #23 changes no skill text; the evidence does not show the full skills beating the baseline |
+| PR #23 | Merge only once the maintainer chooses the items above and CI passes on that final commit | Draft and experimental |
 
 ## Resume the hosted executor
 

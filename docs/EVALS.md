@@ -4,6 +4,7 @@ Two kinds of case live in `plugin/evals/`, run with `claude plugin eval` (Claude
 
 - **Behavior cases** (16, two per skill; for example `review-clean-diff-no-manufactured-findings`): a realistic prompt aimed at something a default model may get wrong, an LLM-judged `criteria` grader, and a `skill-fired` grader.
 - **Trigger cases** (80, `trigger-<skill>-yes-N` and `trigger-<skill>-no-N`; five of each per skill; queries 1-3 were used to tune descriptions, 4-5 are held out): a prompt that should (yes) or should not (no, a near miss that belongs to a sibling skill) load the named skill, graded only by whether the `Skill` tool was called for it.
+- **Held-out cases for Specify, Model and Design** (added 2026-12-21, tag `heldout`, not run yet): six behavior cases (`specify-trial-limits`, `specify-vague-fast-safe`, `model-loan-lifecycle`, `model-course-catalog`, `design-upload-scan`, `design-email-worker-ownership`) and 40 trigger cases, so these three skills now have eight should-fire and eight near-miss cases each, like the other eight. Each new should-fire and behavior case also has a `wrong-sibling-absent` grader (the closest sibling must not load). Each new near-miss has a `sibling-fired` grader naming the skill that should load instead, except `trigger-model-no-8`, a plain format conversion that no skill should handle. None of these prompts reuse a skill's own example. Run them with `--tag heldout`.
 
 ## Running
 
@@ -44,6 +45,8 @@ The regular GitHub Actions unit-test step also checks three behavior rubrics for
 ## Advisory Laya decision-model pilot
 
 The separate Laya judge pilot workflow compares five synthetic candidate outputs against a single semantic assertion. It uses a pinned community INT4 ONNX export on CPU with no API credentials. Downloads are verified and cached. Verdicts and timings are recorded even when the judge disagrees with the known labels; the experiment is not a merge gate. The two answer orders must agree and both scores must clear the provisional threshold, otherwise the result is UNCERTAIN. This probes the judge, not fresh skill execution or skill selection.
+
+**Labeled-set calibration, 2026-12-21 ([run 50824657689](https://github.com/bassemZohdy/core-skills/actions/runs/50824657689), rows in `docs/eval-runs/laya-50824657689.jsonl`).** The pilot also scores `tests/fixtures/judge-labels.json`: 112 yes/no items over ten requirements. 90 are real answers from OpenRouter run 50816314241 with human labels (4 FAIL), and 22 are hand edits that omit (10) or contradict (12) one requirement. Of 26 expected FAIL items, Laya returned FAIL on 2, UNCERTAIN on 5, and PASS on 19 (all 12 contradictions; 7 of 10 omissions). Of 86 expected PASS items: 71 PASS, 3 UNCERTAIN, 0 FAIL, and 12 skipped because the full-skill Design answers exceed its 512-token input. It says PASS to almost everything, so it must not gate merges or skill changes.
 
 Run locally with the same pinned dependencies listed in the workflow: `bash scripts/fetch-laya-pilot.sh /tmp/laya-pilot` then `python scripts/laya-pilot.py /tmp/laya-pilot`. First inference and later timings are reported separately from model startup.
 
