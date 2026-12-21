@@ -13,8 +13,6 @@ jobs:
   advisory:
     runs-on: ubuntu-latest
     timeout-minutes: 6
-    env:
-      PILOT_DIR: ${{ runner.temp }}/smol-executor
     steps:
       - uses: actions/checkout@v7
         with:
@@ -29,6 +27,8 @@ jobs:
           key: smol-executor-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/workflows/smol-execution-pilot.yml') }}
       - name: Fetch and verify pinned downloads
         shell: bash
+        env:
+          PILOT_DIR: ${{ runner.temp }}/smol-executor
         run: |
           set -euo pipefail
           mkdir -p "$PILOT_DIR/downloads"
@@ -46,6 +46,8 @@ jobs:
           unzip -oq llama.zip -d "$PILOT_DIR/runtime"
       - name: Generate paired outputs (not a merge gate)
         shell: bash
+        env:
+          PILOT_DIR: ${{ runner.temp }}/smol-executor
         run: |
           set -euo pipefail
           bin="$PILOT_DIR/runtime/build/bin"
