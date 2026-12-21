@@ -4,6 +4,11 @@ All notable changes to this repository. The first tag is `v0.1.0`; `v0.1.1` is t
 
 ## Unreleased
 
+### Added
+- Model for explicit system or domain representations, in text or another suitable format.
+- Design for solution structure, responsibility boundaries, interfaces, and trade-offs.
+- Specify, the ninth skill: turn agreed needs into bounded, testable requirements without designing the implementation.
+
 ## 0.1.1 - 2026-12-18
 
 Published in the Claude plugin directory as Reasoning Skills on 2026-12-15, from the generated edition `directory/claude/reasoning-skills` (the plugin without `evals/`, plus the listing links and icon). `PRIVACY.md` and `SECURITY.md` added.

@@ -76,6 +76,8 @@ Scale to the task. For brief need discovery, give a short understanding and the 
 
 ## Relationship to other skills
 
+- **Specify:** records the behavior and criteria once enough is known; investigate gathers the missing facts.
+
 - **Analyze:** examines evidence already in hand for patterns and causes. Investigate decides what still has to be learned and how.
 - **Research:** finds and assesses external sources. Investigate also asks people and inspects systems, files, and logs.
 - **Plan:** turns a sufficiently understood goal into action. Investigate may hand off prerequisites but does not plan or execute.

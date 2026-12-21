@@ -50,6 +50,10 @@ Answer normally. When verification materially affects a conclusion, link the sup
 
 ## Relationship to other skills
 
+- **Model:** represents how multiple concepts relate or behave; Define settles what an individual term means.
+
+- **Specify:** turns a need into requirements and acceptance criteria. Define only resolves a term when its meaning changes the requirement.
+
 - **Research:** finds sources. Define settles the meaning of a term, and uses Research only when a consequential ambiguity needs a primary source.
 
 ## Examples
