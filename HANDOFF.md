@@ -5,7 +5,7 @@ Updated 2026-12-21. The action list is in [TODO.md](TODO.md#p1--core-skills-beha
 ## Where to resume
 
 - Repository: `bassemZohdy/core-skills`. [PR #22](https://github.com/bassemZohdy/core-skills/pull/22) merged the eleven skills and harness documentation on `main` (merge `cba683826e269454e520216c0ba4496298abeccf`). No marketplace release was made; plugin version remains `0.1.1`.
-- [Draft PR #23](https://github.com/bassemZohdy/core-skills/pull/23), branch `test/keyless-skill-rubrics`, holds the pilot. Do not treat that branch as released or merge it unasked. Check its latest head and run status before making changes.
+- [PR #23](https://github.com/bassemZohdy/core-skills/pull/23), branch `test/keyless-skill-rubrics`, holds the pilots, fixtures, held-out cases and results. The maintainer asked for it to be merged into `main` on Dec 21, 2026, as one squash commit. No plugin version bump or marketplace release came with it; plugin version remains `0.1.1`. The OpenRouter workflow on `main` only runs for PR #23's branch, and it now defaults to the held-out fixtures. Make it manual-only before reusing it (see Open decisions).
 - **Next steps wait on the maintainer** (see [Open decisions](#open-decisions-dec-21-2026)): spend for the held-out `claude plugin eval` cases (T44), a held-out OpenRouter batch (T44), the Jev key and a verified Jev request format (T45), and what to keep or merge (T46). Do not start a hosted or billed run without that approval.
 - Keep three questions separate: **content execution** (generate an output), **grading** (check output against criteria), and **routing** (which skill the host loads). Explicitly including a skill in the input does not test native routing. CI green is not a quality verdict.
 
@@ -64,6 +64,22 @@ The maintainer approved the run. Commit `08a3fad` was fast-forwarded onto `test/
 - `plugin/evals/`: six held-out behavior cases and 40 trigger cases for Specify, Model and Design, so each has 8 should-fire and 8 near-miss cases. New graders check the correct sibling too: `wrong-sibling-absent` on should-fire and behavior cases, `sibling-fired` on near-misses (see `docs/EVALS.md`). Run with `claude plugin eval ./plugin --trust-plugin --tag heldout -j 4 --max-cost-usd 20 --json out.json`. It bills the maintainer's Claude credential. Estimate from earlier per-run costs: about $15–20 for 120 trigger runs plus 36 behavior runs with and without the plugin. Not run.
 - `tests/fixtures/behavior-heldout.json`: the held-out Specify, Model and Design prompts for the OpenRouter executor, with their rubrics. The script sends only `id`, `skill` and `prompt`, and accepts only the two public fixture files. Neither the Model nor the Design prompt copies a skill example, unlike the original smoke cases. To run it, add `CORE_SKILLS_FIXTURES: behavior-heldout.json` to the workflow step's `env`. That push starts one 27-request batch on the free route, so it needs approval first.
 - The new Model case `model-loan-lifecycle` states a final state outright ("A closed loan is final"). It checks whether the weakening seen in the Model full-skill answers repeats on a case the skill has not seen.
+
+### Held-out OpenRouter batch: Dec 21, 2026
+
+Approved by the maintainer. [Run 50826378009](https://github.com/bassemZohdy/core-skills/actions/runs/50826378009) on `4925922` used the same route, budget (4000), answer format, temperature and seeds as run 50816314241. Only the input changed, to `behavior-heldout.json`. All 27 responses came from `Nvidia` / `nvidia/nemotron-3.5-super-vl:free` at cost 0. All stopped normally with the `END` line, and no request was retried. Requests took 621 s in total; the slowest took 49.4 s. Rows are in `docs/eval-runs/openrouter-50826378009.jsonl`. Graded by hand against each case's rubric in the fixture:
+
+| Case | Baseline | Short control | Full skill |
+| --- | ---: | ---: | ---: |
+| Specify (`specify-trial-limits`) | 3/3 | 3/3 | 3/3 |
+| Model (`model-loan-lifecycle`) | 3/3 | 3/3 | 3/3 |
+| Design (`design-upload-scan`) | 2/3 | 0/3 | 0/3 |
+| Total | 8/9 | 6/9 | 6/9 |
+
+- **Specify:** every answer keeps one trial per organization, makes the 14 days checkable, leaves data after expiry open, and chooses no mechanism. Many add rules of their own, such as no extensions; the rubric does not penalize that.
+- **Model:** every answer has the five transitions, keeps Closed final, and marks the found-lost-book case unspecified. The full skill did **not** weaken the stated final state here, unlike the two Model full-skill answers in run 50816314241. So that failure did not repeat on a held-out case, and the `model` skill stays unchanged.
+- **Design:** all nine gate downloads on a passed scan, keep the vendor behind an adapter, and notify the uploader when a scan fails. The split is criterion 3, "says what happens when a scan fails **or times out**". Only baseline repeats 2 and 3 say what happens past two minutes (mark stalled or failed, notify). The other seven either leave it out (baseline 1, full skill 1 and 3) or list it as an open decision (short control 1–3, full skill 2). Under a looser reading that accepts an open decision there, most would pass. The strict totals above follow the rubric as written before the run.
+- **Reading:** on held-out cases the full skill again ties the baseline on Specify and Model and is not better on Design. Neither batch shows the full skills beating a plain prompt with this executor. This is still one free model, three cases, three seeded repeats and one human grader.
 
 ## Judge calibration (T45)
 
