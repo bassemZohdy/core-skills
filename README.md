@@ -2,6 +2,16 @@
 
 Independent, platform-agnostic skills for clear, evidence-based work with AI agents. Each works on its own; none requires a particular model, subagent, or orchestration engine.
 
+## Why “Core Skills”?
+
+**Core Skills** is the project. **Reasoning Skills** (`reasoning-skills`) is the installable plugin name.
+
+“Core” means reusable building blocks for reasoning, modeling, design, and verification. It does not mean introductory skills, defaults inherited by every agent, or a required sequence. Use one skill directly, compose several in a workflow, or substitute an equivalent capability your host already provides.
+
+The **harness** (the host or workflow that runs the agent) owns skill selection and sequencing, permissions, approvals, and tool access. Each skill describes how to perform its task and what result to hand back when invoked. Installing the plugin does not guarantee any particular skill is selected, and a skill does not override host instructions or grant additional authority.
+
+For example, if a harness already has a verification stage, it can call `validate` inside that stage or keep its existing checks. It does not need a second verification stage just because the plugin is installed. If a testable specification already exists, a workflow can also go straight to `plan` without invoking `specify`.
+
 | Skill | Use it to |
 | --- | --- |
 | `define` | Keep technical terms and concept boundaries accurate; settle what a term means. |
