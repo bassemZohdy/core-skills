@@ -46,3 +46,7 @@ The regular GitHub Actions unit-test step also checks three behavior rubrics for
 The separate Laya judge pilot workflow compares five synthetic candidate outputs against a single semantic assertion. It uses a pinned community INT4 ONNX export on CPU with no API credentials. Downloads are verified and cached. Verdicts and timings are recorded even when the judge disagrees with the known labels; the experiment is not a merge gate. The two answer orders must agree and both scores must clear the provisional threshold, otherwise the result is UNCERTAIN. This probes the judge, not fresh skill execution or skill selection.
 
 Run locally with the same pinned dependencies listed in the workflow: `bash scripts/fetch-laya-pilot.sh /tmp/laya-pilot` then `python scripts/laya-pilot.py /tmp/laya-pilot`. First inference and later timings are reported separately from model startup.
+
+## Advisory SmolLM2 execution pilot
+
+The Keyless skill execution pilot runs the synthetic Specify, Model, and Design prompts with the same CPU model, sampling settings and output budget, with and without the explicit skill instructions. Both arms have the same base prompt. The logs and job summary contain raw outputs and latency for independent assessment. It does not test automatic skill routing, use the model as a judge, or make generated quality a merge gate. Model and runtime downloads are pinned, checked, and cached. The Laya judge pilot remains a separate workflow.
