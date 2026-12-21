@@ -29,7 +29,34 @@ def completion(key, prompt, seed):
                 return json.load(response), round(time.monotonic()-started, 2)
         except HTTPError as err:
             if err.code not in (429, 500, 502, 503, 504) or attempt == 2:
-                raise RuntimeError(f"Groq returned HTTP {err.code}; no fallback model used") from None
+                reason = "unclassified_error"
+                try:
+                    error = json.loads(err.read(8192)).get("error", {})
+                    code = error.get("code")
+                    allowed_codes = {
+                        "model_permission_blocked_org", "model_permission_blocked_project",
+                        "model_not_found", "invalid_api_key", "organization_restricted",
+                        "account_restricted", "organization_not_active", "project_not_active",
+                        "unsupported_country_region_territory", "invalid_request_error",
+                    }
+                    if code in allowed_codes:
+                        reason = code
+                    else:
+                        message = str(error.get("message", "")).lower()
+                        keywords = {
+                            "ip_allowlist_restriction": ("ip allowlist", "ip address not allowed", "ip restrictions"),
+                            "region_restriction": ("unsupported country", "unsupported region", "not available in your country"),
+                            "account_or_project_restriction": ("organization", "project", "account"),
+                            "endpoint_permission_restriction": ("permission", "not authorized", "forbidden"),
+                        }
+                        for label, needles in keywords.items():
+                            if any(word in message for word in needles):
+                                reason = label
+                                break
+                except (ValueError, AttributeError, TypeError):
+                    if err.headers.get("Content-Type", "").startswith("text/html"):
+                        reason = "non_json_access_denial"
+                raise RuntimeError(f"Groq returned HTTP {err.code} ({reason}); no fallback model used") from None
             retry = err.headers.get("Retry-After", "")
             seconds = max(2.0, min(60.0, float(retry))) if retry.isdecimal() else (12 if err.code == 429 else 3)
             print(f"Retrying provider HTTP {err.code} after {seconds}s", file=sys.stderr, flush=True)
