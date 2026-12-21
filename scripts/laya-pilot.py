@@ -102,7 +102,7 @@ def main():
 
 
 def labeled(session, tok, config):
-    """Score the hand-labeled set: real answers plus omission and contradiction edits."""
+    """Score the labeled set: real answers plus omission and contradiction edits."""
     temperature = min(5.0, max(0.5, float(config["temperature_by_options"]["choice:2"])))
     totals = {}
     for item in json.loads(LABELS.read_text(encoding="utf-8")):
