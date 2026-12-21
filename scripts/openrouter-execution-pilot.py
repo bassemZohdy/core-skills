@@ -10,6 +10,17 @@ from urllib.request import Request, urlopen
 MODEL = "nvidia/nemotron-3.5-super-vl:free"
 KNOWN_MODELS = {MODEL, "nvidia/nemotron-3.5-super-vl-20261015:free"}
 ARMS = ("baseline", "short-control", "full-skill")
+# One completion budget for every arm. On this route it also covers the hidden
+# reasoning: in run 50812362219 a 72-word answer used 522 tokens, and all nine
+# full-skill answers stopped at the old 850-token cap.
+MAX_TOKENS = 4000
+REQUEST_TIMEOUT = 180
+END_MARKER = "END"
+BASE = "Carry out the user request accurately and concisely."
+# Format only, identical in every arm; it must not hint at any expected answer.
+CONTRACT = ("Answer in plain text or Markdown, at most 300 words. Do not restate the task "
+            "or these instructions. When the answer is complete, add a final line that "
+            f"contains only {END_MARKER}.")
 CONTROL = {
     "specify": "State the requirements as testable acceptance criteria. List undecided items separately. Do not choose an implementation.",
     "model": "List allowed transitions in arrow notation, identify terminal states, and list unspecified transitions separately. Do not invent rules.",
@@ -17,22 +28,42 @@ CONTROL = {
 }
 
 
-def completion(key, prompt, seed):
-    body = dict(
+def build_prompt(root, case, arm):
+    parts = [BASE]
+    if arm == "short-control":
+        parts.append(CONTROL[case["skill"]])
+    elif arm == "full-skill":
+        parts.append((root / "plugin/skills" / case["skill"] / "SKILL.md").read_text())
+    elif arm != "baseline":
+        raise ValueError(f"unknown arm {arm}")
+    parts += ["## Answer format\n" + CONTRACT, "## Task\n" + case["prompt"]]
+    return "\n\n".join(parts)
+
+
+def complete_answer(text):
+    lines = (text or "").rstrip().splitlines()
+    return bool(lines) and lines[-1].strip() == END_MARKER
+
+
+def request_body(prompt, seed):
+    return dict(
         model=MODEL, messages=[dict(role="user", content=prompt)],
-        temperature=0, seed=seed, max_tokens=850,
+        temperature=0, seed=seed, max_tokens=MAX_TOKENS,
         reasoning={"effort": "low", "exclude": True},
         provider={"only": ["nvidia"], "allow_fallbacks": False,
                   "max_price": {"prompt": 0, "completion": 0}},
         usage={"include": True},
     )
+
+
+def completion(key, prompt, seed):
     request = Request("https://openrouter.ai/api/v1/chat/completions",
-                      data=json.dumps(body).encode(),
+                      data=json.dumps(request_body(prompt, seed)).encode(),
                       headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
     started = time.monotonic()
     for attempt in range(2):
         try:
-            with urlopen(request, timeout=45) as response:
+            with urlopen(request, timeout=REQUEST_TIMEOUT) as response:
                 result = json.load(response)
             if result.get("error"):
                 code = result["error"].get("code")
@@ -74,18 +105,16 @@ def main():
                 if requests:
                     time.sleep(4)
                 requests += 1
-                instructions = "Carry out the user request accurately and concisely."
-                if arm == "short-control":
-                    instructions += "\n\n" + CONTROL[c["skill"]]
-                if arm == "full-skill":
-                    instructions += "\n\n" + (root / "plugin/skills" / c["skill"] / "SKILL.md").read_text()
-                result, latency = completion(key, instructions + "\n\n## Task\n" + c["prompt"], 42+repeat)
+                result, latency = completion(key, build_prompt(root, c, arm), 42+repeat)
                 choice = result["choices"][0]
+                text = choice["message"]["content"]
                 print(json.dumps(dict(id=c["id"], arm=arm, repeat=repeat+1, model=result["model"],
                                       provider=result["provider"], seconds=latency, finished=choice["finish_reason"],
+                                      end_marker=complete_answer(text), max_tokens=MAX_TOKENS,
+                                      prompt_tokens=result.get("usage", {}).get("prompt_tokens"),
                                       completion_tokens=result.get("usage", {}).get("completion_tokens"),
                                       cost=result.get("usage", {}).get("cost"),
-                                      text=choice["message"]["content"])), flush=True)
+                                      text=text)), flush=True)
 
 
 if __name__ == "__main__":

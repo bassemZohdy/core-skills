@@ -35,6 +35,16 @@ The [job](https://github.com/bassemZohdy/core-skills/actions/runs/50812362219/jo
 
 No full-skill response finished normally, so don't claim the full skills reduce quality or select a winner from these pass totals. Before considering a new authorized batch, inspect an appropriate larger shared completion budget (which includes reasoning for this route) and a concise common answer contract, then compare at the same settings. Keep T43 open for that budget-controlled comparison. No additional run was dispatched.
 
+### Prepared budget-controlled rerun (not dispatched)
+
+Prepared on branch `claude/peaceful-hamilton-uegqke`, which has no PR, so the workflow cannot start from it. Nothing was sent to OpenRouter.
+
+- **Budget:** `max_tokens` goes from 850 to 4000 for every arm. In run 50812362219 the normally stopped answers used 277–804 completion tokens for 20–214 visible words, so most of the budget went to hidden reasoning.
+- **Shared answer contract**, placed after the arm text and before the task in all three arms: at most 300 words, no restating the task, last line `END`. It sets format only and carries no expected answer (offline test `tests/test_openrouter_pilot.py`).
+- **Pass gate:** a response counts as finished only when `finish_reason` is `stop` *and* `end_marker` is true. The output rows now also record `max_tokens` and `prompt_tokens`.
+- **Timeouts:** the earlier job took about 8 min 50 s against a 9-minute limit, and its slowest request took 43.9 s against a 45 s timeout. The request timeout is now 180 s and the job limit 45 min.
+- **To run it** (needs the maintainer's go-ahead): bring these commits onto `test/keyless-skill-rubrics`. The path filter on PR #23 then starts exactly one 27-request job. Grade it with the same rubric as above.
+
 ## Resume the hosted executor
 
 1. Read the OpenRouter run above and its job summary/logs first. Do not restart a good or still-running job. The proposed executor is `nvidia/nemotron-3.5-super-vl:free`, NVIDIA only, with fallbacks off and zero-price caps. The owner added `OPENROUTER_API_KEY` as a GitHub Actions secret. The credential was never read or copied into the repository. Leave the Groq secret alone unless the owner asks to change it.

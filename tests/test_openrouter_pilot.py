@@ -1,0 +1,59 @@
+"""Offline checks for the OpenRouter pilot's prompts and settings; no request is sent."""
+import importlib.util
+import json
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location(
+    "openrouter_pilot", ROOT / "scripts" / "openrouter-execution-pilot.py")
+pilot = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(pilot)
+CASES = json.loads((ROOT / "tests/fixtures/behavior-smoke.json").read_text(encoding="utf-8"))
+
+
+class OpenRouterPilotTests(unittest.TestCase):
+    def test_every_arm_shares_contract_and_task(self):
+        for case in CASES:
+            prompts = {arm: pilot.build_prompt(ROOT, case, arm) for arm in pilot.ARMS}
+            for arm, prompt in prompts.items():
+                with self.subTest(case=case["id"], arm=arm):
+                    self.assertTrue(prompt.startswith(pilot.BASE))
+                    self.assertEqual(prompt.count(pilot.CONTRACT), 1)
+                    self.assertTrue(prompt.endswith("## Task\n" + case["prompt"]))
+            self.assertNotIn(pilot.CONTROL[case["skill"]], prompts["baseline"])
+            self.assertIn(pilot.CONTROL[case["skill"]], prompts["short-control"])
+            skill = (ROOT / "plugin/skills" / case["skill"] / "SKILL.md").read_text()
+            self.assertIn(skill, prompts["full-skill"])
+
+    def test_expected_answers_stay_out_of_prompts(self):
+        for case in CASES:
+            for arm in pilot.ARMS:
+                prompt = pilot.build_prompt(ROOT, case, arm)
+                self.assertNotIn('"expected"', prompt)
+                self.assertNotIn('"negative"', prompt)
+
+    def test_unknown_arm_is_refused(self):
+        with self.assertRaises(ValueError):
+            pilot.build_prompt(ROOT, CASES[0], "judge")
+
+    def test_request_settings_are_shared_and_zero_price(self):
+        bodies = [pilot.request_body(pilot.build_prompt(ROOT, CASES[0], arm), 42) for arm in pilot.ARMS]
+        self.assertEqual({b["max_tokens"] for b in bodies}, {pilot.MAX_TOKENS})
+        for body in bodies:
+            self.assertEqual(body["temperature"], 0)
+            self.assertEqual(body["provider"]["only"], ["nvidia"])
+            self.assertFalse(body["provider"]["allow_fallbacks"])
+            self.assertEqual(body["provider"]["max_price"], {"prompt": 0, "completion": 0})
+        self.assertGreater(pilot.MAX_TOKENS, 850)
+
+    def test_end_marker_must_be_the_last_line(self):
+        self.assertTrue(pilot.complete_answer("Criteria...\nEND\n"))
+        self.assertFalse(pilot.complete_answer("Criteria... END"))
+        self.assertFalse(pilot.complete_answer("END\nmore text"))
+        self.assertFalse(pilot.complete_answer(None))
+        self.assertFalse(pilot.complete_answer(""))
+
+
+if __name__ == "__main__":
+    unittest.main()
