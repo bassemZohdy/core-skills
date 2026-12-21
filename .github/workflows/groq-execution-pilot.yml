@@ -1,0 +1,35 @@
+name: Groq skill execution comparison
+on:
+  push:
+    branches: [test/keyless-skill-rubrics]
+    paths:
+      - '.github/workflows/groq-execution-pilot.yml'
+      - 'scripts/groq-execution-pilot.py'
+permissions:
+  contents: read
+concurrency:
+  group: groq-executor-pilot
+  cancel-in-progress: false
+jobs:
+  advisory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Generate outputs for independent review
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          set -o pipefail
+          python scripts/groq-execution-pilot.py | tee groq-execution.jsonl
+          {
+            echo '### Groq executor outputs (not a merge gate)'
+            echo '~~~json'
+            cat groq-execution.jsonl
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
