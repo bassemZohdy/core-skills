@@ -2,7 +2,7 @@
 
 Review date: 2026-11-11, against commit `7849588`. Scope: all eight `plugin/skills/*/SKILL.md`, both plugin manifests, both marketplace files, `scripts/check.py`, CI, README and docs.
 
-**Progress:** [██████████████████████████████] 40/40 (100%) · P0 5/5 · P1 9/9 · P2 21/21 · P3 5/5
+**Progress:** [███████████████████████████░░░] 43/47 (91%) · P0 5/5 · P1 12/16 · P2 21/21 · P3 5/5
 
 ## How this was checked
 
@@ -279,3 +279,15 @@ Note (2026-12-05, supersedes D2): the Claude manifest now pins `version` `0.1.0`
 4. T15–T28: content fixes, re-running the quality evals after each skill.
 5. T29–T34: manifests, checker, CI.
 6. T14, T35–T39: host smoke tests, docs, first tagged release.
+
+## P1 — Core Skills behavior evaluation (2026-12-21)
+
+Baseline: 11 skills are merged on `main` in PR #22, not released. The experimental CI work is in [draft PR #23](https://github.com/bassemZohdy/core-skills/pull/23). See [HANDOFF.md](HANDOFF.md) for verified evidence and restart steps. This section supersedes older notes that imply only eight skills exist or no live behavior probes have run.
+
+- [x] **T40 Add keyless grader and executor smoke tests.** The deterministic tests exercise known-good and deliberately wrong outputs. Run the SmolLM2 control comparison on Actions; preserve as a plumbing check, not a quality verdict.
+- [x] **T41 Pilot a local decision-model judge.** Pin and verify the Laya INT4 weights, restore the Actions cache, and measure false passes and abstentions. Keep Laya advisory; the available results do not support a merge gate.
+- [x] **T42 Diagnose and park Groq access.** The trusted Actions run returned HTTP 403 for GPT-OSS 120B, the model list, and Qwen. Do not retry unless access changes or the maintainer explicitly requests a new probe.
+- [ ] **T43 Finish and grade the hosted executor comparison.** Inspect the existing OpenRouter run before starting another. Confirm the actual provider, model, zero cost, complete outputs, and termination reasons. Grade each of the three cases across baseline, short control, and full skill arms and three repeats using the same criteria. Preserve the per-case results and observable evidence. If blocked or partial, record the exact blocker and review only observed outputs. Do not switch to paid routing without the maintainer's approval.
+- [ ] **T44 Broaden and separate behavior from routing.** Add held-out tasks and adversarial near-misses, reuse the same rubric across models, and test native skill selection separately in the intended host. Assert the correct sibling, absence of the wrong skill, and the resulting artifact. Only revise a skill when a reproducible failure points to its instructions rather than to the executor, prompt budget, harness, or judge.
+- [ ] **T45 Calibrate any semantic judge before gating.** Grow the labeled set beyond one requirement, cover omissions and contradictions, and report false passes and abstentions separately. Keep deterministic requirements as code assertions. Only consider Jev or another hosted judge if separately approved and measure it on the same independently labeled examples; its credential is not set up by this work.
+- [ ] **T46 Decide what to keep and release.** Review experimental workflows, keep hosted testing advisory and explicitly authorized, and verify CI on the final review commit. Do not merge PR #23 or bump/publish the plugin without maintainer direction.
