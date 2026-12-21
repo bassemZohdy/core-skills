@@ -39,6 +39,11 @@ def classify(session, tok, state, assertion, temperature, reverse=False):
                  marker_pos=np.array([markers], dtype=np.int64),
                  marker_mask=np.ones((1, 2), dtype=np.int64),
                  qtype=np.array([0], dtype=np.int64))
+    for input_spec in session.get_inputs():
+        if input_spec.type == "tensor(bool)":
+            feeds[input_spec.name] = feeds[input_spec.name].astype(np.bool_)
+        elif input_spec.type != "tensor(int64)":
+            raise ValueError(f"Unexpected model input type: {input_spec.name} {input_spec.type}")
     started = perf_counter()
     logits = session.run(["logits"], feeds)[0][0].astype(np.float64)
     latency = (perf_counter() - started) * 1000
