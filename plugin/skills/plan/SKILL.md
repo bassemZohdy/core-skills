@@ -99,6 +99,8 @@ When revising an existing plan, preserve accepted decisions and completed work, 
 
 ## Relationship to other skills
 
+- **Specify:** fixes the required behavior and acceptance criteria; plan sequences the work to achieve them.
+
 - **Investigate:** discovers what is unknown about the goal. Plan organizes action once the goal is sufficiently understood.
 - **Evaluate:** compares alternatives against criteria. Plan includes that comparison only when choosing a route is part of the work.
 

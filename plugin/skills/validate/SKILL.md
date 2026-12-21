@@ -62,6 +62,8 @@ Give a scoped verdict, supporting criteria and executed checks, actionable failu
 
 ## Relationship to other skills
 
+- **Specify:** states the acceptance criteria. Validate checks the delivered result against them.
+
 - **Review:** judges quality by inspection and reports findings. Validate runs checks against stated criteria and reports PASS, FAIL, or INCOMPLETE.
 
 ## Examples

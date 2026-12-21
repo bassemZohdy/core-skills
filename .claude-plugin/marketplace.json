@@ -4,13 +4,13 @@
     "name": "Bassem Zohdy"
   },
   "metadata": {
-    "description": "Portable, independent skills for defining, researching, analyzing, evaluating, reviewing, validating, planning, and investigating."
+    "description": "Portable, independent skills for defining, researching, analyzing, evaluating, reviewing, validating, specifying, planning, and investigating."
   },
   "plugins": [
     {
       "name": "reasoning-skills",
       "source": "./plugin",
-      "description": "Portable, independent skills for defining, researching, analyzing, evaluating, reviewing, validating, planning, and investigating."
+      "description": "Portable, independent skills for defining, researching, analyzing, evaluating, reviewing, validating, specifying, planning, and investigating."
     }
   ]
 }

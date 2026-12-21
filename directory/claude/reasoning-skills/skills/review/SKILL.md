@@ -56,6 +56,8 @@ Completing the review does not mean the artifact passed every criterion. Do not 
 
 ## Relationship to other skills
 
+- **Specify:** writes requirements and acceptance criteria. Review critiques their clarity, completeness, and risks.
+
 - **Evaluate:** judges an option against decision criteria. Review finds defects and risks in an artifact.
 - **Validate:** runs checks against stated criteria and reports pass, fail, or incomplete. Review judges by inspection and does not certify the result.
 

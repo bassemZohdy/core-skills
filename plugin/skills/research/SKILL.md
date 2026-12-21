@@ -85,6 +85,8 @@ Default output is a short answer with decisive sources, dates when material, and
 
 ## Relationship to other skills
 
+- **Specify:** uses evidence to record requirements; Research assesses the evidence rather than setting the contract.
+
 - **Analyze:** interprets evidence and explores relationships. Research locates and judges external evidence.
 - **Investigate:** discovers unknowns from people, systems, and files. Research covers outside sources.
 - **Define:** settles what a term means. Research supplies the sources when a meaning is disputed.
