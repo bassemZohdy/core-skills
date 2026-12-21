@@ -25,6 +25,7 @@ jobs:
       - name: Generate outputs through the pinned zero-price route
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CORE_SKILLS_FIXTURES: behavior-heldout.json
         run: |
           set -o pipefail
           python scripts/openrouter-execution-pilot.py | tee openrouter-execution.jsonl
