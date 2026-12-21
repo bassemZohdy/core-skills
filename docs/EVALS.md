@@ -40,3 +40,9 @@ Recorded to keep the claims below honest; the numbers are small and noisy.
 ## Keyless behavior-rubric smoke checks
 
 The regular GitHub Actions unit-test step also checks three behavior rubrics for Specify, Model, and Design. Run `python -m unittest discover -s tests -p 'test_behavior_rubrics.py' -v` to check them alone. It verifies that the grader accepts known-good structured results and rejects deliberately flawed results (such as an invented state transition or a missing acceptance case). This does not call an LLM, evaluate prose, or test skill selection. When comparing a real model with and without a skill, use identical prompts and output constraints, keep the expected answers out of the model context, and score both arms with the same criteria.
+
+## Advisory Laya decision-model pilot
+
+The separate Laya judge pilot workflow compares five synthetic candidate outputs against a single semantic assertion. It uses a pinned community INT4 ONNX export on CPU with no API credentials. Downloads are verified and cached. Verdicts and timings are recorded even when the judge disagrees with the known labels; the experiment is not a merge gate. The two answer orders must agree and both scores must clear the provisional threshold, otherwise the result is UNCERTAIN. This probes the judge, not fresh skill execution or skill selection.
+
+Run locally with the same pinned dependencies listed in the workflow: `bash scripts/fetch-laya-pilot.sh /tmp/laya-pilot` then `python scripts/laya-pilot.py /tmp/laya-pilot`. First inference and later timings are reported separately from model startup.

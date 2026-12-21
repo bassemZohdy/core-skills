@@ -1,0 +1,87 @@
+"""Advisory CPU pilot for Laya; no generative model or API key."""
+import argparse
+import json
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+import onnxruntime as ort
+from tokenizers import Tokenizer
+
+ROOT = Path(__file__).resolve().parents[1]
+CASES = ROOT / "tests" / "fixtures" / "laya-assertions.json"
+MIN_CONFIDENCE = 0.65
+
+
+def classify(session, tok, state, assertion, temperature, reverse=False):
+    special = {s: tok.token_to_id(s) for s in ("[CLS]", "[SEP]", "[MASK]")}
+    if None in special.values():
+        raise ValueError("Not the pinned English Laya tokenizer")
+    def encode(text):
+        for s in special:
+            text = text.replace(s, " ")
+        return tok.encode(text, add_special_tokens=False).ids
+    choices = [("PASS", "Yes: explicitly states the required uncertainty."),
+               ("FAIL", "No: omits or contradicts the required uncertainty.")]
+    if reverse:
+        choices.reverse()
+    head = encode("choice question: " + assertion)
+    ids = [special["[CLS]"], *head, special["[SEP]"]]
+    markers = []
+    for _, label in choices:
+        markers.append(len(ids))
+        ids.extend([special["[MASK]"], *encode(" " + label)])
+    ids.extend([special["[SEP]"], *encode(state), special["[SEP]"]])
+    if len(ids) > 512:
+        raise ValueError("Pilot input exceeds 512 tokens; no silent truncation")
+    x = np.array([ids], dtype=np.int64)
+    feeds = dict(input_ids=x, attention_mask=np.ones_like(x),
+                 marker_pos=np.array([markers], dtype=np.int64),
+                 marker_mask=np.ones((1, 2), dtype=np.int64),
+                 qtype=np.array([0], dtype=np.int64))
+    started = perf_counter()
+    logits = session.run(["logits"], feeds)[0][0].astype(np.float64)
+    latency = (perf_counter() - started) * 1000
+    if logits.shape != (2,) or not np.isfinite(logits).all():
+        raise ValueError("Unexpected decision logits")
+    scaled = logits / temperature
+    probabilities = np.exp(scaled - scaled.max())
+    probabilities /= probabilities.sum()
+    index = int(probabilities.argmax())
+    return choices[index][0], float(probabilities[index]), round(latency, 1)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("model_dir", type=Path)
+    args = parser.parse_args()
+    cases = json.loads(CASES.read_text(encoding="utf-8"))
+    started = perf_counter()
+    opt = ort.SessionOptions()
+    opt.intra_op_num_threads = 2
+    opt.inter_op_num_threads = 1
+    session = ort.InferenceSession(str(args.model_dir / "model_int4.onnx"),
+                                   sess_options=opt, providers=["CPUExecutionProvider"])
+    tok = Tokenizer.from_file(str(args.model_dir / "tokenizer.json"))
+    config = json.loads((args.model_dir / "rl_agent_config.json").read_text())
+    temperature = float(config.get("temperature_by_options", {}).get(
+        "choice:2", config.get("temperature", [1.0])[0]))
+    temperature = min(5.0, max(0.5, temperature))
+    print(json.dumps({"startup_ms": round((perf_counter()-started)*1000, 1),
+                      "temperature": temperature, "advisory": True}), flush=True)
+    correct = false_passes = inconclusive = 0
+    for case in cases:
+        forward = classify(session, tok, case["output"], case["assertion"], temperature)
+        reverse = classify(session, tok, case["output"], case["assertion"], temperature, True)
+        call = forward[0] if forward[0] == reverse[0] and min(forward[1], reverse[1]) >= MIN_CONFIDENCE else "UNCERTAIN"
+        correct += call == case["expected"]
+        false_passes += call == "PASS" and case["expected"] == "FAIL"
+        inconclusive += call == "UNCERTAIN"
+        print(json.dumps(dict(id=case["id"], expected=case["expected"], observed=call,
+                              forward=forward, reversed=reverse)), flush=True)
+    print(json.dumps(dict(cases=len(cases), correct=correct,
+                          false_passes=false_passes, inconclusive=inconclusive)), flush=True)
+
+
+if __name__ == "__main__":
+    main()
