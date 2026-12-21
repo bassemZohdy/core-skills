@@ -1,7 +1,6 @@
 name: Groq skill execution comparison
 on:
-  push:
-    branches: [test/keyless-skill-rubrics]
+  pull_request:
     paths:
       - '.github/workflows/groq-execution-pilot.yml'
       - 'scripts/groq-execution-pilot.py'
@@ -12,12 +11,14 @@ concurrency:
   cancel-in-progress: false
 jobs:
   advisory:
+    if: github.event.pull_request.number == 23 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'test/keyless-skill-rubrics'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
