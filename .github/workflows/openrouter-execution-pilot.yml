@@ -1,0 +1,36 @@
+name: OpenRouter free skill execution comparison
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/openrouter-execution-pilot.yml'
+      - 'scripts/openrouter-execution-pilot.py'
+permissions:
+  contents: read
+concurrency:
+  group: openrouter-free-executor-pilot
+  cancel-in-progress: false
+jobs:
+  advisory:
+    if: github.event.pull_request.number == 23 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'test/keyless-skill-rubrics'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Generate outputs through the pinned zero-price route
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          set -o pipefail
+          python scripts/openrouter-execution-pilot.py | tee openrouter-execution.jsonl
+          {
+            echo '### OpenRouter free executor outputs (not a merge gate)'
+            echo '~~~json'
+            cat openrouter-execution.jsonl
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
