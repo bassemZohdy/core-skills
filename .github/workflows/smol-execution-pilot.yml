@@ -1,0 +1,68 @@
+name: Keyless skill execution pilot
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/smol-execution-pilot.yml'
+      - 'scripts/smol-execution-pilot.py'
+      - 'tests/fixtures/behavior-smoke.json'
+      - 'plugin/skills/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  advisory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Cache public model and runtime archives
+        uses: actions/cache@v5
+        with:
+          path: ${{ runner.temp }}/smol-executor/downloads
+          key: smol-executor-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/workflows/smol-execution-pilot.yml') }}
+      - name: Fetch and verify pinned downloads
+        shell: bash
+        env:
+          PILOT_DIR: ${{ runner.temp }}/smol-executor
+        run: |
+          set -euo pipefail
+          mkdir -p "$PILOT_DIR/downloads"
+          cd "$PILOT_DIR/downloads"
+          fetch() {
+            local file="$1" url="$2" digest="$3"
+            if [ ! -f "$file" ]; then
+              curl -fLsS --retry 2 --max-time 90 "$url" -o "$file.part"
+              mv "$file.part" "$file"
+            fi
+            printf '%s  %s\n' "$digest" "$file" | sha256sum --check
+          }
+          fetch smol.gguf 'https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/09816acd5d99df7be770d85ea30822623dab342c/SmolLM2-135M-Instruct-Q4_K_M.gguf' '2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d'
+          fetch llama.zip 'https://github.com/ggml-org/llama.cpp/releases/download/b6500/llama-b6500-bin-ubuntu-x64.zip' '716803084e565fe779bc2d01ea576c418be141f8fabac97509bc6d7c3cd786b2'
+          unzip -oq llama.zip -d "$PILOT_DIR/runtime"
+      - name: Generate paired outputs (not a merge gate)
+        shell: bash
+        env:
+          PILOT_DIR: ${{ runner.temp }}/smol-executor
+        run: |
+          set -euo pipefail
+          bin="$PILOT_DIR/runtime/build/bin"
+          LD_LIBRARY_PATH="$bin" "$bin/llama-server" -m "$PILOT_DIR/downloads/smol.gguf" --host 127.0.0.1 --port 18767 -t 2 -c 2048 -np 1 > "$PILOT_DIR/server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..15}; do
+            if curl -fsS http://127.0.0.1:18767/health >/dev/null 2>&1; then break; fi
+            if ! kill -0 "$pid"; then cat "$PILOT_DIR/server.log"; exit 1; fi
+            sleep 1
+          done
+          python scripts/smol-execution-pilot.py . | tee "$PILOT_DIR/outputs.jsonl"
+          {
+            echo '### SmolLM2 executor, outputs for independent review'
+            echo '~~~json'
+            cat "$PILOT_DIR/outputs.jsonl"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"

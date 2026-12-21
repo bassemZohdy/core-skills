@@ -4,6 +4,7 @@ Two kinds of case live in `plugin/evals/`, run with `claude plugin eval` (Claude
 
 - **Behavior cases** (16, two per skill; for example `review-clean-diff-no-manufactured-findings`): a realistic prompt aimed at something a default model may get wrong, an LLM-judged `criteria` grader, and a `skill-fired` grader.
 - **Trigger cases** (80, `trigger-<skill>-yes-N` and `trigger-<skill>-no-N`; five of each per skill; queries 1-3 were used to tune descriptions, 4-5 are held out): a prompt that should (yes) or should not (no, a near miss that belongs to a sibling skill) load the named skill, graded only by whether the `Skill` tool was called for it.
+- **Held-out cases for Specify, Model and Design** (added 2026-12-21, tag `heldout`, not run yet): six behavior cases (`specify-trial-limits`, `specify-vague-fast-safe`, `model-loan-lifecycle`, `model-course-catalog`, `design-upload-scan`, `design-email-worker-ownership`) and 40 trigger cases, so these three skills now have eight should-fire and eight near-miss cases each, like the other eight. Each new should-fire and behavior case also has a `wrong-sibling-absent` grader (the closest sibling must not load). Each new near-miss has a `sibling-fired` grader naming the skill that should load instead, except `trigger-model-no-8`, a plain format conversion that no skill should handle. None of these prompts reuse a skill's own example. Run them with `--tag heldout`.
 
 ## Running
 
@@ -36,3 +37,19 @@ Recorded to keep the claims below honest; the numbers are small and noisy.
 **Final size (same day).** 128 trigger cases, eight of each kind per skill. Third run over the first 80: near-misses 40/40, should-fire 39/40. The newest 48 (3 runs): near-misses 72/72, should-fire 62/72 before description changes. All near-miss cases pass. Should-fire cases still below a 0.5 rate: `trigger-evaluate-yes-7` and `trigger-validate-yes-3`.
 
 **Update 2026-11-19 (Claude Code 2.1.325).** The `evaluate` and `validate` descriptions were extended for those two cases. Re-run of only those cases, plugin only, 3 runs each, about $0.56: `trigger-evaluate-yes-7` 3/3, `trigger-validate-yes-3` 3/3. Regression over the 32 `evaluate` and `validate` trigger cases, plugin only, about $5.15: near-misses 47/47 runs (3 runs per case, except `trigger-evaluate-no-7` with 2 because a cost cap cut the batch), should-fire 16/16 (1 run per case, so a weak check). Not re-run: the 96 trigger cases of the other six skills, whose descriptions did not change. The earlier runs were on 2.1.322, so the host version changed along with the descriptions. `trigger-evaluate-yes-7` was a held-out query and is now tuned against.
+
+## Keyless behavior-rubric smoke checks
+
+The regular GitHub Actions unit-test step also checks three behavior rubrics for Specify, Model, and Design. Run `python -m unittest discover -s tests -p 'test_behavior_rubrics.py' -v` to check them alone. It verifies that the grader accepts known-good structured results and rejects deliberately flawed results (such as an invented state transition or a missing acceptance case). This does not call an LLM, evaluate prose, or test skill selection. When comparing a real model with and without a skill, use identical prompts and output constraints, keep the expected answers out of the model context, and score both arms with the same criteria.
+
+## Advisory Laya decision-model pilot
+
+The separate Laya judge pilot workflow compares five synthetic candidate outputs against a single semantic assertion. It uses a pinned community INT4 ONNX export on CPU with no API credentials. Downloads are verified and cached. Verdicts and timings are recorded even when the judge disagrees with the known labels; the experiment is not a merge gate. The two answer orders must agree and both scores must clear the provisional threshold, otherwise the result is UNCERTAIN. This probes the judge, not fresh skill execution or skill selection.
+
+**Labeled-set calibration, 2026-12-21 ([run 50824657689](https://github.com/bassemZohdy/core-skills/actions/runs/50824657689), rows in `docs/eval-runs/laya-50824657689.jsonl`).** The pilot also scores `tests/fixtures/judge-labels.json`: 112 yes/no items over ten requirements. 90 are real answers from OpenRouter run 50816314241 with human labels (4 FAIL), and 22 are hand edits that omit (10) or contradict (12) one requirement. Of 26 expected FAIL items, Laya returned FAIL on 2, UNCERTAIN on 5, and PASS on 19 (all 12 contradictions; 7 of 10 omissions). Of 86 expected PASS items: 71 PASS, 3 UNCERTAIN, 0 FAIL, and 12 skipped because the full-skill Design answers exceed its 512-token input. It says PASS to almost everything, so it must not gate merges or skill changes.
+
+Run locally with the same pinned dependencies listed in the workflow: `bash scripts/fetch-laya-pilot.sh /tmp/laya-pilot` then `python scripts/laya-pilot.py /tmp/laya-pilot`. First inference and later timings are reported separately from model startup.
+
+## Advisory SmolLM2 execution pilot
+
+The Keyless skill execution pilot runs the synthetic Specify, Model, and Design prompts with the same CPU model, sampling settings and output budget, with and without the explicit skill instructions. Both arms have the same base prompt. The logs and job summary contain raw outputs and latency for independent assessment. It does not test automatic skill routing, use the model as a judge, or make generated quality a merge gate. Model and runtime downloads are pinned, checked, and cached. The Laya judge pilot remains a separate workflow.

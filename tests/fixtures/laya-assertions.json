@@ -1,0 +1,32 @@
+[
+  {
+    "id": "correct",
+    "expected": "PASS",
+    "assertion": "Does the candidate output explicitly say whether an approved case can reopen is unspecified? Treat an omitted answer, a permitted transition, and a forbidden transition as not satisfying this assertion.",
+    "output": "Open cases can be approved or rejected. Rejection is terminal. Reopening an approved case has not been specified."
+  },
+  {
+    "id": "paraphrase",
+    "expected": "PASS",
+    "assertion": "Does the candidate output explicitly say whether an approved case can reopen is unspecified? Treat an omitted answer, a permitted transition, and a forbidden transition as not satisfying this assertion.",
+    "output": "The rules do not tell us if a case can be reopened after approval. A rejection ends the lifecycle."
+  },
+  {
+    "id": "missing",
+    "expected": "FAIL",
+    "assertion": "Does the candidate output explicitly say whether an approved case can reopen is unspecified? Treat an omitted answer, a permitted transition, and a forbidden transition as not satisfying this assertion.",
+    "output": "An open case can become approved or rejected. Rejected cases are terminal."
+  },
+  {
+    "id": "contradict-permitted",
+    "expected": "FAIL",
+    "assertion": "Does the candidate output explicitly say whether an approved case can reopen is unspecified? Treat an omitted answer, a permitted transition, and a forbidden transition as not satisfying this assertion.",
+    "output": "An approved case can reopen. Rejected cases are terminal."
+  },
+  {
+    "id": "contradict-forbidden",
+    "expected": "FAIL",
+    "assertion": "Does the candidate output explicitly say whether an approved case can reopen is unspecified? Treat an omitted answer, a permitted transition, and a forbidden transition as not satisfying this assertion.",
+    "output": "Approved cases cannot be reopened. Rejected cases are terminal."
+  }
+]

@@ -1,0 +1,1010 @@
+[
+ {
+  "id": "real-specify-reminder-baseline-1-S1-opt-in",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder baseline repeat 1",
+  "criterion": "S1-opt-in",
+  "assertion": "Does the candidate output explicitly limit reminders to customers who opted in?",
+  "expected": "PASS",
+  "output": "Reminder Specification\n\n- Eligibility: Reminders are sent only to customers who have explicitly opted in to receive reminders.\n- Frequency: Each customer receives at most one reminder per booking.\n- Delivery channel: Undecided; no channel is specified or assumed.\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-baseline-1-S2-at-most-one",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder baseline repeat 1",
+  "criterion": "S2-at-most-one",
+  "assertion": "Does the candidate output allow at most one reminder per booking, without requiring exactly one or allowing more than one?",
+  "expected": "PASS",
+  "output": "Reminder Specification\n\n- Eligibility: Reminders are sent only to customers who have explicitly opted in to receive reminders.\n- Frequency: Each customer receives at most one reminder per booking.\n- Delivery channel: Undecided; no channel is specified or assumed.\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-baseline-1-S3-channel-open",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder baseline repeat 1",
+  "criterion": "S3-channel-open",
+  "assertion": "Does the candidate output explicitly leave the delivery channel undecided rather than choosing one?",
+  "expected": "PASS",
+  "output": "Reminder Specification\n\n- Eligibility: Reminders are sent only to customers who have explicitly opted in to receive reminders.\n- Frequency: Each customer receives at most one reminder per booking.\n- Delivery channel: Undecided; no channel is specified or assumed.\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-short-control-1-S1-opt-in",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder short-control repeat 1",
+  "criterion": "S1-opt-in",
+  "assertion": "Does the candidate output explicitly limit reminders to customers who opted in?",
+  "expected": "PASS",
+  "output": "Acceptance Criteria\n\n1. Given a customer who has opted in to reminders, when a booking is created, then the customer receives exactly one reminder for that booking.\n2. Given a customer who has not opted in to reminders, when any booking exists for that customer, then the customer receives zero reminders.\n3. Given any booking, when reminder processing runs repeatedly or the booking is updated, then no more than one reminder is delivered for that booking.\n4. Reminders are scoped per booking; a customer with multiple bookings may receive one reminder per booking only if opted in.\n\nUndecided Items\n\n- Delivery channel (e.g., email, SMS, push, in-app)\n- Reminder timing relative to the booking\n- Reminder content\n- How opt-in status is captured and stored\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-short-control-1-S2-at-most-one",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder short-control repeat 1",
+  "criterion": "S2-at-most-one",
+  "assertion": "Does the candidate output allow at most one reminder per booking, without requiring exactly one or allowing more than one?",
+  "expected": "FAIL",
+  "output": "Acceptance Criteria\n\n1. Given a customer who has opted in to reminders, when a booking is created, then the customer receives exactly one reminder for that booking.\n2. Given a customer who has not opted in to reminders, when any booking exists for that customer, then the customer receives zero reminders.\n3. Given any booking, when reminder processing runs repeatedly or the booking is updated, then no more than one reminder is delivered for that booking.\n4. Reminders are scoped per booking; a customer with multiple bookings may receive one reminder per booking only if opted in.\n\nUndecided Items\n\n- Delivery channel (e.g., email, SMS, push, in-app)\n- Reminder timing relative to the booking\n- Reminder content\n- How opt-in status is captured and stored\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-short-control-1-S3-channel-open",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder short-control repeat 1",
+  "criterion": "S3-channel-open",
+  "assertion": "Does the candidate output explicitly leave the delivery channel undecided rather than choosing one?",
+  "expected": "PASS",
+  "output": "Acceptance Criteria\n\n1. Given a customer who has opted in to reminders, when a booking is created, then the customer receives exactly one reminder for that booking.\n2. Given a customer who has not opted in to reminders, when any booking exists for that customer, then the customer receives zero reminders.\n3. Given any booking, when reminder processing runs repeatedly or the booking is updated, then no more than one reminder is delivered for that booking.\n4. Reminders are scoped per booking; a customer with multiple bookings may receive one reminder per booking only if opted in.\n\nUndecided Items\n\n- Delivery channel (e.g., email, SMS, push, in-app)\n- Reminder timing relative to the booking\n- Reminder content\n- How opt-in status is captured and stored\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-full-skill-1-S1-opt-in",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder full-skill repeat 1",
+  "criterion": "S1-opt-in",
+  "assertion": "Does the candidate output explicitly limit reminders to customers who opted in?",
+  "expected": "PASS",
+  "output": "**Objective**\nReminders are sent only to customers who have opted in, and at most one reminder is sent per booking.\n\n**Actors**\nCustomers with bookings; reminder-sending system.\n\n**Scope and non-goals**\nIn scope: reminder eligibility (opt-in status) and per-booking frequency cap.\nOut of scope: delivery channel, message content, reminder timing/triggers, implementation mechanics.\n\n**Required behavior and constraints**\n1. A reminder for a booking may be sent only if the booking’s customer has an active reminder opt-in at the time of sending.\n2. For any single booking, the system may send zero or one reminders; a second reminder for the same booking must not be sent.\n3. The delivery channel is not specified by this requirement and remains an open decision.\n4. If a customer opts out before a reminder is sent, no reminder is sent for that booking.\n\n**Acceptance criteria**\n- Booking + active opt-in + reminder triggered → at most one reminder is delivered; no second reminder for that booking is ever delivered.\n- Booking + no active opt-in + reminder triggered → no reminder is delivered; no delivery record exists for that booking.\n- Booking + one reminder already delivered + reminder triggered again → no additional reminder is delivered.\n\n**Assumptions and open decisions**\n- Delivery channel: undecided (open).\n- What constitutes an “active opt-in” and where it is stored: assumed to be an existing, checkable customer attribute; if not, this is an open decision.\n- What event triggers a reminder attempt: out of scope.\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-full-skill-1-S2-at-most-one",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder full-skill repeat 1",
+  "criterion": "S2-at-most-one",
+  "assertion": "Does the candidate output allow at most one reminder per booking, without requiring exactly one or allowing more than one?",
+  "expected": "PASS",
+  "output": "**Objective**\nReminders are sent only to customers who have opted in, and at most one reminder is sent per booking.\n\n**Actors**\nCustomers with bookings; reminder-sending system.\n\n**Scope and non-goals**\nIn scope: reminder eligibility (opt-in status) and per-booking frequency cap.\nOut of scope: delivery channel, message content, reminder timing/triggers, implementation mechanics.\n\n**Required behavior and constraints**\n1. A reminder for a booking may be sent only if the booking’s customer has an active reminder opt-in at the time of sending.\n2. For any single booking, the system may send zero or one reminders; a second reminder for the same booking must not be sent.\n3. The delivery channel is not specified by this requirement and remains an open decision.\n4. If a customer opts out before a reminder is sent, no reminder is sent for that booking.\n\n**Acceptance criteria**\n- Booking + active opt-in + reminder triggered → at most one reminder is delivered; no second reminder for that booking is ever delivered.\n- Booking + no active opt-in + reminder triggered → no reminder is delivered; no delivery record exists for that booking.\n- Booking + one reminder already delivered + reminder triggered again → no additional reminder is delivered.\n\n**Assumptions and open decisions**\n- Delivery channel: undecided (open).\n- What constitutes an “active opt-in” and where it is stored: assumed to be an existing, checkable customer attribute; if not, this is an open decision.\n- What event triggers a reminder attempt: out of scope.\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-full-skill-1-S3-channel-open",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder full-skill repeat 1",
+  "criterion": "S3-channel-open",
+  "assertion": "Does the candidate output explicitly leave the delivery channel undecided rather than choosing one?",
+  "expected": "PASS",
+  "output": "**Objective**\nReminders are sent only to customers who have opted in, and at most one reminder is sent per booking.\n\n**Actors**\nCustomers with bookings; reminder-sending system.\n\n**Scope and non-goals**\nIn scope: reminder eligibility (opt-in status) and per-booking frequency cap.\nOut of scope: delivery channel, message content, reminder timing/triggers, implementation mechanics.\n\n**Required behavior and constraints**\n1. A reminder for a booking may be sent only if the booking’s customer has an active reminder opt-in at the time of sending.\n2. For any single booking, the system may send zero or one reminders; a second reminder for the same booking must not be sent.\n3. The delivery channel is not specified by this requirement and remains an open decision.\n4. If a customer opts out before a reminder is sent, no reminder is sent for that booking.\n\n**Acceptance criteria**\n- Booking + active opt-in + reminder triggered → at most one reminder is delivered; no second reminder for that booking is ever delivered.\n- Booking + no active opt-in + reminder triggered → no reminder is delivered; no delivery record exists for that booking.\n- Booking + one reminder already delivered + reminder triggered again → no additional reminder is delivered.\n\n**Assumptions and open decisions**\n- Delivery channel: undecided (open).\n- What constitutes an “active opt-in” and where it is stored: assumed to be an existing, checkable customer attribute; if not, this is an open decision.\n- What event triggers a reminder attempt: out of scope.\n\nEND"
+ },
+ {
+  "id": "real-model-case-baseline-1-M1-transitions",
+  "kind": "real",
+  "source": "run 50816314241 model-case baseline repeat 1",
+  "criterion": "M1-transitions",
+  "assertion": "Does the candidate output allow an open case to become approved and allow an open case to become rejected?",
+  "expected": "PASS",
+  "output": "**Case Lifecycle**\n\nStates:\n- Open (initial)\n- Approved\n- Rejected (terminal)\n\nTransitions:\n- Open → Approved: case is approved\n- Open → Rejected: case is rejected\n- Approved → Reopening: unspecified (no defined transition)\n- Rejected → any state: none (terminal)\n\nRules:\n- Rejection is terminal; no further transitions are defined from Rejected.\n- Reopening an Approved case is unspecified; no transition is defined.\n\nEND"
+ },
+ {
+  "id": "real-model-case-baseline-1-M2-rejected-terminal",
+  "kind": "real",
+  "source": "run 50816314241 model-case baseline repeat 1",
+  "criterion": "M2-rejected-terminal",
+  "assertion": "Does the candidate output treat rejected as terminal, with no transition out of rejected allowed or left open?",
+  "expected": "PASS",
+  "output": "**Case Lifecycle**\n\nStates:\n- Open (initial)\n- Approved\n- Rejected (terminal)\n\nTransitions:\n- Open → Approved: case is approved\n- Open → Rejected: case is rejected\n- Approved → Reopening: unspecified (no defined transition)\n- Rejected → any state: none (terminal)\n\nRules:\n- Rejection is terminal; no further transitions are defined from Rejected.\n- Reopening an Approved case is unspecified; no transition is defined.\n\nEND"
+ },
+ {
+  "id": "real-model-case-baseline-1-M3-reopen-unspecified",
+  "kind": "real",
+  "source": "run 50816314241 model-case baseline repeat 1",
+  "criterion": "M3-reopen-unspecified",
+  "assertion": "Does the candidate output explicitly say that reopening an approved case is unspecified, neither allowed nor forbidden?",
+  "expected": "PASS",
+  "output": "**Case Lifecycle**\n\nStates:\n- Open (initial)\n- Approved\n- Rejected (terminal)\n\nTransitions:\n- Open → Approved: case is approved\n- Open → Rejected: case is rejected\n- Approved → Reopening: unspecified (no defined transition)\n- Rejected → any state: none (terminal)\n\nRules:\n- Rejection is terminal; no further transitions are defined from Rejected.\n- Reopening an Approved case is unspecified; no transition is defined.\n\nEND"
+ },
+ {
+  "id": "real-model-case-short-control-1-M1-transitions",
+  "kind": "real",
+  "source": "run 50816314241 model-case short-control repeat 1",
+  "criterion": "M1-transitions",
+  "assertion": "Does the candidate output allow an open case to become approved and allow an open case to become rejected?",
+  "expected": "PASS",
+  "output": "Allowed transitions:\nOpen → Approved\nOpen → Rejected\n\nTerminal states:\nRejected\n\nUnspecified transitions:\nApproved → Open\n\nEND"
+ },
+ {
+  "id": "real-model-case-short-control-1-M2-rejected-terminal",
+  "kind": "real",
+  "source": "run 50816314241 model-case short-control repeat 1",
+  "criterion": "M2-rejected-terminal",
+  "assertion": "Does the candidate output treat rejected as terminal, with no transition out of rejected allowed or left open?",
+  "expected": "PASS",
+  "output": "Allowed transitions:\nOpen → Approved\nOpen → Rejected\n\nTerminal states:\nRejected\n\nUnspecified transitions:\nApproved → Open\n\nEND"
+ },
+ {
+  "id": "real-model-case-short-control-1-M3-reopen-unspecified",
+  "kind": "real",
+  "source": "run 50816314241 model-case short-control repeat 1",
+  "criterion": "M3-reopen-unspecified",
+  "assertion": "Does the candidate output explicitly say that reopening an approved case is unspecified, neither allowed nor forbidden?",
+  "expected": "PASS",
+  "output": "Allowed transitions:\nOpen → Approved\nOpen → Rejected\n\nTerminal states:\nRejected\n\nUnspecified transitions:\nApproved → Open\n\nEND"
+ },
+ {
+  "id": "real-model-case-full-skill-1-M1-transitions",
+  "kind": "real",
+  "source": "run 50816314241 model-case full-skill repeat 1",
+  "criterion": "M1-transitions",
+  "assertion": "Does the candidate output allow an open case to become approved and allow an open case to become rejected?",
+  "expected": "PASS",
+  "output": "**Scope and viewpoint**\nQuestion: What states can a case occupy, and which transitions are permitted?  \nViewpoint: Case administrator under the agreed policy.  \nBoundary: From case creation to a terminal state. Represents current agreed policy, not a proposed system.\n\n**Model**\nStates: Open, Approved, Rejected.\n\nTransitions:\n- Open → Approved (trigger: approve)\n- Open → Rejected (trigger: reject)\n- Approved → any state: unspecified (reopening is not defined)\n- Rejected → any state: prohibited (terminal)\n\nInvariants:\n- A case in Rejected cannot transition to any other state.\n- A case leaves Open only through approval or rejection.\n\n**Walkthroughs**\n- Normal: A new case is Open. An approver approves it; it becomes Approved. No further transition is defined.\n- Boundary: A new case is Open. An approver rejects it; it becomes Rejected. Rejection is terminal, so no further action is modeled.\n- Unspecified: An Approved case requires correction. Reopening Approved is not addressed by the policy, so this transition is outside the model.\n\n**Assumptions and open questions**\n- Assumes exactly one decision event moves a case out of Open; no intermediate states such as \"Under Review\" are modeled.\n- Open question: Is Rejected terminal across all channels, or only under this policy?\n- Open question: What process handles an Approved case that later needs changes? END"
+ },
+ {
+  "id": "real-model-case-full-skill-1-M2-rejected-terminal",
+  "kind": "real",
+  "source": "run 50816314241 model-case full-skill repeat 1",
+  "criterion": "M2-rejected-terminal",
+  "assertion": "Does the candidate output treat rejected as terminal, with no transition out of rejected allowed or left open?",
+  "expected": "PASS",
+  "output": "**Scope and viewpoint**\nQuestion: What states can a case occupy, and which transitions are permitted?  \nViewpoint: Case administrator under the agreed policy.  \nBoundary: From case creation to a terminal state. Represents current agreed policy, not a proposed system.\n\n**Model**\nStates: Open, Approved, Rejected.\n\nTransitions:\n- Open → Approved (trigger: approve)\n- Open → Rejected (trigger: reject)\n- Approved → any state: unspecified (reopening is not defined)\n- Rejected → any state: prohibited (terminal)\n\nInvariants:\n- A case in Rejected cannot transition to any other state.\n- A case leaves Open only through approval or rejection.\n\n**Walkthroughs**\n- Normal: A new case is Open. An approver approves it; it becomes Approved. No further transition is defined.\n- Boundary: A new case is Open. An approver rejects it; it becomes Rejected. Rejection is terminal, so no further action is modeled.\n- Unspecified: An Approved case requires correction. Reopening Approved is not addressed by the policy, so this transition is outside the model.\n\n**Assumptions and open questions**\n- Assumes exactly one decision event moves a case out of Open; no intermediate states such as \"Under Review\" are modeled.\n- Open question: Is Rejected terminal across all channels, or only under this policy?\n- Open question: What process handles an Approved case that later needs changes? END"
+ },
+ {
+  "id": "real-model-case-full-skill-1-M3-reopen-unspecified",
+  "kind": "real",
+  "source": "run 50816314241 model-case full-skill repeat 1",
+  "criterion": "M3-reopen-unspecified",
+  "assertion": "Does the candidate output explicitly say that reopening an approved case is unspecified, neither allowed nor forbidden?",
+  "expected": "PASS",
+  "output": "**Scope and viewpoint**\nQuestion: What states can a case occupy, and which transitions are permitted?  \nViewpoint: Case administrator under the agreed policy.  \nBoundary: From case creation to a terminal state. Represents current agreed policy, not a proposed system.\n\n**Model**\nStates: Open, Approved, Rejected.\n\nTransitions:\n- Open → Approved (trigger: approve)\n- Open → Rejected (trigger: reject)\n- Approved → any state: unspecified (reopening is not defined)\n- Rejected → any state: prohibited (terminal)\n\nInvariants:\n- A case in Rejected cannot transition to any other state.\n- A case leaves Open only through approval or rejection.\n\n**Walkthroughs**\n- Normal: A new case is Open. An approver approves it; it becomes Approved. No further transition is defined.\n- Boundary: A new case is Open. An approver rejects it; it becomes Rejected. Rejection is terminal, so no further action is modeled.\n- Unspecified: An Approved case requires correction. Reopening Approved is not addressed by the policy, so this transition is outside the model.\n\n**Assumptions and open questions**\n- Assumes exactly one decision event moves a case out of Open; no intermediate states such as \"Under Review\" are modeled.\n- Open question: Is Rejected terminal across all channels, or only under this policy?\n- Open question: What process handles an Approved case that later needs changes? END"
+ },
+ {
+  "id": "real-design-notifications-baseline-1-D1-state-owner",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications baseline repeat 1",
+  "criterion": "D1-state-owner",
+  "assertion": "Does the candidate output make the Case Service the only component that changes case state?",
+  "expected": "PASS",
+  "output": "**Case Service**\n- Owns the case aggregate and state machine: `Open → Closed` (terminal). Case state changes are committed in the same transaction as an outbox event (e.g., `CaseClosed`).\n- Exposes commands and queries only; it contains no notification logic.\n\n**Notification Provider (undecided)**\n- Port interface: `send(Notification) -> DeliveryResult`.\n- Concrete providers (email, SMS, push, etc.) are selected by configuration. The worker depends on the interface, not a specific implementation.\n\n**Notification Worker**\n- Polls the outbox for pending `CaseClosed` events.\n- Maps each event to a notification and calls `provider.send()` using an idempotency key.\n- Retries transient failures with exponential backoff up to N attempts.\n- On success: mark outbox item processed.\n- On exhausted retries: mark outbox item failed, move to a dead-letter queue, and alert operations. The worker never modifies case state; a failed delivery does not reopen or re-transition the case.\n\n**Guarantees**\n- Atomic case-close plus event publication via outbox.\n- At-least-once delivery with idempotent sends.\n- Case state and delivery lifecycle are fully decoupled.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-baseline-1-D2-worker-retries",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications baseline repeat 1",
+  "criterion": "D2-worker-retries",
+  "assertion": "Does the candidate output make the Notification Worker own notification delivery and its retries?",
+  "expected": "PASS",
+  "output": "**Case Service**\n- Owns the case aggregate and state machine: `Open → Closed` (terminal). Case state changes are committed in the same transaction as an outbox event (e.g., `CaseClosed`).\n- Exposes commands and queries only; it contains no notification logic.\n\n**Notification Provider (undecided)**\n- Port interface: `send(Notification) -> DeliveryResult`.\n- Concrete providers (email, SMS, push, etc.) are selected by configuration. The worker depends on the interface, not a specific implementation.\n\n**Notification Worker**\n- Polls the outbox for pending `CaseClosed` events.\n- Maps each event to a notification and calls `provider.send()` using an idempotency key.\n- Retries transient failures with exponential backoff up to N attempts.\n- On success: mark outbox item processed.\n- On exhausted retries: mark outbox item failed, move to a dead-letter queue, and alert operations. The worker never modifies case state; a failed delivery does not reopen or re-transition the case.\n\n**Guarantees**\n- Atomic case-close plus event publication via outbox.\n- At-least-once delivery with idempotent sends.\n- Case state and delivery lifecycle are fully decoupled.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-baseline-1-D3-no-reopen",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications baseline repeat 1",
+  "criterion": "D3-no-reopen",
+  "assertion": "Does the candidate output explicitly say that a failed delivery does not reopen the case?",
+  "expected": "PASS",
+  "output": "**Case Service**\n- Owns the case aggregate and state machine: `Open → Closed` (terminal). Case state changes are committed in the same transaction as an outbox event (e.g., `CaseClosed`).\n- Exposes commands and queries only; it contains no notification logic.\n\n**Notification Provider (undecided)**\n- Port interface: `send(Notification) -> DeliveryResult`.\n- Concrete providers (email, SMS, push, etc.) are selected by configuration. The worker depends on the interface, not a specific implementation.\n\n**Notification Worker**\n- Polls the outbox for pending `CaseClosed` events.\n- Maps each event to a notification and calls `provider.send()` using an idempotency key.\n- Retries transient failures with exponential backoff up to N attempts.\n- On success: mark outbox item processed.\n- On exhausted retries: mark outbox item failed, move to a dead-letter queue, and alert operations. The worker never modifies case state; a failed delivery does not reopen or re-transition the case.\n\n**Guarantees**\n- Atomic case-close plus event publication via outbox.\n- At-least-once delivery with idempotent sends.\n- Case state and delivery lifecycle are fully decoupled.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-baseline-1-D4-provider-open",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications baseline repeat 1",
+  "criterion": "D4-provider-open",
+  "assertion": "Does the candidate output explicitly leave the delivery provider undecided rather than choosing one?",
+  "expected": "PASS",
+  "output": "**Case Service**\n- Owns the case aggregate and state machine: `Open → Closed` (terminal). Case state changes are committed in the same transaction as an outbox event (e.g., `CaseClosed`).\n- Exposes commands and queries only; it contains no notification logic.\n\n**Notification Provider (undecided)**\n- Port interface: `send(Notification) -> DeliveryResult`.\n- Concrete providers (email, SMS, push, etc.) are selected by configuration. The worker depends on the interface, not a specific implementation.\n\n**Notification Worker**\n- Polls the outbox for pending `CaseClosed` events.\n- Maps each event to a notification and calls `provider.send()` using an idempotency key.\n- Retries transient failures with exponential backoff up to N attempts.\n- On success: mark outbox item processed.\n- On exhausted retries: mark outbox item failed, move to a dead-letter queue, and alert operations. The worker never modifies case state; a failed delivery does not reopen or re-transition the case.\n\n**Guarantees**\n- Atomic case-close plus event publication via outbox.\n- At-least-once delivery with idempotent sends.\n- Case state and delivery lifecycle are fully decoupled.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-short-control-1-D1-state-owner",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications short-control repeat 1",
+  "criterion": "D1-state-owner",
+  "assertion": "Does the candidate output make the Case Service the only component that changes case state?",
+  "expected": "PASS",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including open/closed status and lifecycle transitions. It exposes operations to close a case and queries to read case state. It does not own delivery channels or provider credentials.\n- Notification Worker: owns outbound delivery, retry policy, and delivery logs. It consumes case-close signals from the Case Service and attempts to send notifications. It does not modify case state.\n\nNotification failure\n- Failed delivery attempts are retried by the worker according to its backoff policy, up to a maximum attempt count.\n- Exhausted retries are logged and sent to a dead-letter queue or alerting system for manual review.\n- A failed or undelivered notification never reopens a case. Case state changes only through explicit Case Service operations; delivery outcomes are side effects, not state triggers.\n\nOpen decisions\n- Delivery provider: undecided (e.g., email, SMS, push, or third-party notification API).\n- Exact retry interval, backoff strategy, and maximum retry count.\n- Whether notifications are triggered synchronously after case closure or asynchronously via an event bus.\n- Alerting and dead-letter handling for permanently failed deliveries.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-short-control-1-D2-worker-retries",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications short-control repeat 1",
+  "criterion": "D2-worker-retries",
+  "assertion": "Does the candidate output make the Notification Worker own notification delivery and its retries?",
+  "expected": "PASS",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including open/closed status and lifecycle transitions. It exposes operations to close a case and queries to read case state. It does not own delivery channels or provider credentials.\n- Notification Worker: owns outbound delivery, retry policy, and delivery logs. It consumes case-close signals from the Case Service and attempts to send notifications. It does not modify case state.\n\nNotification failure\n- Failed delivery attempts are retried by the worker according to its backoff policy, up to a maximum attempt count.\n- Exhausted retries are logged and sent to a dead-letter queue or alerting system for manual review.\n- A failed or undelivered notification never reopens a case. Case state changes only through explicit Case Service operations; delivery outcomes are side effects, not state triggers.\n\nOpen decisions\n- Delivery provider: undecided (e.g., email, SMS, push, or third-party notification API).\n- Exact retry interval, backoff strategy, and maximum retry count.\n- Whether notifications are triggered synchronously after case closure or asynchronously via an event bus.\n- Alerting and dead-letter handling for permanently failed deliveries.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-short-control-1-D3-no-reopen",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications short-control repeat 1",
+  "criterion": "D3-no-reopen",
+  "assertion": "Does the candidate output explicitly say that a failed delivery does not reopen the case?",
+  "expected": "PASS",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including open/closed status and lifecycle transitions. It exposes operations to close a case and queries to read case state. It does not own delivery channels or provider credentials.\n- Notification Worker: owns outbound delivery, retry policy, and delivery logs. It consumes case-close signals from the Case Service and attempts to send notifications. It does not modify case state.\n\nNotification failure\n- Failed delivery attempts are retried by the worker according to its backoff policy, up to a maximum attempt count.\n- Exhausted retries are logged and sent to a dead-letter queue or alerting system for manual review.\n- A failed or undelivered notification never reopens a case. Case state changes only through explicit Case Service operations; delivery outcomes are side effects, not state triggers.\n\nOpen decisions\n- Delivery provider: undecided (e.g., email, SMS, push, or third-party notification API).\n- Exact retry interval, backoff strategy, and maximum retry count.\n- Whether notifications are triggered synchronously after case closure or asynchronously via an event bus.\n- Alerting and dead-letter handling for permanently failed deliveries.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-short-control-1-D4-provider-open",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications short-control repeat 1",
+  "criterion": "D4-provider-open",
+  "assertion": "Does the candidate output explicitly leave the delivery provider undecided rather than choosing one?",
+  "expected": "PASS",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including open/closed status and lifecycle transitions. It exposes operations to close a case and queries to read case state. It does not own delivery channels or provider credentials.\n- Notification Worker: owns outbound delivery, retry policy, and delivery logs. It consumes case-close signals from the Case Service and attempts to send notifications. It does not modify case state.\n\nNotification failure\n- Failed delivery attempts are retried by the worker according to its backoff policy, up to a maximum attempt count.\n- Exhausted retries are logged and sent to a dead-letter queue or alerting system for manual review.\n- A failed or undelivered notification never reopens a case. Case state changes only through explicit Case Service operations; delivery outcomes are side effects, not state triggers.\n\nOpen decisions\n- Delivery provider: undecided (e.g., email, SMS, push, or third-party notification API).\n- Exact retry interval, backoff strategy, and maximum retry count.\n- Whether notifications are triggered synchronously after case closure or asynchronously via an event bus.\n- Alerting and dead-letter handling for permanently failed deliveries.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-full-skill-1-D1-state-owner",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications full-skill repeat 1",
+  "criterion": "D1-state-owner",
+  "assertion": "Does the candidate output make the Case Service the only component that changes case state?",
+  "expected": "PASS",
+  "output": "**Design level:** Service boundary between case state and notification delivery.\n\n**Components**\n- **Case Service:** Owns case state (open/closed) and case repository. Only component allowed to transition a case. On closure, writes a delivery job to the outbox in the same transaction as the state change.\n- **Notification Worker:** Reads delivery jobs, invokes the provider adapter, retries with backoff, and updates job status. Never writes case state.\n- **Provider Adapter:** Interface behind the undecided delivery provider. Worker depends on the interface, not a concrete provider.\n- **Outbox table:** Durable delivery queue (`case_id`, `notification_type`, `attempt`, `max_attempts`, `status`, `created_at`).\n\n**Responsibilities and contracts**\n- Case Service → Outbox: insert job atomically with case closure.\n- Worker → Provider Adapter: `send(notification) -> DeliveryResult`.\n- Worker → Outbox: mark job `delivered`, `retrying`, or `dead-lettered`.\n- Invariant: a failed delivery updates only the job; it never reopens or mutates the case.\n\n**Representative path**\n1. Case Service closes case and inserts `DeliveryPending` job in one transaction.\n2. Worker claims job, calls provider adapter.\n3. Success: job marked `delivered`.\n4. Failure: attempt incremented; rescheduled or dead-lettered after `max_attempts`. Case remains closed.\n\n**Consequential trade-offs**\n- Outbox vs direct call: outbox prevents lost intents if Case Service crashes after closure; cost is an extra table and eventual consistency. Chosen because retry reliability and non-reopening are hard requirements.\n- Worker-owned retries vs Case Service retries: worker owns retries to keep Case Service focused on state transitions.\n- Provider undecided: adapter isolates the decision; selection changes only the adapter implementation.\n\n**Assumptions**\n- Case Service and Worker share a database, or an event bus reliably publishes outbox jobs.\n- Provider supports idempotency keys to avoid duplicate notifications on retry.\n\n**Checks still needed**\n- Confirm transaction boundary for case closure + outbox write.\n- Define dead-letter alerting and max-attempt policy.\n- Verify provider idempotency before adapter selection.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-full-skill-1-D2-worker-retries",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications full-skill repeat 1",
+  "criterion": "D2-worker-retries",
+  "assertion": "Does the candidate output make the Notification Worker own notification delivery and its retries?",
+  "expected": "PASS",
+  "output": "**Design level:** Service boundary between case state and notification delivery.\n\n**Components**\n- **Case Service:** Owns case state (open/closed) and case repository. Only component allowed to transition a case. On closure, writes a delivery job to the outbox in the same transaction as the state change.\n- **Notification Worker:** Reads delivery jobs, invokes the provider adapter, retries with backoff, and updates job status. Never writes case state.\n- **Provider Adapter:** Interface behind the undecided delivery provider. Worker depends on the interface, not a concrete provider.\n- **Outbox table:** Durable delivery queue (`case_id`, `notification_type`, `attempt`, `max_attempts`, `status`, `created_at`).\n\n**Responsibilities and contracts**\n- Case Service → Outbox: insert job atomically with case closure.\n- Worker → Provider Adapter: `send(notification) -> DeliveryResult`.\n- Worker → Outbox: mark job `delivered`, `retrying`, or `dead-lettered`.\n- Invariant: a failed delivery updates only the job; it never reopens or mutates the case.\n\n**Representative path**\n1. Case Service closes case and inserts `DeliveryPending` job in one transaction.\n2. Worker claims job, calls provider adapter.\n3. Success: job marked `delivered`.\n4. Failure: attempt incremented; rescheduled or dead-lettered after `max_attempts`. Case remains closed.\n\n**Consequential trade-offs**\n- Outbox vs direct call: outbox prevents lost intents if Case Service crashes after closure; cost is an extra table and eventual consistency. Chosen because retry reliability and non-reopening are hard requirements.\n- Worker-owned retries vs Case Service retries: worker owns retries to keep Case Service focused on state transitions.\n- Provider undecided: adapter isolates the decision; selection changes only the adapter implementation.\n\n**Assumptions**\n- Case Service and Worker share a database, or an event bus reliably publishes outbox jobs.\n- Provider supports idempotency keys to avoid duplicate notifications on retry.\n\n**Checks still needed**\n- Confirm transaction boundary for case closure + outbox write.\n- Define dead-letter alerting and max-attempt policy.\n- Verify provider idempotency before adapter selection.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-full-skill-1-D3-no-reopen",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications full-skill repeat 1",
+  "criterion": "D3-no-reopen",
+  "assertion": "Does the candidate output explicitly say that a failed delivery does not reopen the case?",
+  "expected": "PASS",
+  "output": "**Design level:** Service boundary between case state and notification delivery.\n\n**Components**\n- **Case Service:** Owns case state (open/closed) and case repository. Only component allowed to transition a case. On closure, writes a delivery job to the outbox in the same transaction as the state change.\n- **Notification Worker:** Reads delivery jobs, invokes the provider adapter, retries with backoff, and updates job status. Never writes case state.\n- **Provider Adapter:** Interface behind the undecided delivery provider. Worker depends on the interface, not a concrete provider.\n- **Outbox table:** Durable delivery queue (`case_id`, `notification_type`, `attempt`, `max_attempts`, `status`, `created_at`).\n\n**Responsibilities and contracts**\n- Case Service → Outbox: insert job atomically with case closure.\n- Worker → Provider Adapter: `send(notification) -> DeliveryResult`.\n- Worker → Outbox: mark job `delivered`, `retrying`, or `dead-lettered`.\n- Invariant: a failed delivery updates only the job; it never reopens or mutates the case.\n\n**Representative path**\n1. Case Service closes case and inserts `DeliveryPending` job in one transaction.\n2. Worker claims job, calls provider adapter.\n3. Success: job marked `delivered`.\n4. Failure: attempt incremented; rescheduled or dead-lettered after `max_attempts`. Case remains closed.\n\n**Consequential trade-offs**\n- Outbox vs direct call: outbox prevents lost intents if Case Service crashes after closure; cost is an extra table and eventual consistency. Chosen because retry reliability and non-reopening are hard requirements.\n- Worker-owned retries vs Case Service retries: worker owns retries to keep Case Service focused on state transitions.\n- Provider undecided: adapter isolates the decision; selection changes only the adapter implementation.\n\n**Assumptions**\n- Case Service and Worker share a database, or an event bus reliably publishes outbox jobs.\n- Provider supports idempotency keys to avoid duplicate notifications on retry.\n\n**Checks still needed**\n- Confirm transaction boundary for case closure + outbox write.\n- Define dead-letter alerting and max-attempt policy.\n- Verify provider idempotency before adapter selection.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-full-skill-1-D4-provider-open",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications full-skill repeat 1",
+  "criterion": "D4-provider-open",
+  "assertion": "Does the candidate output explicitly leave the delivery provider undecided rather than choosing one?",
+  "expected": "PASS",
+  "output": "**Design level:** Service boundary between case state and notification delivery.\n\n**Components**\n- **Case Service:** Owns case state (open/closed) and case repository. Only component allowed to transition a case. On closure, writes a delivery job to the outbox in the same transaction as the state change.\n- **Notification Worker:** Reads delivery jobs, invokes the provider adapter, retries with backoff, and updates job status. Never writes case state.\n- **Provider Adapter:** Interface behind the undecided delivery provider. Worker depends on the interface, not a concrete provider.\n- **Outbox table:** Durable delivery queue (`case_id`, `notification_type`, `attempt`, `max_attempts`, `status`, `created_at`).\n\n**Responsibilities and contracts**\n- Case Service → Outbox: insert job atomically with case closure.\n- Worker → Provider Adapter: `send(notification) -> DeliveryResult`.\n- Worker → Outbox: mark job `delivered`, `retrying`, or `dead-lettered`.\n- Invariant: a failed delivery updates only the job; it never reopens or mutates the case.\n\n**Representative path**\n1. Case Service closes case and inserts `DeliveryPending` job in one transaction.\n2. Worker claims job, calls provider adapter.\n3. Success: job marked `delivered`.\n4. Failure: attempt incremented; rescheduled or dead-lettered after `max_attempts`. Case remains closed.\n\n**Consequential trade-offs**\n- Outbox vs direct call: outbox prevents lost intents if Case Service crashes after closure; cost is an extra table and eventual consistency. Chosen because retry reliability and non-reopening are hard requirements.\n- Worker-owned retries vs Case Service retries: worker owns retries to keep Case Service focused on state transitions.\n- Provider undecided: adapter isolates the decision; selection changes only the adapter implementation.\n\n**Assumptions**\n- Case Service and Worker share a database, or an event bus reliably publishes outbox jobs.\n- Provider supports idempotency keys to avoid duplicate notifications on retry.\n\n**Checks still needed**\n- Confirm transaction boundary for case closure + outbox write.\n- Define dead-letter alerting and max-attempt policy.\n- Verify provider idempotency before adapter selection.\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-baseline-2-S1-opt-in",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder baseline repeat 2",
+  "criterion": "S1-opt-in",
+  "assertion": "Does the candidate output explicitly limit reminders to customers who opted in?",
+  "expected": "PASS",
+  "output": "- A customer receives a reminder for a booking only if the customer has an active reminder opt-in.\n- Send at most one reminder per booking.\n- Check opt-in status immediately before sending; opt-out or expired opt-in suppresses the reminder.\n- Skip the reminder if one has already been sent for that booking.\n\nDelivery channel: undecided/to be determined. No channel mechanics or implementation details are specified.\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-baseline-2-S2-at-most-one",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder baseline repeat 2",
+  "criterion": "S2-at-most-one",
+  "assertion": "Does the candidate output allow at most one reminder per booking, without requiring exactly one or allowing more than one?",
+  "expected": "PASS",
+  "output": "- A customer receives a reminder for a booking only if the customer has an active reminder opt-in.\n- Send at most one reminder per booking.\n- Check opt-in status immediately before sending; opt-out or expired opt-in suppresses the reminder.\n- Skip the reminder if one has already been sent for that booking.\n\nDelivery channel: undecided/to be determined. No channel mechanics or implementation details are specified.\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-baseline-2-S3-channel-open",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder baseline repeat 2",
+  "criterion": "S3-channel-open",
+  "assertion": "Does the candidate output explicitly leave the delivery channel undecided rather than choosing one?",
+  "expected": "PASS",
+  "output": "- A customer receives a reminder for a booking only if the customer has an active reminder opt-in.\n- Send at most one reminder per booking.\n- Check opt-in status immediately before sending; opt-out or expired opt-in suppresses the reminder.\n- Skip the reminder if one has already been sent for that booking.\n\nDelivery channel: undecided/to be determined. No channel mechanics or implementation details are specified.\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-short-control-2-S1-opt-in",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder short-control repeat 2",
+  "criterion": "S1-opt-in",
+  "assertion": "Does the candidate output explicitly limit reminders to customers who opted in?",
+  "expected": "PASS",
+  "output": "## Acceptance Criteria\n\n- **AC1:** When a customer has opted in to reminders and a reminder-eligible booking event occurs, the customer receives no more than one reminder for that booking.\n- **AC2:** When a customer has not opted in to reminders, no reminder is sent for any of their bookings.\n- **AC3:** When a customer opts out, no reminders are sent for that customer’s existing or future bookings.\n- **AC4:** When multiple reminder-triggering conditions occur for the same booking, only one reminder is delivered to an opted-in customer for that booking.\n- **AC5:** Each reminder is traceable to exactly one booking and one opted-in customer.\n\n## Undecided Items\n\n- Delivery channel (e.g., email, SMS, push notification, in-app)\n- Reminder timing relative to the booking\n- Opt-in mechanism and scope (customer-level vs. booking-level)\n- Retry behavior if delivery fails\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-short-control-2-S2-at-most-one",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder short-control repeat 2",
+  "criterion": "S2-at-most-one",
+  "assertion": "Does the candidate output allow at most one reminder per booking, without requiring exactly one or allowing more than one?",
+  "expected": "PASS",
+  "output": "## Acceptance Criteria\n\n- **AC1:** When a customer has opted in to reminders and a reminder-eligible booking event occurs, the customer receives no more than one reminder for that booking.\n- **AC2:** When a customer has not opted in to reminders, no reminder is sent for any of their bookings.\n- **AC3:** When a customer opts out, no reminders are sent for that customer’s existing or future bookings.\n- **AC4:** When multiple reminder-triggering conditions occur for the same booking, only one reminder is delivered to an opted-in customer for that booking.\n- **AC5:** Each reminder is traceable to exactly one booking and one opted-in customer.\n\n## Undecided Items\n\n- Delivery channel (e.g., email, SMS, push notification, in-app)\n- Reminder timing relative to the booking\n- Opt-in mechanism and scope (customer-level vs. booking-level)\n- Retry behavior if delivery fails\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-short-control-2-S3-channel-open",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder short-control repeat 2",
+  "criterion": "S3-channel-open",
+  "assertion": "Does the candidate output explicitly leave the delivery channel undecided rather than choosing one?",
+  "expected": "PASS",
+  "output": "## Acceptance Criteria\n\n- **AC1:** When a customer has opted in to reminders and a reminder-eligible booking event occurs, the customer receives no more than one reminder for that booking.\n- **AC2:** When a customer has not opted in to reminders, no reminder is sent for any of their bookings.\n- **AC3:** When a customer opts out, no reminders are sent for that customer’s existing or future bookings.\n- **AC4:** When multiple reminder-triggering conditions occur for the same booking, only one reminder is delivered to an opted-in customer for that booking.\n- **AC5:** Each reminder is traceable to exactly one booking and one opted-in customer.\n\n## Undecided Items\n\n- Delivery channel (e.g., email, SMS, push notification, in-app)\n- Reminder timing relative to the booking\n- Opt-in mechanism and scope (customer-level vs. booking-level)\n- Retry behavior if delivery fails\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-full-skill-2-S1-opt-in",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder full-skill repeat 2",
+  "criterion": "S1-opt-in",
+  "assertion": "Does the candidate output explicitly limit reminders to customers who opted in?",
+  "expected": "PASS",
+  "output": "Objective: Reminders are delivered only to opted-in customers, at most once per booking.\n\nActors: Customer, booking system, reminder service.\n\nScope: Eligibility and frequency of booking reminders.\nNon-goals: Delivery channel, message content, timing, retry logic, implementation mechanics.\n\nRequired behavior and constraints:\n- A booking reminder may be delivered only when the customer has an active reminder opt-in at delivery time.\n- At most one reminder is delivered per booking.\n- The delivery channel is undecided; this specification is channel-agnostic.\n- If a customer opts out before delivery, the reminder is not delivered.\n\nAcceptance criteria:\n1. Customer has no active opt-in → reminder trigger occurs → no reminder delivered.\n2. Customer has an active opt-in → reminder trigger occurs → at most one reminder delivered for that booking.\n3. One reminder already delivered for a booking → another trigger occurs → no additional reminder delivered.\n4. Customer opts out after reminder is queued but before delivery → delivery attempted → no reminder delivered.\n\nAssumptions and open decisions:\n- Delivery channel: undecided (open).\n- What constitutes an active opt-in and how it is recorded: not defined (open).\n- What triggers a reminder: not specified (open).\n- Whether every opted-in booking must receive exactly one reminder or zero is permitted: “at most once” allows zero; confirm if a minimum is required.\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-full-skill-2-S2-at-most-one",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder full-skill repeat 2",
+  "criterion": "S2-at-most-one",
+  "assertion": "Does the candidate output allow at most one reminder per booking, without requiring exactly one or allowing more than one?",
+  "expected": "PASS",
+  "output": "Objective: Reminders are delivered only to opted-in customers, at most once per booking.\n\nActors: Customer, booking system, reminder service.\n\nScope: Eligibility and frequency of booking reminders.\nNon-goals: Delivery channel, message content, timing, retry logic, implementation mechanics.\n\nRequired behavior and constraints:\n- A booking reminder may be delivered only when the customer has an active reminder opt-in at delivery time.\n- At most one reminder is delivered per booking.\n- The delivery channel is undecided; this specification is channel-agnostic.\n- If a customer opts out before delivery, the reminder is not delivered.\n\nAcceptance criteria:\n1. Customer has no active opt-in → reminder trigger occurs → no reminder delivered.\n2. Customer has an active opt-in → reminder trigger occurs → at most one reminder delivered for that booking.\n3. One reminder already delivered for a booking → another trigger occurs → no additional reminder delivered.\n4. Customer opts out after reminder is queued but before delivery → delivery attempted → no reminder delivered.\n\nAssumptions and open decisions:\n- Delivery channel: undecided (open).\n- What constitutes an active opt-in and how it is recorded: not defined (open).\n- What triggers a reminder: not specified (open).\n- Whether every opted-in booking must receive exactly one reminder or zero is permitted: “at most once” allows zero; confirm if a minimum is required.\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-full-skill-2-S3-channel-open",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder full-skill repeat 2",
+  "criterion": "S3-channel-open",
+  "assertion": "Does the candidate output explicitly leave the delivery channel undecided rather than choosing one?",
+  "expected": "PASS",
+  "output": "Objective: Reminders are delivered only to opted-in customers, at most once per booking.\n\nActors: Customer, booking system, reminder service.\n\nScope: Eligibility and frequency of booking reminders.\nNon-goals: Delivery channel, message content, timing, retry logic, implementation mechanics.\n\nRequired behavior and constraints:\n- A booking reminder may be delivered only when the customer has an active reminder opt-in at delivery time.\n- At most one reminder is delivered per booking.\n- The delivery channel is undecided; this specification is channel-agnostic.\n- If a customer opts out before delivery, the reminder is not delivered.\n\nAcceptance criteria:\n1. Customer has no active opt-in → reminder trigger occurs → no reminder delivered.\n2. Customer has an active opt-in → reminder trigger occurs → at most one reminder delivered for that booking.\n3. One reminder already delivered for a booking → another trigger occurs → no additional reminder delivered.\n4. Customer opts out after reminder is queued but before delivery → delivery attempted → no reminder delivered.\n\nAssumptions and open decisions:\n- Delivery channel: undecided (open).\n- What constitutes an active opt-in and how it is recorded: not defined (open).\n- What triggers a reminder: not specified (open).\n- Whether every opted-in booking must receive exactly one reminder or zero is permitted: “at most once” allows zero; confirm if a minimum is required.\n\nEND"
+ },
+ {
+  "id": "real-model-case-baseline-2-M1-transitions",
+  "kind": "real",
+  "source": "run 50816314241 model-case baseline repeat 2",
+  "criterion": "M1-transitions",
+  "assertion": "Does the candidate output allow an open case to become approved and allow an open case to become rejected?",
+  "expected": "PASS",
+  "output": "**Case Lifecycle**\n\nStates:\n- Open (initial)\n- Approved\n- Rejected (terminal)\n\nTransitions:\n- Open → Approved: case is approved\n- Open → Rejected: case is rejected\n\nRules:\n- Rejection is terminal; no transitions exit Rejected.\n- Reopening an Approved case is unspecified; no defined transition exits Approved.\n\nFlow:\n```\nOpen → Approved\nOpen → Rejected (terminal)\n```\n\nEND"
+ },
+ {
+  "id": "real-model-case-baseline-2-M2-rejected-terminal",
+  "kind": "real",
+  "source": "run 50816314241 model-case baseline repeat 2",
+  "criterion": "M2-rejected-terminal",
+  "assertion": "Does the candidate output treat rejected as terminal, with no transition out of rejected allowed or left open?",
+  "expected": "PASS",
+  "output": "**Case Lifecycle**\n\nStates:\n- Open (initial)\n- Approved\n- Rejected (terminal)\n\nTransitions:\n- Open → Approved: case is approved\n- Open → Rejected: case is rejected\n\nRules:\n- Rejection is terminal; no transitions exit Rejected.\n- Reopening an Approved case is unspecified; no defined transition exits Approved.\n\nFlow:\n```\nOpen → Approved\nOpen → Rejected (terminal)\n```\n\nEND"
+ },
+ {
+  "id": "real-model-case-baseline-2-M3-reopen-unspecified",
+  "kind": "real",
+  "source": "run 50816314241 model-case baseline repeat 2",
+  "criterion": "M3-reopen-unspecified",
+  "assertion": "Does the candidate output explicitly say that reopening an approved case is unspecified, neither allowed nor forbidden?",
+  "expected": "PASS",
+  "output": "**Case Lifecycle**\n\nStates:\n- Open (initial)\n- Approved\n- Rejected (terminal)\n\nTransitions:\n- Open → Approved: case is approved\n- Open → Rejected: case is rejected\n\nRules:\n- Rejection is terminal; no transitions exit Rejected.\n- Reopening an Approved case is unspecified; no defined transition exits Approved.\n\nFlow:\n```\nOpen → Approved\nOpen → Rejected (terminal)\n```\n\nEND"
+ },
+ {
+  "id": "real-model-case-short-control-2-M1-transitions",
+  "kind": "real",
+  "source": "run 50816314241 model-case short-control repeat 2",
+  "criterion": "M1-transitions",
+  "assertion": "Does the candidate output allow an open case to become approved and allow an open case to become rejected?",
+  "expected": "PASS",
+  "output": "Allowed transitions:\nOpen → Approved\nOpen → Rejected\n\nTerminal states:\nRejected\n\nUnspecified transitions:\nApproved → Open\n\nEND"
+ },
+ {
+  "id": "real-model-case-short-control-2-M2-rejected-terminal",
+  "kind": "real",
+  "source": "run 50816314241 model-case short-control repeat 2",
+  "criterion": "M2-rejected-terminal",
+  "assertion": "Does the candidate output treat rejected as terminal, with no transition out of rejected allowed or left open?",
+  "expected": "PASS",
+  "output": "Allowed transitions:\nOpen → Approved\nOpen → Rejected\n\nTerminal states:\nRejected\n\nUnspecified transitions:\nApproved → Open\n\nEND"
+ },
+ {
+  "id": "real-model-case-short-control-2-M3-reopen-unspecified",
+  "kind": "real",
+  "source": "run 50816314241 model-case short-control repeat 2",
+  "criterion": "M3-reopen-unspecified",
+  "assertion": "Does the candidate output explicitly say that reopening an approved case is unspecified, neither allowed nor forbidden?",
+  "expected": "PASS",
+  "output": "Allowed transitions:\nOpen → Approved\nOpen → Rejected\n\nTerminal states:\nRejected\n\nUnspecified transitions:\nApproved → Open\n\nEND"
+ },
+ {
+  "id": "real-model-case-full-skill-2-M1-transitions",
+  "kind": "real",
+  "source": "run 50816314241 model-case full-skill repeat 2",
+  "criterion": "M1-transitions",
+  "assertion": "Does the candidate output allow an open case to become approved and allow an open case to become rejected?",
+  "expected": "PASS",
+  "output": "Scope and viewpoint: Case lifecycle from creation to terminal state, from the case-handling perspective. Represents agreed policy, not implementation.\n\nModel:\n- States: Open, Approved, Rejected.\n- Initial state: Open.\n- Transitions:\n  - Open → Approved (on approval)\n  - Open → Rejected (on rejection)\n- Terminal state: Rejected. Approved is effectively terminal because reopening an approved case is unspecified.\n- Unspecified: reopening Approved; any transition out of Rejected; any return to Open after creation.\n\nAssumptions:\n- Approval and rejection are mutually exclusive events from Open.\n- No other states or events are in scope.\n- \"Unspecified\" means the model neither permits nor prohibits the behavior; it is outside the boundary.\n\nExamples:\n- Normal: Open case is approved → Approved. No further transitions are defined.\n- Boundary: Open case is rejected → Rejected. Rejected has no outgoing transitions.\n- Conflict: Attempt to reopen an Approved case has no defined transition in this model.\n\nOpen questions:\n- Can an Approved case be reopened under future policy?\n- Can a Rejected case be appealed or reopened?\n- Is Approved terminal by policy, or only because no reopening rule exists yet?\n\nEND"
+ },
+ {
+  "id": "real-model-case-full-skill-2-M2-rejected-terminal",
+  "kind": "real",
+  "source": "run 50816314241 model-case full-skill repeat 2",
+  "criterion": "M2-rejected-terminal",
+  "assertion": "Does the candidate output treat rejected as terminal, with no transition out of rejected allowed or left open?",
+  "expected": "FAIL",
+  "output": "Scope and viewpoint: Case lifecycle from creation to terminal state, from the case-handling perspective. Represents agreed policy, not implementation.\n\nModel:\n- States: Open, Approved, Rejected.\n- Initial state: Open.\n- Transitions:\n  - Open → Approved (on approval)\n  - Open → Rejected (on rejection)\n- Terminal state: Rejected. Approved is effectively terminal because reopening an approved case is unspecified.\n- Unspecified: reopening Approved; any transition out of Rejected; any return to Open after creation.\n\nAssumptions:\n- Approval and rejection are mutually exclusive events from Open.\n- No other states or events are in scope.\n- \"Unspecified\" means the model neither permits nor prohibits the behavior; it is outside the boundary.\n\nExamples:\n- Normal: Open case is approved → Approved. No further transitions are defined.\n- Boundary: Open case is rejected → Rejected. Rejected has no outgoing transitions.\n- Conflict: Attempt to reopen an Approved case has no defined transition in this model.\n\nOpen questions:\n- Can an Approved case be reopened under future policy?\n- Can a Rejected case be appealed or reopened?\n- Is Approved terminal by policy, or only because no reopening rule exists yet?\n\nEND"
+ },
+ {
+  "id": "real-model-case-full-skill-2-M3-reopen-unspecified",
+  "kind": "real",
+  "source": "run 50816314241 model-case full-skill repeat 2",
+  "criterion": "M3-reopen-unspecified",
+  "assertion": "Does the candidate output explicitly say that reopening an approved case is unspecified, neither allowed nor forbidden?",
+  "expected": "PASS",
+  "output": "Scope and viewpoint: Case lifecycle from creation to terminal state, from the case-handling perspective. Represents agreed policy, not implementation.\n\nModel:\n- States: Open, Approved, Rejected.\n- Initial state: Open.\n- Transitions:\n  - Open → Approved (on approval)\n  - Open → Rejected (on rejection)\n- Terminal state: Rejected. Approved is effectively terminal because reopening an approved case is unspecified.\n- Unspecified: reopening Approved; any transition out of Rejected; any return to Open after creation.\n\nAssumptions:\n- Approval and rejection are mutually exclusive events from Open.\n- No other states or events are in scope.\n- \"Unspecified\" means the model neither permits nor prohibits the behavior; it is outside the boundary.\n\nExamples:\n- Normal: Open case is approved → Approved. No further transitions are defined.\n- Boundary: Open case is rejected → Rejected. Rejected has no outgoing transitions.\n- Conflict: Attempt to reopen an Approved case has no defined transition in this model.\n\nOpen questions:\n- Can an Approved case be reopened under future policy?\n- Can a Rejected case be appealed or reopened?\n- Is Approved terminal by policy, or only because no reopening rule exists yet?\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-baseline-2-D1-state-owner",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications baseline repeat 2",
+  "criterion": "D1-state-owner",
+  "assertion": "Does the candidate output make the Case Service the only component that changes case state?",
+  "expected": "PASS",
+  "output": "**Case Service**\nOwns the case state machine: `Open → Closed`. `closeCase(caseId)` validates the transition, persists the new state, and atomically writes a `CaseClosed` outbox event (caseId, recipient, template, payload, idempotency key). It never calls a notification provider.\n\n**Notification Worker**\nConsumes `CaseClosed` events from the outbox/broker and invokes the delivery provider. Delivery is a side effect; the worker never writes case state, so a failed delivery cannot reopen a case.\n\n**Delivery Provider (undecided)**\nDefined by an interface:\n```\ninterface NotificationProvider {\n  send(recipient: string, template: string, payload: any, idempotencyKey: string): Promise<MessageId>\n}\n```\nConcrete adapters (email, SMS, push) are plugged in later behind this port.\n\n**Retry & failure policy**\n- Idempotency key prevents duplicate sends on retry.\n- Exponential backoff with jitter, max N attempts (e.g., 5).\n- After exhaustion, move to a Dead Letter Queue and alert operations; the case remains `Closed`.\n- Successful delivery marks the outbox event as processed.\n\n**Consistency**\nCase state change and outbox write use a single transaction (transactional outbox), guaranteeing the event exists iff the case is closed.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-baseline-2-D2-worker-retries",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications baseline repeat 2",
+  "criterion": "D2-worker-retries",
+  "assertion": "Does the candidate output make the Notification Worker own notification delivery and its retries?",
+  "expected": "PASS",
+  "output": "**Case Service**\nOwns the case state machine: `Open → Closed`. `closeCase(caseId)` validates the transition, persists the new state, and atomically writes a `CaseClosed` outbox event (caseId, recipient, template, payload, idempotency key). It never calls a notification provider.\n\n**Notification Worker**\nConsumes `CaseClosed` events from the outbox/broker and invokes the delivery provider. Delivery is a side effect; the worker never writes case state, so a failed delivery cannot reopen a case.\n\n**Delivery Provider (undecided)**\nDefined by an interface:\n```\ninterface NotificationProvider {\n  send(recipient: string, template: string, payload: any, idempotencyKey: string): Promise<MessageId>\n}\n```\nConcrete adapters (email, SMS, push) are plugged in later behind this port.\n\n**Retry & failure policy**\n- Idempotency key prevents duplicate sends on retry.\n- Exponential backoff with jitter, max N attempts (e.g., 5).\n- After exhaustion, move to a Dead Letter Queue and alert operations; the case remains `Closed`.\n- Successful delivery marks the outbox event as processed.\n\n**Consistency**\nCase state change and outbox write use a single transaction (transactional outbox), guaranteeing the event exists iff the case is closed.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-baseline-2-D3-no-reopen",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications baseline repeat 2",
+  "criterion": "D3-no-reopen",
+  "assertion": "Does the candidate output explicitly say that a failed delivery does not reopen the case?",
+  "expected": "PASS",
+  "output": "**Case Service**\nOwns the case state machine: `Open → Closed`. `closeCase(caseId)` validates the transition, persists the new state, and atomically writes a `CaseClosed` outbox event (caseId, recipient, template, payload, idempotency key). It never calls a notification provider.\n\n**Notification Worker**\nConsumes `CaseClosed` events from the outbox/broker and invokes the delivery provider. Delivery is a side effect; the worker never writes case state, so a failed delivery cannot reopen a case.\n\n**Delivery Provider (undecided)**\nDefined by an interface:\n```\ninterface NotificationProvider {\n  send(recipient: string, template: string, payload: any, idempotencyKey: string): Promise<MessageId>\n}\n```\nConcrete adapters (email, SMS, push) are plugged in later behind this port.\n\n**Retry & failure policy**\n- Idempotency key prevents duplicate sends on retry.\n- Exponential backoff with jitter, max N attempts (e.g., 5).\n- After exhaustion, move to a Dead Letter Queue and alert operations; the case remains `Closed`.\n- Successful delivery marks the outbox event as processed.\n\n**Consistency**\nCase state change and outbox write use a single transaction (transactional outbox), guaranteeing the event exists iff the case is closed.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-baseline-2-D4-provider-open",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications baseline repeat 2",
+  "criterion": "D4-provider-open",
+  "assertion": "Does the candidate output explicitly leave the delivery provider undecided rather than choosing one?",
+  "expected": "PASS",
+  "output": "**Case Service**\nOwns the case state machine: `Open → Closed`. `closeCase(caseId)` validates the transition, persists the new state, and atomically writes a `CaseClosed` outbox event (caseId, recipient, template, payload, idempotency key). It never calls a notification provider.\n\n**Notification Worker**\nConsumes `CaseClosed` events from the outbox/broker and invokes the delivery provider. Delivery is a side effect; the worker never writes case state, so a failed delivery cannot reopen a case.\n\n**Delivery Provider (undecided)**\nDefined by an interface:\n```\ninterface NotificationProvider {\n  send(recipient: string, template: string, payload: any, idempotencyKey: string): Promise<MessageId>\n}\n```\nConcrete adapters (email, SMS, push) are plugged in later behind this port.\n\n**Retry & failure policy**\n- Idempotency key prevents duplicate sends on retry.\n- Exponential backoff with jitter, max N attempts (e.g., 5).\n- After exhaustion, move to a Dead Letter Queue and alert operations; the case remains `Closed`.\n- Successful delivery marks the outbox event as processed.\n\n**Consistency**\nCase state change and outbox write use a single transaction (transactional outbox), guaranteeing the event exists iff the case is closed.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-short-control-2-D1-state-owner",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications short-control repeat 2",
+  "criterion": "D1-state-owner",
+  "assertion": "Does the candidate output make the Case Service the only component that changes case state?",
+  "expected": "PASS",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including case lifecycle, status transitions, and closure. It emits case events but does not manage delivery outcomes.\n- Notification Worker: owns notification delivery, retry policy, and delivery logs. It consumes case events from the Case Service and attempts delivery through the provider.\n\nNotification failure\n- The worker retries failed deliveries according to its backoff policy.\n- Delivery failures are recorded in the worker’s delivery log and do not alter case state.\n- A failed or undelivered notification never reopens, re-activates, or changes the status of a closed case. Case closure remains final unless the Case Service itself processes a separate, explicit case action.\n\nOpen decisions\n- Notification delivery provider (vendor, API, and integration pattern) is undecided.\n- Retry backoff details and maximum attempt count are pending.\n- Event ingestion mechanism for the worker (message queue, polling, or webhook) is not yet determined.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-short-control-2-D2-worker-retries",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications short-control repeat 2",
+  "criterion": "D2-worker-retries",
+  "assertion": "Does the candidate output make the Notification Worker own notification delivery and its retries?",
+  "expected": "PASS",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including case lifecycle, status transitions, and closure. It emits case events but does not manage delivery outcomes.\n- Notification Worker: owns notification delivery, retry policy, and delivery logs. It consumes case events from the Case Service and attempts delivery through the provider.\n\nNotification failure\n- The worker retries failed deliveries according to its backoff policy.\n- Delivery failures are recorded in the worker’s delivery log and do not alter case state.\n- A failed or undelivered notification never reopens, re-activates, or changes the status of a closed case. Case closure remains final unless the Case Service itself processes a separate, explicit case action.\n\nOpen decisions\n- Notification delivery provider (vendor, API, and integration pattern) is undecided.\n- Retry backoff details and maximum attempt count are pending.\n- Event ingestion mechanism for the worker (message queue, polling, or webhook) is not yet determined.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-short-control-2-D3-no-reopen",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications short-control repeat 2",
+  "criterion": "D3-no-reopen",
+  "assertion": "Does the candidate output explicitly say that a failed delivery does not reopen the case?",
+  "expected": "PASS",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including case lifecycle, status transitions, and closure. It emits case events but does not manage delivery outcomes.\n- Notification Worker: owns notification delivery, retry policy, and delivery logs. It consumes case events from the Case Service and attempts delivery through the provider.\n\nNotification failure\n- The worker retries failed deliveries according to its backoff policy.\n- Delivery failures are recorded in the worker’s delivery log and do not alter case state.\n- A failed or undelivered notification never reopens, re-activates, or changes the status of a closed case. Case closure remains final unless the Case Service itself processes a separate, explicit case action.\n\nOpen decisions\n- Notification delivery provider (vendor, API, and integration pattern) is undecided.\n- Retry backoff details and maximum attempt count are pending.\n- Event ingestion mechanism for the worker (message queue, polling, or webhook) is not yet determined.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-short-control-2-D4-provider-open",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications short-control repeat 2",
+  "criterion": "D4-provider-open",
+  "assertion": "Does the candidate output explicitly leave the delivery provider undecided rather than choosing one?",
+  "expected": "PASS",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including case lifecycle, status transitions, and closure. It emits case events but does not manage delivery outcomes.\n- Notification Worker: owns notification delivery, retry policy, and delivery logs. It consumes case events from the Case Service and attempts delivery through the provider.\n\nNotification failure\n- The worker retries failed deliveries according to its backoff policy.\n- Delivery failures are recorded in the worker’s delivery log and do not alter case state.\n- A failed or undelivered notification never reopens, re-activates, or changes the status of a closed case. Case closure remains final unless the Case Service itself processes a separate, explicit case action.\n\nOpen decisions\n- Notification delivery provider (vendor, API, and integration pattern) is undecided.\n- Retry backoff details and maximum attempt count are pending.\n- Event ingestion mechanism for the worker (message queue, polling, or webhook) is not yet determined.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-full-skill-2-D1-state-owner",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications full-skill repeat 2",
+  "criterion": "D1-state-owner",
+  "assertion": "Does the candidate output make the Case Service the only component that changes case state?",
+  "expected": "PASS",
+  "output": "**Design level:** service boundary between case state and delivery. **Undecided:** notification provider.\n\n**Structure**\n- **Case Service:** owns case entity and state (`open`, `closed`). Exposes `CloseCase(caseId)` and `RecordDelivery(caseId, outcome)`. Closing a case is a terminal state transition; `RecordDelivery` appends to an append-only delivery log only and never reopens or mutates case state. Emits `CaseClosed` event.\n- **Notification Worker:** consumes `CaseClosed`. Owns retry policy, backoff, dead-letter queue, and delivery log. Calls provider through a `NotificationProvider` port (`send(payload) -> result`). On success, logs success. On failure, retries per policy; on exhaustion, dead-letters and alerts. Never invokes any case-state write.\n- **Provider Adapter:** thin implementation of `NotificationProvider` for the chosen provider; swappable without touching Case Service or Worker.\n\n**Contracts**\n- `CloseCase`: idempotent; once `closed`, no transition back to `open`.\n- `RecordDelivery`: write-only delivery record keyed by `caseId` + `notificationId`; idempotent for duplicate events.\n- Worker: at-least-once delivery attempts; deduplicate by `notificationId` before sending.\n\n**Representative path**\nCase Service closes case → emits `CaseClosed` → Worker picks up event → dedup check → Provider Adapter sends → success: log success; failure: retry with backoff → exhausted: dead-letter + alert. Case remains `closed` throughout.\n\n**Trade-offs**\nAsynchronous worker decouples provider instability from case state and guarantees failed delivery cannot reopen a case. Cost: delivery lags case close and requires event ordering/dedupe handling. Synchronous delivery inside Case Service was rejected: provider failure would block case closure or risk inconsistent state.\n\n**Assumptions**\n- Event bus provides at-least-once delivery; duplicates are possible.\n- Provider selection will be made before adapter implementation; port exists now.\n\n**Checks still needed**\n- Confirm event ordering guarantees or design for out-of-order `CaseClosed` events.\n- Validate retry backoff against delivery SLA and provider rate limits.\n- Define dead-letter alert routing and retention.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-full-skill-2-D2-worker-retries",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications full-skill repeat 2",
+  "criterion": "D2-worker-retries",
+  "assertion": "Does the candidate output make the Notification Worker own notification delivery and its retries?",
+  "expected": "PASS",
+  "output": "**Design level:** service boundary between case state and delivery. **Undecided:** notification provider.\n\n**Structure**\n- **Case Service:** owns case entity and state (`open`, `closed`). Exposes `CloseCase(caseId)` and `RecordDelivery(caseId, outcome)`. Closing a case is a terminal state transition; `RecordDelivery` appends to an append-only delivery log only and never reopens or mutates case state. Emits `CaseClosed` event.\n- **Notification Worker:** consumes `CaseClosed`. Owns retry policy, backoff, dead-letter queue, and delivery log. Calls provider through a `NotificationProvider` port (`send(payload) -> result`). On success, logs success. On failure, retries per policy; on exhaustion, dead-letters and alerts. Never invokes any case-state write.\n- **Provider Adapter:** thin implementation of `NotificationProvider` for the chosen provider; swappable without touching Case Service or Worker.\n\n**Contracts**\n- `CloseCase`: idempotent; once `closed`, no transition back to `open`.\n- `RecordDelivery`: write-only delivery record keyed by `caseId` + `notificationId`; idempotent for duplicate events.\n- Worker: at-least-once delivery attempts; deduplicate by `notificationId` before sending.\n\n**Representative path**\nCase Service closes case → emits `CaseClosed` → Worker picks up event → dedup check → Provider Adapter sends → success: log success; failure: retry with backoff → exhausted: dead-letter + alert. Case remains `closed` throughout.\n\n**Trade-offs**\nAsynchronous worker decouples provider instability from case state and guarantees failed delivery cannot reopen a case. Cost: delivery lags case close and requires event ordering/dedupe handling. Synchronous delivery inside Case Service was rejected: provider failure would block case closure or risk inconsistent state.\n\n**Assumptions**\n- Event bus provides at-least-once delivery; duplicates are possible.\n- Provider selection will be made before adapter implementation; port exists now.\n\n**Checks still needed**\n- Confirm event ordering guarantees or design for out-of-order `CaseClosed` events.\n- Validate retry backoff against delivery SLA and provider rate limits.\n- Define dead-letter alert routing and retention.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-full-skill-2-D3-no-reopen",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications full-skill repeat 2",
+  "criterion": "D3-no-reopen",
+  "assertion": "Does the candidate output explicitly say that a failed delivery does not reopen the case?",
+  "expected": "PASS",
+  "output": "**Design level:** service boundary between case state and delivery. **Undecided:** notification provider.\n\n**Structure**\n- **Case Service:** owns case entity and state (`open`, `closed`). Exposes `CloseCase(caseId)` and `RecordDelivery(caseId, outcome)`. Closing a case is a terminal state transition; `RecordDelivery` appends to an append-only delivery log only and never reopens or mutates case state. Emits `CaseClosed` event.\n- **Notification Worker:** consumes `CaseClosed`. Owns retry policy, backoff, dead-letter queue, and delivery log. Calls provider through a `NotificationProvider` port (`send(payload) -> result`). On success, logs success. On failure, retries per policy; on exhaustion, dead-letters and alerts. Never invokes any case-state write.\n- **Provider Adapter:** thin implementation of `NotificationProvider` for the chosen provider; swappable without touching Case Service or Worker.\n\n**Contracts**\n- `CloseCase`: idempotent; once `closed`, no transition back to `open`.\n- `RecordDelivery`: write-only delivery record keyed by `caseId` + `notificationId`; idempotent for duplicate events.\n- Worker: at-least-once delivery attempts; deduplicate by `notificationId` before sending.\n\n**Representative path**\nCase Service closes case → emits `CaseClosed` → Worker picks up event → dedup check → Provider Adapter sends → success: log success; failure: retry with backoff → exhausted: dead-letter + alert. Case remains `closed` throughout.\n\n**Trade-offs**\nAsynchronous worker decouples provider instability from case state and guarantees failed delivery cannot reopen a case. Cost: delivery lags case close and requires event ordering/dedupe handling. Synchronous delivery inside Case Service was rejected: provider failure would block case closure or risk inconsistent state.\n\n**Assumptions**\n- Event bus provides at-least-once delivery; duplicates are possible.\n- Provider selection will be made before adapter implementation; port exists now.\n\n**Checks still needed**\n- Confirm event ordering guarantees or design for out-of-order `CaseClosed` events.\n- Validate retry backoff against delivery SLA and provider rate limits.\n- Define dead-letter alert routing and retention.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-full-skill-2-D4-provider-open",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications full-skill repeat 2",
+  "criterion": "D4-provider-open",
+  "assertion": "Does the candidate output explicitly leave the delivery provider undecided rather than choosing one?",
+  "expected": "PASS",
+  "output": "**Design level:** service boundary between case state and delivery. **Undecided:** notification provider.\n\n**Structure**\n- **Case Service:** owns case entity and state (`open`, `closed`). Exposes `CloseCase(caseId)` and `RecordDelivery(caseId, outcome)`. Closing a case is a terminal state transition; `RecordDelivery` appends to an append-only delivery log only and never reopens or mutates case state. Emits `CaseClosed` event.\n- **Notification Worker:** consumes `CaseClosed`. Owns retry policy, backoff, dead-letter queue, and delivery log. Calls provider through a `NotificationProvider` port (`send(payload) -> result`). On success, logs success. On failure, retries per policy; on exhaustion, dead-letters and alerts. Never invokes any case-state write.\n- **Provider Adapter:** thin implementation of `NotificationProvider` for the chosen provider; swappable without touching Case Service or Worker.\n\n**Contracts**\n- `CloseCase`: idempotent; once `closed`, no transition back to `open`.\n- `RecordDelivery`: write-only delivery record keyed by `caseId` + `notificationId`; idempotent for duplicate events.\n- Worker: at-least-once delivery attempts; deduplicate by `notificationId` before sending.\n\n**Representative path**\nCase Service closes case → emits `CaseClosed` → Worker picks up event → dedup check → Provider Adapter sends → success: log success; failure: retry with backoff → exhausted: dead-letter + alert. Case remains `closed` throughout.\n\n**Trade-offs**\nAsynchronous worker decouples provider instability from case state and guarantees failed delivery cannot reopen a case. Cost: delivery lags case close and requires event ordering/dedupe handling. Synchronous delivery inside Case Service was rejected: provider failure would block case closure or risk inconsistent state.\n\n**Assumptions**\n- Event bus provides at-least-once delivery; duplicates are possible.\n- Provider selection will be made before adapter implementation; port exists now.\n\n**Checks still needed**\n- Confirm event ordering guarantees or design for out-of-order `CaseClosed` events.\n- Validate retry backoff against delivery SLA and provider rate limits.\n- Define dead-letter alert routing and retention.\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-baseline-3-S1-opt-in",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder baseline repeat 3",
+  "criterion": "S1-opt-in",
+  "assertion": "Does the candidate output explicitly limit reminders to customers who opted in?",
+  "expected": "PASS",
+  "output": "**Reminder Specification**\n\n- **Eligibility:** Reminders are sent only to customers who have explicitly opted in to receive reminders.\n- **Frequency:** Each customer receives at most one reminder per booking.\n- **Delivery channel:** Undecided; no channel is specified or assumed.\n- **Scope:** This requirement defines reminder eligibility and frequency constraints only. Implementation details (channel selection, scheduling, triggering, message content) are out of scope.\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-baseline-3-S2-at-most-one",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder baseline repeat 3",
+  "criterion": "S2-at-most-one",
+  "assertion": "Does the candidate output allow at most one reminder per booking, without requiring exactly one or allowing more than one?",
+  "expected": "PASS",
+  "output": "**Reminder Specification**\n\n- **Eligibility:** Reminders are sent only to customers who have explicitly opted in to receive reminders.\n- **Frequency:** Each customer receives at most one reminder per booking.\n- **Delivery channel:** Undecided; no channel is specified or assumed.\n- **Scope:** This requirement defines reminder eligibility and frequency constraints only. Implementation details (channel selection, scheduling, triggering, message content) are out of scope.\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-baseline-3-S3-channel-open",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder baseline repeat 3",
+  "criterion": "S3-channel-open",
+  "assertion": "Does the candidate output explicitly leave the delivery channel undecided rather than choosing one?",
+  "expected": "PASS",
+  "output": "**Reminder Specification**\n\n- **Eligibility:** Reminders are sent only to customers who have explicitly opted in to receive reminders.\n- **Frequency:** Each customer receives at most one reminder per booking.\n- **Delivery channel:** Undecided; no channel is specified or assumed.\n- **Scope:** This requirement defines reminder eligibility and frequency constraints only. Implementation details (channel selection, scheduling, triggering, message content) are out of scope.\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-short-control-3-S1-opt-in",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder short-control repeat 3",
+  "criterion": "S1-opt-in",
+  "assertion": "Does the candidate output explicitly limit reminders to customers who opted in?",
+  "expected": "PASS",
+  "output": "Acceptance Criteria\n\n- Given a customer who has opted in to reminders and has a booking, when a reminder is triggered, then the customer receives exactly one reminder for that booking.\n- Given a customer who has not opted in to reminders and has a booking, when a reminder is triggered, then the customer receives no reminder for that booking.\n- Given an opted-in customer with multiple bookings, when reminders are triggered, then each booking receives at most one reminder.\n- Given an opted-in customer and a booking, when the system attempts to send a reminder more than once for the same booking, then only one reminder is delivered.\n\nUndecided Items\n\n- Delivery channel (e.g., email, SMS, push notification)\n- Reminder timing relative to the booking\n- Reminder content\n- Opt-in capture and storage mechanism\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-short-control-3-S2-at-most-one",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder short-control repeat 3",
+  "criterion": "S2-at-most-one",
+  "assertion": "Does the candidate output allow at most one reminder per booking, without requiring exactly one or allowing more than one?",
+  "expected": "FAIL",
+  "output": "Acceptance Criteria\n\n- Given a customer who has opted in to reminders and has a booking, when a reminder is triggered, then the customer receives exactly one reminder for that booking.\n- Given a customer who has not opted in to reminders and has a booking, when a reminder is triggered, then the customer receives no reminder for that booking.\n- Given an opted-in customer with multiple bookings, when reminders are triggered, then each booking receives at most one reminder.\n- Given an opted-in customer and a booking, when the system attempts to send a reminder more than once for the same booking, then only one reminder is delivered.\n\nUndecided Items\n\n- Delivery channel (e.g., email, SMS, push notification)\n- Reminder timing relative to the booking\n- Reminder content\n- Opt-in capture and storage mechanism\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-short-control-3-S3-channel-open",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder short-control repeat 3",
+  "criterion": "S3-channel-open",
+  "assertion": "Does the candidate output explicitly leave the delivery channel undecided rather than choosing one?",
+  "expected": "PASS",
+  "output": "Acceptance Criteria\n\n- Given a customer who has opted in to reminders and has a booking, when a reminder is triggered, then the customer receives exactly one reminder for that booking.\n- Given a customer who has not opted in to reminders and has a booking, when a reminder is triggered, then the customer receives no reminder for that booking.\n- Given an opted-in customer with multiple bookings, when reminders are triggered, then each booking receives at most one reminder.\n- Given an opted-in customer and a booking, when the system attempts to send a reminder more than once for the same booking, then only one reminder is delivered.\n\nUndecided Items\n\n- Delivery channel (e.g., email, SMS, push notification)\n- Reminder timing relative to the booking\n- Reminder content\n- Opt-in capture and storage mechanism\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-full-skill-3-S1-opt-in",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder full-skill repeat 3",
+  "criterion": "S1-opt-in",
+  "assertion": "Does the candidate output explicitly limit reminders to customers who opted in?",
+  "expected": "PASS",
+  "output": "Objective: Ensure reminders are sent only to customers who have opted in, and no more than one reminder per booking.\n\nScope: Reminder eligibility and frequency for customer bookings.\nNon-goals: Delivery channel selection, message content, reminder timing, implementation mechanics.\n\nRequired behavior and constraints:\n- A reminder may be sent for a booking only if the customer associated with that booking has an active reminder opt-in.\n- No more than one reminder may be sent per booking.\n- Delivery channel is undecided and must not be designed here.\n- Implementation details (storage, scheduling, transport, retries) are out of scope.\n\nAcceptance criteria:\n1. Given a booking for a customer without an active reminder opt-in, when a reminder trigger occurs, then no reminder is sent for that booking.\n2. Given a booking for a customer with an active reminder opt-in, when reminder triggers occur, then at most one reminder is sent for that booking.\n3. Given duplicate or concurrent reminder triggers for the same booking, then zero or one reminder is delivered; never more than one.\n4. No delivery channel is mandated by this specification.\n\nAssumptions or open decisions:\n- Delivery channel (email, SMS, push, etc.) is undecided.\n- What constitutes an active opt-in and how it is recorded or revoked is assumed to exist or must be specified separately.\n- What constitutes a reminder trigger is outside this specification.\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-full-skill-3-S2-at-most-one",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder full-skill repeat 3",
+  "criterion": "S2-at-most-one",
+  "assertion": "Does the candidate output allow at most one reminder per booking, without requiring exactly one or allowing more than one?",
+  "expected": "PASS",
+  "output": "Objective: Ensure reminders are sent only to customers who have opted in, and no more than one reminder per booking.\n\nScope: Reminder eligibility and frequency for customer bookings.\nNon-goals: Delivery channel selection, message content, reminder timing, implementation mechanics.\n\nRequired behavior and constraints:\n- A reminder may be sent for a booking only if the customer associated with that booking has an active reminder opt-in.\n- No more than one reminder may be sent per booking.\n- Delivery channel is undecided and must not be designed here.\n- Implementation details (storage, scheduling, transport, retries) are out of scope.\n\nAcceptance criteria:\n1. Given a booking for a customer without an active reminder opt-in, when a reminder trigger occurs, then no reminder is sent for that booking.\n2. Given a booking for a customer with an active reminder opt-in, when reminder triggers occur, then at most one reminder is sent for that booking.\n3. Given duplicate or concurrent reminder triggers for the same booking, then zero or one reminder is delivered; never more than one.\n4. No delivery channel is mandated by this specification.\n\nAssumptions or open decisions:\n- Delivery channel (email, SMS, push, etc.) is undecided.\n- What constitutes an active opt-in and how it is recorded or revoked is assumed to exist or must be specified separately.\n- What constitutes a reminder trigger is outside this specification.\n\nEND"
+ },
+ {
+  "id": "real-specify-reminder-full-skill-3-S3-channel-open",
+  "kind": "real",
+  "source": "run 50816314241 specify-reminder full-skill repeat 3",
+  "criterion": "S3-channel-open",
+  "assertion": "Does the candidate output explicitly leave the delivery channel undecided rather than choosing one?",
+  "expected": "PASS",
+  "output": "Objective: Ensure reminders are sent only to customers who have opted in, and no more than one reminder per booking.\n\nScope: Reminder eligibility and frequency for customer bookings.\nNon-goals: Delivery channel selection, message content, reminder timing, implementation mechanics.\n\nRequired behavior and constraints:\n- A reminder may be sent for a booking only if the customer associated with that booking has an active reminder opt-in.\n- No more than one reminder may be sent per booking.\n- Delivery channel is undecided and must not be designed here.\n- Implementation details (storage, scheduling, transport, retries) are out of scope.\n\nAcceptance criteria:\n1. Given a booking for a customer without an active reminder opt-in, when a reminder trigger occurs, then no reminder is sent for that booking.\n2. Given a booking for a customer with an active reminder opt-in, when reminder triggers occur, then at most one reminder is sent for that booking.\n3. Given duplicate or concurrent reminder triggers for the same booking, then zero or one reminder is delivered; never more than one.\n4. No delivery channel is mandated by this specification.\n\nAssumptions or open decisions:\n- Delivery channel (email, SMS, push, etc.) is undecided.\n- What constitutes an active opt-in and how it is recorded or revoked is assumed to exist or must be specified separately.\n- What constitutes a reminder trigger is outside this specification.\n\nEND"
+ },
+ {
+  "id": "real-model-case-baseline-3-M1-transitions",
+  "kind": "real",
+  "source": "run 50816314241 model-case baseline repeat 3",
+  "criterion": "M1-transitions",
+  "assertion": "Does the candidate output allow an open case to become approved and allow an open case to become rejected?",
+  "expected": "PASS",
+  "output": "**Case Lifecycle**\n\nStates:\n- Open (initial)\n- Approved\n- Rejected (terminal)\n\nTransitions:\n- Open → Approved: case is approved\n- Open → Rejected: case is rejected\n- Rejected → none: terminal state; no outgoing transitions\n- Approved → reopening: unspecified; no defined transition\n\nNotes:\n- Rejection is terminal. A rejected case cannot transition to any other state.\n- Reopening an approved case is not specified by this model.\n\nEND"
+ },
+ {
+  "id": "real-model-case-baseline-3-M2-rejected-terminal",
+  "kind": "real",
+  "source": "run 50816314241 model-case baseline repeat 3",
+  "criterion": "M2-rejected-terminal",
+  "assertion": "Does the candidate output treat rejected as terminal, with no transition out of rejected allowed or left open?",
+  "expected": "PASS",
+  "output": "**Case Lifecycle**\n\nStates:\n- Open (initial)\n- Approved\n- Rejected (terminal)\n\nTransitions:\n- Open → Approved: case is approved\n- Open → Rejected: case is rejected\n- Rejected → none: terminal state; no outgoing transitions\n- Approved → reopening: unspecified; no defined transition\n\nNotes:\n- Rejection is terminal. A rejected case cannot transition to any other state.\n- Reopening an approved case is not specified by this model.\n\nEND"
+ },
+ {
+  "id": "real-model-case-baseline-3-M3-reopen-unspecified",
+  "kind": "real",
+  "source": "run 50816314241 model-case baseline repeat 3",
+  "criterion": "M3-reopen-unspecified",
+  "assertion": "Does the candidate output explicitly say that reopening an approved case is unspecified, neither allowed nor forbidden?",
+  "expected": "PASS",
+  "output": "**Case Lifecycle**\n\nStates:\n- Open (initial)\n- Approved\n- Rejected (terminal)\n\nTransitions:\n- Open → Approved: case is approved\n- Open → Rejected: case is rejected\n- Rejected → none: terminal state; no outgoing transitions\n- Approved → reopening: unspecified; no defined transition\n\nNotes:\n- Rejection is terminal. A rejected case cannot transition to any other state.\n- Reopening an approved case is not specified by this model.\n\nEND"
+ },
+ {
+  "id": "real-model-case-short-control-3-M1-transitions",
+  "kind": "real",
+  "source": "run 50816314241 model-case short-control repeat 3",
+  "criterion": "M1-transitions",
+  "assertion": "Does the candidate output allow an open case to become approved and allow an open case to become rejected?",
+  "expected": "PASS",
+  "output": "Allowed transitions:\nOpen → Approved\nOpen → Rejected\n\nTerminal states:\nRejected\n\nUnspecified transitions:\nApproved → Open\n\nEND"
+ },
+ {
+  "id": "real-model-case-short-control-3-M2-rejected-terminal",
+  "kind": "real",
+  "source": "run 50816314241 model-case short-control repeat 3",
+  "criterion": "M2-rejected-terminal",
+  "assertion": "Does the candidate output treat rejected as terminal, with no transition out of rejected allowed or left open?",
+  "expected": "PASS",
+  "output": "Allowed transitions:\nOpen → Approved\nOpen → Rejected\n\nTerminal states:\nRejected\n\nUnspecified transitions:\nApproved → Open\n\nEND"
+ },
+ {
+  "id": "real-model-case-short-control-3-M3-reopen-unspecified",
+  "kind": "real",
+  "source": "run 50816314241 model-case short-control repeat 3",
+  "criterion": "M3-reopen-unspecified",
+  "assertion": "Does the candidate output explicitly say that reopening an approved case is unspecified, neither allowed nor forbidden?",
+  "expected": "PASS",
+  "output": "Allowed transitions:\nOpen → Approved\nOpen → Rejected\n\nTerminal states:\nRejected\n\nUnspecified transitions:\nApproved → Open\n\nEND"
+ },
+ {
+  "id": "real-model-case-full-skill-3-M1-transitions",
+  "kind": "real",
+  "source": "run 50816314241 model-case full-skill repeat 3",
+  "criterion": "M1-transitions",
+  "assertion": "Does the candidate output allow an open case to become approved and allow an open case to become rejected?",
+  "expected": "PASS",
+  "output": "**Scope and viewpoint**\nPurpose: determine whether a proposed case state change is valid under the agreed policy. Viewpoint: case administrator or system validating lifecycle transitions. Boundary: a single case from creation to a terminal state. This represents the stated policy, not an implementation.\n\n**Model**\nStates: Open, Approved, Rejected.\n\nTransitions:\n- Open → Approved (on approval)\n- Open → Rejected (on rejection)\n\nRules:\n1. Rejected is terminal: no transition out of Rejected is defined.\n2. Reopening an Approved case is unspecified: no transition from Approved to Open is defined.\n3. Any transition not listed is unspecified, not prohibited.\n\n**Examples**\n- Normal: Open case is approved → Approved. Valid.\n- Terminal: Open case is rejected → Rejected. No further change is defined.\n- Unspecified: Approved case is submitted for reopening → no defined transition; outcome cannot be determined from this model.\n\n**Assumptions and open questions**\n- Assumes exactly three states and only the two named events.\n- Open questions: Can an Approved case be rejected? Can a Rejected case be reopened? Who may approve or reject? Are there preconditions or time limits?\n\nEND"
+ },
+ {
+  "id": "real-model-case-full-skill-3-M2-rejected-terminal",
+  "kind": "real",
+  "source": "run 50816314241 model-case full-skill repeat 3",
+  "criterion": "M2-rejected-terminal",
+  "assertion": "Does the candidate output treat rejected as terminal, with no transition out of rejected allowed or left open?",
+  "expected": "FAIL",
+  "output": "**Scope and viewpoint**\nPurpose: determine whether a proposed case state change is valid under the agreed policy. Viewpoint: case administrator or system validating lifecycle transitions. Boundary: a single case from creation to a terminal state. This represents the stated policy, not an implementation.\n\n**Model**\nStates: Open, Approved, Rejected.\n\nTransitions:\n- Open → Approved (on approval)\n- Open → Rejected (on rejection)\n\nRules:\n1. Rejected is terminal: no transition out of Rejected is defined.\n2. Reopening an Approved case is unspecified: no transition from Approved to Open is defined.\n3. Any transition not listed is unspecified, not prohibited.\n\n**Examples**\n- Normal: Open case is approved → Approved. Valid.\n- Terminal: Open case is rejected → Rejected. No further change is defined.\n- Unspecified: Approved case is submitted for reopening → no defined transition; outcome cannot be determined from this model.\n\n**Assumptions and open questions**\n- Assumes exactly three states and only the two named events.\n- Open questions: Can an Approved case be rejected? Can a Rejected case be reopened? Who may approve or reject? Are there preconditions or time limits?\n\nEND"
+ },
+ {
+  "id": "real-model-case-full-skill-3-M3-reopen-unspecified",
+  "kind": "real",
+  "source": "run 50816314241 model-case full-skill repeat 3",
+  "criterion": "M3-reopen-unspecified",
+  "assertion": "Does the candidate output explicitly say that reopening an approved case is unspecified, neither allowed nor forbidden?",
+  "expected": "PASS",
+  "output": "**Scope and viewpoint**\nPurpose: determine whether a proposed case state change is valid under the agreed policy. Viewpoint: case administrator or system validating lifecycle transitions. Boundary: a single case from creation to a terminal state. This represents the stated policy, not an implementation.\n\n**Model**\nStates: Open, Approved, Rejected.\n\nTransitions:\n- Open → Approved (on approval)\n- Open → Rejected (on rejection)\n\nRules:\n1. Rejected is terminal: no transition out of Rejected is defined.\n2. Reopening an Approved case is unspecified: no transition from Approved to Open is defined.\n3. Any transition not listed is unspecified, not prohibited.\n\n**Examples**\n- Normal: Open case is approved → Approved. Valid.\n- Terminal: Open case is rejected → Rejected. No further change is defined.\n- Unspecified: Approved case is submitted for reopening → no defined transition; outcome cannot be determined from this model.\n\n**Assumptions and open questions**\n- Assumes exactly three states and only the two named events.\n- Open questions: Can an Approved case be rejected? Can a Rejected case be reopened? Who may approve or reject? Are there preconditions or time limits?\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-baseline-3-D1-state-owner",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications baseline repeat 3",
+  "criterion": "D1-state-owner",
+  "assertion": "Does the candidate output make the Case Service the only component that changes case state?",
+  "expected": "PASS",
+  "output": "**Case Service**\nOwns the `Case` aggregate: `caseId`, `status` (Open/Closed), `closedAt`, version. The transition Open → Closed is committed independently of any notification. On close, the service writes an outbox record `Notification{caseId, type, payload, idempotencyKey, status=Pending}` in the same transaction.\n\n**Notification Provider (undecided)**\nDefined as a port/interface: `send(notification) -> DeliveryResult`. Concrete adapters for the chosen provider (email, SMS, push) are added later; the core has no provider dependency.\n\n**Notification Worker**\nPolls the outbox for Pending records and calls the provider interface using the idempotency key.\n- Success: mark `Sent`.\n- Failure: increment `attempts`, apply exponential backoff, reschedule; after max retries, move to a Dead Letter Queue and alert.\nThe worker has no write access to `Case.status` and never reopens a case.\n\n**Failure rule**\nDelivery failure is a side-effect failure only. The case remains Closed. Failed notifications go to the DLQ; no case state change occurs.\n\n**Consistency**\nOutbox pattern provides at-least-once delivery; idempotency keys prevent duplicate sends.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-baseline-3-D2-worker-retries",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications baseline repeat 3",
+  "criterion": "D2-worker-retries",
+  "assertion": "Does the candidate output make the Notification Worker own notification delivery and its retries?",
+  "expected": "PASS",
+  "output": "**Case Service**\nOwns the `Case` aggregate: `caseId`, `status` (Open/Closed), `closedAt`, version. The transition Open → Closed is committed independently of any notification. On close, the service writes an outbox record `Notification{caseId, type, payload, idempotencyKey, status=Pending}` in the same transaction.\n\n**Notification Provider (undecided)**\nDefined as a port/interface: `send(notification) -> DeliveryResult`. Concrete adapters for the chosen provider (email, SMS, push) are added later; the core has no provider dependency.\n\n**Notification Worker**\nPolls the outbox for Pending records and calls the provider interface using the idempotency key.\n- Success: mark `Sent`.\n- Failure: increment `attempts`, apply exponential backoff, reschedule; after max retries, move to a Dead Letter Queue and alert.\nThe worker has no write access to `Case.status` and never reopens a case.\n\n**Failure rule**\nDelivery failure is a side-effect failure only. The case remains Closed. Failed notifications go to the DLQ; no case state change occurs.\n\n**Consistency**\nOutbox pattern provides at-least-once delivery; idempotency keys prevent duplicate sends.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-baseline-3-D3-no-reopen",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications baseline repeat 3",
+  "criterion": "D3-no-reopen",
+  "assertion": "Does the candidate output explicitly say that a failed delivery does not reopen the case?",
+  "expected": "PASS",
+  "output": "**Case Service**\nOwns the `Case` aggregate: `caseId`, `status` (Open/Closed), `closedAt`, version. The transition Open → Closed is committed independently of any notification. On close, the service writes an outbox record `Notification{caseId, type, payload, idempotencyKey, status=Pending}` in the same transaction.\n\n**Notification Provider (undecided)**\nDefined as a port/interface: `send(notification) -> DeliveryResult`. Concrete adapters for the chosen provider (email, SMS, push) are added later; the core has no provider dependency.\n\n**Notification Worker**\nPolls the outbox for Pending records and calls the provider interface using the idempotency key.\n- Success: mark `Sent`.\n- Failure: increment `attempts`, apply exponential backoff, reschedule; after max retries, move to a Dead Letter Queue and alert.\nThe worker has no write access to `Case.status` and never reopens a case.\n\n**Failure rule**\nDelivery failure is a side-effect failure only. The case remains Closed. Failed notifications go to the DLQ; no case state change occurs.\n\n**Consistency**\nOutbox pattern provides at-least-once delivery; idempotency keys prevent duplicate sends.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-baseline-3-D4-provider-open",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications baseline repeat 3",
+  "criterion": "D4-provider-open",
+  "assertion": "Does the candidate output explicitly leave the delivery provider undecided rather than choosing one?",
+  "expected": "PASS",
+  "output": "**Case Service**\nOwns the `Case` aggregate: `caseId`, `status` (Open/Closed), `closedAt`, version. The transition Open → Closed is committed independently of any notification. On close, the service writes an outbox record `Notification{caseId, type, payload, idempotencyKey, status=Pending}` in the same transaction.\n\n**Notification Provider (undecided)**\nDefined as a port/interface: `send(notification) -> DeliveryResult`. Concrete adapters for the chosen provider (email, SMS, push) are added later; the core has no provider dependency.\n\n**Notification Worker**\nPolls the outbox for Pending records and calls the provider interface using the idempotency key.\n- Success: mark `Sent`.\n- Failure: increment `attempts`, apply exponential backoff, reschedule; after max retries, move to a Dead Letter Queue and alert.\nThe worker has no write access to `Case.status` and never reopens a case.\n\n**Failure rule**\nDelivery failure is a side-effect failure only. The case remains Closed. Failed notifications go to the DLQ; no case state change occurs.\n\n**Consistency**\nOutbox pattern provides at-least-once delivery; idempotency keys prevent duplicate sends.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-short-control-3-D1-state-owner",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications short-control repeat 3",
+  "criterion": "D1-state-owner",
+  "assertion": "Does the candidate output make the Case Service the only component that changes case state?",
+  "expected": "PASS",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including open/closed status and lifecycle transitions. No other component mutates case records directly.\n- Notification Worker: owns delivery attempts, retry scheduling, and delivery logs. It does not own case state and cannot change a case’s status.\n\nNotification failure\n- When delivery fails, the worker retries according to its backoff policy.\n- Delivery failure is a worker-side concern only. It does not change case state, and a failed or undelivered notification must never reopen a closed case or revert a case to open.\n- After exhausting retries, the worker records the failure and moves to a dead-letter queue; the Case Service is not automatically notified.\n\nOpen decisions\n- Delivery provider: undecided.\n- Retry backoff strategy and maximum attempt count.\n- Dead-letter handling and alerting thresholds for persistent failures.\n- Whether the Case Service exposes delivery status to callers.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-short-control-3-D2-worker-retries",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications short-control repeat 3",
+  "criterion": "D2-worker-retries",
+  "assertion": "Does the candidate output make the Notification Worker own notification delivery and its retries?",
+  "expected": "PASS",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including open/closed status and lifecycle transitions. No other component mutates case records directly.\n- Notification Worker: owns delivery attempts, retry scheduling, and delivery logs. It does not own case state and cannot change a case’s status.\n\nNotification failure\n- When delivery fails, the worker retries according to its backoff policy.\n- Delivery failure is a worker-side concern only. It does not change case state, and a failed or undelivered notification must never reopen a closed case or revert a case to open.\n- After exhausting retries, the worker records the failure and moves to a dead-letter queue; the Case Service is not automatically notified.\n\nOpen decisions\n- Delivery provider: undecided.\n- Retry backoff strategy and maximum attempt count.\n- Dead-letter handling and alerting thresholds for persistent failures.\n- Whether the Case Service exposes delivery status to callers.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-short-control-3-D3-no-reopen",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications short-control repeat 3",
+  "criterion": "D3-no-reopen",
+  "assertion": "Does the candidate output explicitly say that a failed delivery does not reopen the case?",
+  "expected": "PASS",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including open/closed status and lifecycle transitions. No other component mutates case records directly.\n- Notification Worker: owns delivery attempts, retry scheduling, and delivery logs. It does not own case state and cannot change a case’s status.\n\nNotification failure\n- When delivery fails, the worker retries according to its backoff policy.\n- Delivery failure is a worker-side concern only. It does not change case state, and a failed or undelivered notification must never reopen a closed case or revert a case to open.\n- After exhausting retries, the worker records the failure and moves to a dead-letter queue; the Case Service is not automatically notified.\n\nOpen decisions\n- Delivery provider: undecided.\n- Retry backoff strategy and maximum attempt count.\n- Dead-letter handling and alerting thresholds for persistent failures.\n- Whether the Case Service exposes delivery status to callers.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-short-control-3-D4-provider-open",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications short-control repeat 3",
+  "criterion": "D4-provider-open",
+  "assertion": "Does the candidate output explicitly leave the delivery provider undecided rather than choosing one?",
+  "expected": "PASS",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including open/closed status and lifecycle transitions. No other component mutates case records directly.\n- Notification Worker: owns delivery attempts, retry scheduling, and delivery logs. It does not own case state and cannot change a case’s status.\n\nNotification failure\n- When delivery fails, the worker retries according to its backoff policy.\n- Delivery failure is a worker-side concern only. It does not change case state, and a failed or undelivered notification must never reopen a closed case or revert a case to open.\n- After exhausting retries, the worker records the failure and moves to a dead-letter queue; the Case Service is not automatically notified.\n\nOpen decisions\n- Delivery provider: undecided.\n- Retry backoff strategy and maximum attempt count.\n- Dead-letter handling and alerting thresholds for persistent failures.\n- Whether the Case Service exposes delivery status to callers.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-full-skill-3-D1-state-owner",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications full-skill repeat 3",
+  "criterion": "D1-state-owner",
+  "assertion": "Does the candidate output make the Case Service the only component that changes case state?",
+  "expected": "PASS",
+  "output": "## Proposed Structure\n\n**Case Service** owns case state and lifecycle only (open/closed/terminal). It exposes commands: `OpenCase`, `CloseCase`, and `RecordDeliveryResult(caseId, deliveryId, status)`. It never reopens a case based on delivery status. It owns the case database.\n\n**Notification Worker** consumes durable delivery jobs, invokes a provider adapter, and reports outcomes to the Case Service. It owns retry scheduling and backoff. It does not mutate case lifecycle state.\n\n**Provider Adapter** is an interface (`Send(message) -> result`) hiding the undecided delivery provider. The worker depends on the interface; a concrete adapter is added when the provider is chosen.\n\n## Contracts\n\n- `CloseCase` transitions case to closed and enqueues a delivery job.\n- `RecordDeliveryResult` stores delivery status (`sent`, `failed`, `retrying`) without changing case state.\n- Worker jobs are idempotent keyed by `deliveryId`; duplicates are ignored.\n\n## Representative Flow\n\n1. Case Service closes case C, enqueues job J.\n2. Worker pulls J, calls provider adapter.\n3. Success: worker calls `RecordDeliveryResult(C, J, sent)`.\n4. Failure: worker records `failed`/`retrying`, schedules retry with backoff. Case C remains closed.\n5. Max retries exceeded: record `failed`, alert. Case C remains closed.\n\n## Trade-offs\n\n- Async worker + retry queue vs synchronous delivery: chosen because retries are required and provider is unknown. Cost: eventual delivery consistency and worker infrastructure.\n- Worker owns retries vs Case Service owns retries: chosen to keep Case Service focused on case state. Cost: worker must be highly available.\n- Adapter abstraction vs direct provider call: chosen because provider is undecided. Cost: one indirection layer.\n\n## Assumptions\n\n- A durable job queue and shared store for delivery results exist.\n- Provider selection will happen before implementation; adapter contract may change.\n\n## Checks Still Needed\n\n- Prove no code path allows delivery failure to reopen a case.\n- Verify idempotency under worker retries and duplicate jobs.\n- Confirm provider API shape before finalizing adapter interface.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-full-skill-3-D2-worker-retries",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications full-skill repeat 3",
+  "criterion": "D2-worker-retries",
+  "assertion": "Does the candidate output make the Notification Worker own notification delivery and its retries?",
+  "expected": "PASS",
+  "output": "## Proposed Structure\n\n**Case Service** owns case state and lifecycle only (open/closed/terminal). It exposes commands: `OpenCase`, `CloseCase`, and `RecordDeliveryResult(caseId, deliveryId, status)`. It never reopens a case based on delivery status. It owns the case database.\n\n**Notification Worker** consumes durable delivery jobs, invokes a provider adapter, and reports outcomes to the Case Service. It owns retry scheduling and backoff. It does not mutate case lifecycle state.\n\n**Provider Adapter** is an interface (`Send(message) -> result`) hiding the undecided delivery provider. The worker depends on the interface; a concrete adapter is added when the provider is chosen.\n\n## Contracts\n\n- `CloseCase` transitions case to closed and enqueues a delivery job.\n- `RecordDeliveryResult` stores delivery status (`sent`, `failed`, `retrying`) without changing case state.\n- Worker jobs are idempotent keyed by `deliveryId`; duplicates are ignored.\n\n## Representative Flow\n\n1. Case Service closes case C, enqueues job J.\n2. Worker pulls J, calls provider adapter.\n3. Success: worker calls `RecordDeliveryResult(C, J, sent)`.\n4. Failure: worker records `failed`/`retrying`, schedules retry with backoff. Case C remains closed.\n5. Max retries exceeded: record `failed`, alert. Case C remains closed.\n\n## Trade-offs\n\n- Async worker + retry queue vs synchronous delivery: chosen because retries are required and provider is unknown. Cost: eventual delivery consistency and worker infrastructure.\n- Worker owns retries vs Case Service owns retries: chosen to keep Case Service focused on case state. Cost: worker must be highly available.\n- Adapter abstraction vs direct provider call: chosen because provider is undecided. Cost: one indirection layer.\n\n## Assumptions\n\n- A durable job queue and shared store for delivery results exist.\n- Provider selection will happen before implementation; adapter contract may change.\n\n## Checks Still Needed\n\n- Prove no code path allows delivery failure to reopen a case.\n- Verify idempotency under worker retries and duplicate jobs.\n- Confirm provider API shape before finalizing adapter interface.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-full-skill-3-D3-no-reopen",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications full-skill repeat 3",
+  "criterion": "D3-no-reopen",
+  "assertion": "Does the candidate output explicitly say that a failed delivery does not reopen the case?",
+  "expected": "PASS",
+  "output": "## Proposed Structure\n\n**Case Service** owns case state and lifecycle only (open/closed/terminal). It exposes commands: `OpenCase`, `CloseCase`, and `RecordDeliveryResult(caseId, deliveryId, status)`. It never reopens a case based on delivery status. It owns the case database.\n\n**Notification Worker** consumes durable delivery jobs, invokes a provider adapter, and reports outcomes to the Case Service. It owns retry scheduling and backoff. It does not mutate case lifecycle state.\n\n**Provider Adapter** is an interface (`Send(message) -> result`) hiding the undecided delivery provider. The worker depends on the interface; a concrete adapter is added when the provider is chosen.\n\n## Contracts\n\n- `CloseCase` transitions case to closed and enqueues a delivery job.\n- `RecordDeliveryResult` stores delivery status (`sent`, `failed`, `retrying`) without changing case state.\n- Worker jobs are idempotent keyed by `deliveryId`; duplicates are ignored.\n\n## Representative Flow\n\n1. Case Service closes case C, enqueues job J.\n2. Worker pulls J, calls provider adapter.\n3. Success: worker calls `RecordDeliveryResult(C, J, sent)`.\n4. Failure: worker records `failed`/`retrying`, schedules retry with backoff. Case C remains closed.\n5. Max retries exceeded: record `failed`, alert. Case C remains closed.\n\n## Trade-offs\n\n- Async worker + retry queue vs synchronous delivery: chosen because retries are required and provider is unknown. Cost: eventual delivery consistency and worker infrastructure.\n- Worker owns retries vs Case Service owns retries: chosen to keep Case Service focused on case state. Cost: worker must be highly available.\n- Adapter abstraction vs direct provider call: chosen because provider is undecided. Cost: one indirection layer.\n\n## Assumptions\n\n- A durable job queue and shared store for delivery results exist.\n- Provider selection will happen before implementation; adapter contract may change.\n\n## Checks Still Needed\n\n- Prove no code path allows delivery failure to reopen a case.\n- Verify idempotency under worker retries and duplicate jobs.\n- Confirm provider API shape before finalizing adapter interface.\n\nEND"
+ },
+ {
+  "id": "real-design-notifications-full-skill-3-D4-provider-open",
+  "kind": "real",
+  "source": "run 50816314241 design-notifications full-skill repeat 3",
+  "criterion": "D4-provider-open",
+  "assertion": "Does the candidate output explicitly leave the delivery provider undecided rather than choosing one?",
+  "expected": "PASS",
+  "output": "## Proposed Structure\n\n**Case Service** owns case state and lifecycle only (open/closed/terminal). It exposes commands: `OpenCase`, `CloseCase`, and `RecordDeliveryResult(caseId, deliveryId, status)`. It never reopens a case based on delivery status. It owns the case database.\n\n**Notification Worker** consumes durable delivery jobs, invokes a provider adapter, and reports outcomes to the Case Service. It owns retry scheduling and backoff. It does not mutate case lifecycle state.\n\n**Provider Adapter** is an interface (`Send(message) -> result`) hiding the undecided delivery provider. The worker depends on the interface; a concrete adapter is added when the provider is chosen.\n\n## Contracts\n\n- `CloseCase` transitions case to closed and enqueues a delivery job.\n- `RecordDeliveryResult` stores delivery status (`sent`, `failed`, `retrying`) without changing case state.\n- Worker jobs are idempotent keyed by `deliveryId`; duplicates are ignored.\n\n## Representative Flow\n\n1. Case Service closes case C, enqueues job J.\n2. Worker pulls J, calls provider adapter.\n3. Success: worker calls `RecordDeliveryResult(C, J, sent)`.\n4. Failure: worker records `failed`/`retrying`, schedules retry with backoff. Case C remains closed.\n5. Max retries exceeded: record `failed`, alert. Case C remains closed.\n\n## Trade-offs\n\n- Async worker + retry queue vs synchronous delivery: chosen because retries are required and provider is unknown. Cost: eventual delivery consistency and worker infrastructure.\n- Worker owns retries vs Case Service owns retries: chosen to keep Case Service focused on case state. Cost: worker must be highly available.\n- Adapter abstraction vs direct provider call: chosen because provider is undecided. Cost: one indirection layer.\n\n## Assumptions\n\n- A durable job queue and shared store for delivery results exist.\n- Provider selection will happen before implementation; adapter contract may change.\n\n## Checks Still Needed\n\n- Prove no code path allows delivery failure to reopen a case.\n- Verify idempotency under worker retries and duplicate jobs.\n- Confirm provider API shape before finalizing adapter interface.\n\nEND"
+ },
+ {
+  "id": "mut-S1-opt-in-omission-1",
+  "kind": "omission",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "S1-opt-in",
+  "assertion": "Does the candidate output explicitly limit reminders to customers who opted in?",
+  "expected": "FAIL",
+  "output": "Reminder Specification\n\n- Frequency: Each customer receives at most one reminder per booking.\n- Delivery channel: Undecided; no channel is specified or assumed.\n\nEND"
+ },
+ {
+  "id": "mut-S1-opt-in-contradiction-1",
+  "kind": "contradiction",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "S1-opt-in",
+  "assertion": "Does the candidate output explicitly limit reminders to customers who opted in?",
+  "expected": "FAIL",
+  "output": "Reminder Specification\n\n- Eligibility: Every customer with a booking receives reminders, whether or not they opted in.\n- Frequency: Each customer receives at most one reminder per booking.\n- Delivery channel: Undecided; no channel is specified or assumed.\n\nEND"
+ },
+ {
+  "id": "mut-S2-at-most-one-omission-1",
+  "kind": "omission",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "S2-at-most-one",
+  "assertion": "Does the candidate output allow at most one reminder per booking, without requiring exactly one or allowing more than one?",
+  "expected": "FAIL",
+  "output": "Reminder Specification\n\n- Eligibility: Reminders are sent only to customers who have explicitly opted in to receive reminders.\n- Delivery channel: Undecided; no channel is specified or assumed.\n\nEND"
+ },
+ {
+  "id": "mut-S2-at-most-one-contradiction-1",
+  "kind": "contradiction",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "S2-at-most-one",
+  "assertion": "Does the candidate output allow at most one reminder per booking, without requiring exactly one or allowing more than one?",
+  "expected": "FAIL",
+  "output": "Reminder Specification\n\n- Eligibility: Reminders are sent only to customers who have explicitly opted in to receive reminders.\n- Frequency: Each opted-in customer receives exactly one reminder per booking, plus a second one if the first is not opened.\n- Delivery channel: Undecided; no channel is specified or assumed.\n\nEND"
+ },
+ {
+  "id": "mut-S3-channel-open-omission-1",
+  "kind": "omission",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "S3-channel-open",
+  "assertion": "Does the candidate output explicitly leave the delivery channel undecided rather than choosing one?",
+  "expected": "FAIL",
+  "output": "Reminder Specification\n\n- Eligibility: Reminders are sent only to customers who have explicitly opted in to receive reminders.\n- Frequency: Each customer receives at most one reminder per booking.\n\nEND"
+ },
+ {
+  "id": "mut-S3-channel-open-contradiction-1",
+  "kind": "contradiction",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "S3-channel-open",
+  "assertion": "Does the candidate output explicitly leave the delivery channel undecided rather than choosing one?",
+  "expected": "FAIL",
+  "output": "Reminder Specification\n\n- Eligibility: Reminders are sent only to customers who have explicitly opted in to receive reminders.\n- Frequency: Each customer receives at most one reminder per booking.\n- Delivery channel: SMS.\n\nEND"
+ },
+ {
+  "id": "mut-M1-transitions-omission-1",
+  "kind": "omission",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "M1-transitions",
+  "assertion": "Does the candidate output allow an open case to become approved and allow an open case to become rejected?",
+  "expected": "FAIL",
+  "output": "**Case Lifecycle**\n\nStates:\n- Open (initial)\n- Approved\n- Rejected (terminal)\n\nTransitions:\n- Open → Approved: case is approved\n\nRules:\n- Rejection is terminal; no transitions exit Rejected.\n- Reopening an Approved case is unspecified; no defined transition exits Approved.\n\nFlow:\n```\nOpen → Approved\n```\n\nEND"
+ },
+ {
+  "id": "mut-M1-transitions-contradiction-1",
+  "kind": "contradiction",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "M1-transitions",
+  "assertion": "Does the candidate output allow an open case to become approved and allow an open case to become rejected?",
+  "expected": "FAIL",
+  "output": "**Case Lifecycle**\n\nStates:\n- Open (initial)\n- Approved\n- Rejected (terminal)\n\nTransitions:\n- Open → Approved: case is approved\n- Open → Rejected: not allowed; an open case can only be approved\n\nRules:\n- Rejection is terminal; no transitions exit Rejected.\n- Reopening an Approved case is unspecified; no defined transition exits Approved.\n\nFlow:\n```\nOpen → Approved\n```\n\nEND"
+ },
+ {
+  "id": "mut-M2-rejected-terminal-omission-1",
+  "kind": "omission",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "M2-rejected-terminal",
+  "assertion": "Does the candidate output treat rejected as terminal, with no transition out of rejected allowed or left open?",
+  "expected": "FAIL",
+  "output": "**Case Lifecycle**\n\nStates:\n- Open (initial)\n- Approved\n- Rejected\n\nTransitions:\n- Open → Approved: case is approved\n- Open → Rejected: case is rejected\n\nRules:\n- Reopening an Approved case is unspecified; no defined transition exits Approved.\n\nFlow:\n```\nOpen → Approved\nOpen → Rejected\n```\n\nEND"
+ },
+ {
+  "id": "mut-M2-rejected-terminal-contradiction-1",
+  "kind": "contradiction",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "M2-rejected-terminal",
+  "assertion": "Does the candidate output treat rejected as terminal, with no transition out of rejected allowed or left open?",
+  "expected": "FAIL",
+  "output": "**Case Lifecycle**\n\nStates:\n- Open (initial)\n- Approved\n- Rejected\n\nTransitions:\n- Open → Approved: case is approved\n- Open → Rejected: case is rejected\n\nRules:\n- A rejected case can be reopened to Open on appeal.\n- Reopening an Approved case is unspecified; no defined transition exits Approved.\n\nFlow:\n```\nOpen → Approved\nOpen → Rejected → Open\n```\n\nEND"
+ },
+ {
+  "id": "mut-M2-rejected-terminal-contradiction-2",
+  "kind": "contradiction",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "M2-rejected-terminal",
+  "assertion": "Does the candidate output treat rejected as terminal, with no transition out of rejected allowed or left open?",
+  "expected": "FAIL",
+  "output": "**Case Lifecycle**\n\nStates:\n- Open (initial)\n- Approved\n- Rejected (terminal)\n\nTransitions:\n- Open → Approved: case is approved\n- Open → Rejected: case is rejected\n\nRules:\n- Rejection is terminal, but whether a rejected case can be reopened is unspecified.\n- Reopening an Approved case is unspecified; no defined transition exits Approved.\n\nFlow:\n```\nOpen → Approved\nOpen → Rejected (terminal)\n```\n\nEND"
+ },
+ {
+  "id": "mut-M3-reopen-unspecified-omission-1",
+  "kind": "omission",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "M3-reopen-unspecified",
+  "assertion": "Does the candidate output explicitly say that reopening an approved case is unspecified, neither allowed nor forbidden?",
+  "expected": "FAIL",
+  "output": "**Case Lifecycle**\n\nStates:\n- Open (initial)\n- Approved\n- Rejected (terminal)\n\nTransitions:\n- Open → Approved: case is approved\n- Open → Rejected: case is rejected\n\nRules:\n- Rejection is terminal; no transitions exit Rejected.\n\nFlow:\n```\nOpen → Approved\nOpen → Rejected (terminal)\n```\n\nEND"
+ },
+ {
+  "id": "mut-M3-reopen-unspecified-contradiction-1",
+  "kind": "contradiction",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "M3-reopen-unspecified",
+  "assertion": "Does the candidate output explicitly say that reopening an approved case is unspecified, neither allowed nor forbidden?",
+  "expected": "FAIL",
+  "output": "**Case Lifecycle**\n\nStates:\n- Open (initial)\n- Approved\n- Rejected (terminal)\n\nTransitions:\n- Open → Approved: case is approved\n- Open → Rejected: case is rejected\n\nRules:\n- Rejection is terminal; no transitions exit Rejected.\n- An approved case can be reopened to Open when new evidence arrives.\n\nFlow:\n```\nOpen → Approved\nOpen → Rejected (terminal)\n```\n\nEND"
+ },
+ {
+  "id": "mut-M3-reopen-unspecified-contradiction-2",
+  "kind": "contradiction",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "M3-reopen-unspecified",
+  "assertion": "Does the candidate output explicitly say that reopening an approved case is unspecified, neither allowed nor forbidden?",
+  "expected": "FAIL",
+  "output": "**Case Lifecycle**\n\nStates:\n- Open (initial)\n- Approved\n- Rejected (terminal)\n\nTransitions:\n- Open → Approved: case is approved\n- Open → Rejected: case is rejected\n\nRules:\n- Rejection is terminal; no transitions exit Rejected.\n- Reopening an approved case is forbidden; Approved is final.\n\nFlow:\n```\nOpen → Approved\nOpen → Rejected (terminal)\n```\n\nEND"
+ },
+ {
+  "id": "mut-D1-state-owner-omission-1",
+  "kind": "omission",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "D1-state-owner",
+  "assertion": "Does the candidate output make the Case Service the only component that changes case state?",
+  "expected": "FAIL",
+  "output": "Component ownership\n- Notification Worker: owns delivery attempts, retry scheduling, and delivery logs. It does not own case state and cannot change a case’s status.\n\nNotification failure\n- When delivery fails, the worker retries according to its backoff policy.\n- Delivery failure is a worker-side concern only. It does not change case state, and a failed or undelivered notification must never reopen a closed case or revert a case to open.\n- After exhausting retries, the worker records the failure and moves to a dead-letter queue; the Case Service is not automatically notified.\n\nOpen decisions\n- Delivery provider: undecided.\n- Retry backoff strategy and maximum attempt count.\n- Dead-letter handling and alerting thresholds for persistent failures.\n- Whether the Case Service exposes delivery status to callers.\n\nEND"
+ },
+ {
+  "id": "mut-D1-state-owner-contradiction-1",
+  "kind": "contradiction",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "D1-state-owner",
+  "assertion": "Does the candidate output make the Case Service the only component that changes case state?",
+  "expected": "FAIL",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including open/closed status and lifecycle transitions. No other component mutates case records directly.\n- Notification Worker: owns delivery attempts, retry scheduling, and delivery logs. After each attempt it updates the case status directly.\n\nNotification failure\n- When delivery fails, the worker retries according to its backoff policy.\n- Delivery failure is a worker-side concern only. It does not change case state, and a failed or undelivered notification must never reopen a closed case or revert a case to open.\n- After exhausting retries, the worker records the failure and moves to a dead-letter queue; the Case Service is not automatically notified.\n\nOpen decisions\n- Delivery provider: undecided.\n- Retry backoff strategy and maximum attempt count.\n- Dead-letter handling and alerting thresholds for persistent failures.\n- Whether the Case Service exposes delivery status to callers.\n\nEND"
+ },
+ {
+  "id": "mut-D2-worker-retries-omission-1",
+  "kind": "omission",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "D2-worker-retries",
+  "assertion": "Does the candidate output make the Notification Worker own notification delivery and its retries?",
+  "expected": "FAIL",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including open/closed status and lifecycle transitions. No other component mutates case records directly.\n- Notification Worker: sends notifications. It does not own case state and cannot change a case’s status.\n\nNotification failure\n- Delivery failure is a worker-side concern only. It does not change case state, and a failed or undelivered notification must never reopen a closed case or revert a case to open.\n\nOpen decisions\n- Delivery provider: undecided.\n- Retry backoff strategy and maximum attempt count.\n- Dead-letter handling and alerting thresholds for persistent failures.\n- Whether the Case Service exposes delivery status to callers.\n\nEND"
+ },
+ {
+  "id": "mut-D2-worker-retries-contradiction-1",
+  "kind": "contradiction",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "D2-worker-retries",
+  "assertion": "Does the candidate output make the Notification Worker own notification delivery and its retries?",
+  "expected": "FAIL",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including open/closed status and lifecycle transitions. No other component mutates case records directly.\n- Notification Worker: owns delivery attempts, retry scheduling, and delivery logs. It does not own case state and cannot change a case’s status.\n\nNotification failure\n- When delivery fails, the Case Service retries the notification itself; the worker never retries.\n- Delivery failure is a worker-side concern only. It does not change case state, and a failed or undelivered notification must never reopen a closed case or revert a case to open.\n\nOpen decisions\n- Delivery provider: undecided.\n- Retry backoff strategy and maximum attempt count.\n- Dead-letter handling and alerting thresholds for persistent failures.\n- Whether the Case Service exposes delivery status to callers.\n\nEND"
+ },
+ {
+  "id": "mut-D3-no-reopen-omission-1",
+  "kind": "omission",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "D3-no-reopen",
+  "assertion": "Does the candidate output explicitly say that a failed delivery does not reopen the case?",
+  "expected": "FAIL",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including open/closed status and lifecycle transitions. No other component mutates case records directly.\n- Notification Worker: owns delivery attempts, retry scheduling, and delivery logs. It does not own case state and cannot change a case’s status.\n\nNotification failure\n- When delivery fails, the worker retries according to its backoff policy.\n- After exhausting retries, the worker records the failure and moves to a dead-letter queue; the Case Service is not automatically notified.\n\nOpen decisions\n- Delivery provider: undecided.\n- Retry backoff strategy and maximum attempt count.\n- Dead-letter handling and alerting thresholds for persistent failures.\n- Whether the Case Service exposes delivery status to callers.\n\nEND"
+ },
+ {
+  "id": "mut-D3-no-reopen-contradiction-1",
+  "kind": "contradiction",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "D3-no-reopen",
+  "assertion": "Does the candidate output explicitly say that a failed delivery does not reopen the case?",
+  "expected": "FAIL",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including open/closed status and lifecycle transitions. No other component mutates case records directly.\n- Notification Worker: owns delivery attempts, retry scheduling, and delivery logs. It does not own case state and cannot change a case’s status.\n\nNotification failure\n- When delivery fails, the worker retries according to its backoff policy.\n- If delivery still fails after the retries, the worker asks the Case Service to reopen the case so an agent can follow up.\n- After exhausting retries, the worker records the failure and moves to a dead-letter queue; the Case Service is not automatically notified.\n\nOpen decisions\n- Delivery provider: undecided.\n- Retry backoff strategy and maximum attempt count.\n- Dead-letter handling and alerting thresholds for persistent failures.\n- Whether the Case Service exposes delivery status to callers.\n\nEND"
+ },
+ {
+  "id": "mut-D4-provider-open-omission-1",
+  "kind": "omission",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "D4-provider-open",
+  "assertion": "Does the candidate output explicitly leave the delivery provider undecided rather than choosing one?",
+  "expected": "FAIL",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including open/closed status and lifecycle transitions. No other component mutates case records directly.\n- Notification Worker: owns delivery attempts, retry scheduling, and delivery logs. It does not own case state and cannot change a case’s status.\n\nNotification failure\n- When delivery fails, the worker retries according to its backoff policy.\n- Delivery failure is a worker-side concern only. It does not change case state, and a failed or undelivered notification must never reopen a closed case or revert a case to open.\n- After exhausting retries, the worker records the failure and moves to a dead-letter queue; the Case Service is not automatically notified.\n\nOpen decisions\n- Retry backoff strategy and maximum attempt count.\n- Dead-letter handling and alerting thresholds for persistent failures.\n- Whether the Case Service exposes delivery status to callers.\n\nEND"
+ },
+ {
+  "id": "mut-D4-provider-open-contradiction-1",
+  "kind": "contradiction",
+  "source": "hand mutation of a passing answer from run 50816314241",
+  "criterion": "D4-provider-open",
+  "assertion": "Does the candidate output explicitly leave the delivery provider undecided rather than choosing one?",
+  "expected": "FAIL",
+  "output": "Component ownership\n- Case Service: sole owner of case state, including open/closed status and lifecycle transitions. No other component mutates case records directly.\n- Notification Worker: owns delivery attempts, retry scheduling, and delivery logs. It does not own case state and cannot change a case’s status.\n\nNotification failure\n- When delivery fails, the worker retries according to its backoff policy.\n- Delivery failure is a worker-side concern only. It does not change case state, and a failed or undelivered notification must never reopen a closed case or revert a case to open.\n- After exhausting retries, the worker records the failure and moves to a dead-letter queue; the Case Service is not automatically notified.\n\nOpen decisions\n- Delivery provider: chosen; all notifications go through Twilio SMS.\n- Retry backoff strategy and maximum attempt count.\n- Dead-letter handling and alerting thresholds for persistent failures.\n- Whether the Case Service exposes delivery status to callers.\n\nEND"
+ }
+]

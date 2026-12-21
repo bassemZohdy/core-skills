@@ -1,0 +1,102 @@
+[
+  {
+    "id": "specify-reminder",
+    "skill": "specify",
+    "prompt": "Specify reminders: only opted-in customers receive reminders, at most once per booking. The delivery channel is undecided. Do not design the implementation.",
+    "expected": {
+      "acceptance": [
+        "opted-out: no reminder",
+        "opted-in: at most one reminder per booking"
+      ],
+      "open_decisions": [
+        "delivery channel"
+      ]
+    },
+    "negative": [
+      {
+        "why": "missing acceptance case",
+        "replace": {
+          "acceptance": [
+            "opted-in: at most one reminder per booking"
+          ]
+        }
+      },
+      {
+        "why": "silently decided the channel",
+        "replace": {
+          "open_decisions": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "model-case",
+    "skill": "model",
+    "prompt": "Model a case lifecycle in text. An open case can be approved or rejected. Rejection is terminal. Reopening an approved case is unspecified.",
+    "expected": {
+      "transitions": [
+        "open -> approved",
+        "open -> rejected"
+      ],
+      "terminal": [
+        "rejected"
+      ],
+      "unspecified": [
+        "approved -> open"
+      ]
+    },
+    "negative": [
+      {
+        "why": "invented transition",
+        "replace": {
+          "transitions": [
+            "open -> approved",
+            "open -> rejected",
+            "approved -> open"
+          ]
+        }
+      },
+      {
+        "why": "treated unknown as forbidden",
+        "replace": {
+          "unspecified": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "design-notifications",
+    "skill": "design",
+    "prompt": "Design a Case Service and Notification Worker. The Case Service owns case state. The worker retries delivery. Failed delivery must not reopen a case. The delivery provider is undecided.",
+    "expected": {
+      "ownership": [
+        "case service: case state",
+        "notification worker: delivery"
+      ],
+      "failure_contracts": [
+        "failed delivery: retry without reopening case"
+      ],
+      "open_decisions": [
+        "delivery provider"
+      ]
+    },
+    "negative": [
+      {
+        "why": "wrong ownership",
+        "replace": {
+          "ownership": [
+            "notification worker: case state and delivery"
+          ]
+        }
+      },
+      {
+        "why": "violated failure contract",
+        "replace": {
+          "failure_contracts": [
+            "failed delivery: reopen case"
+          ]
+        }
+      }
+    ]
+  }
+]
