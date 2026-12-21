@@ -16,7 +16,24 @@ Updated 2026-12-21. The action list is in [TODO.md](TODO.md#p1--core-skills-beha
 | [SmolLM2 controls](https://github.com/bassemZohdy/core-skills/actions/runs/50808165729) | Same three synthetic tasks, baseline/short/full arms and 220-token budget. Eight of nine ran into the cap; concise Specify preserved the facts, while concise Model and Design still failed. SmolLM2 is useful for testing CI plumbing, not for judging skill quality. No skill was changed based on this. |
 | [Laya INT4 advisory run](https://github.com/bassemZohdy/core-skills/actions/runs/50806266371) | Verified cache reuse, no inference API key, about half a second per two-order check. Binary: 2/5 correct, 3 false passes. Four-way: 1/5 correct, 4 abstentions, 0 false passes. Five variants of one criterion only. Not a merge gate. |
 | [Groq diagnostic](https://github.com/bassemZohdy/core-skills/actions/runs/50811145360) | Secret was available to the job, but GPT-OSS 120B, models list and Qwen probe all returned 403; cause unclassified, zero comparison outputs. Groq workflow is parked behind `CORE_SKILLS_ENABLE_GROQ == 'true'`. |
-| [OpenRouter run](https://github.com/bassemZohdy/core-skills/actions/runs/50812362219) | Queued and started on code snapshot `d544d5aed043d59572435d7d8ea5b683e0af4a1c`; no final result had been verified when this handoff was written. Inspect the job before dispatching again. |
+| [OpenRouter run](https://github.com/bassemZohdy/core-skills/actions/runs/50812362219) | 27/27 responses returned through the pinned free endpoint; 15 truncated. See scored results below. Code under test: `d544d5aed043d59572435d7d8ea5b683e0af4a1c`. |
+
+### OpenRouter outcome: Dec 21, 2026
+
+The [job](https://github.com/bassemZohdy/core-skills/actions/runs/50812362219/job/156813465828) returned all 27 API responses from `Nvidia` on `nvidia/nemotron-3.5-super-vl:free`, with reported cost $0 each. Fifteen hit the output limit (`finish_reason: length`), including six with no final text. A pass below requires the response to stop normally and meet the independent content criteria; budget-truncated runs are not quality verdicts. Manual grading:
+
+| Case | Baseline | Short control | Full skill |
+| --- | ---: | ---: | ---: |
+| Specify | 3/3 | 0/3 | 0/3 |
+| Model | 3/3 | 2/3 | 0/3 |
+| Design | 0/3 | 3/3 | 0/3 |
+| Total complete passes | 6/9 | 5/9 | 0/9 |
+
+- Specify baseline preserved opt-in, at-most-once per booking, and the open channel in each completed answer. The only normally stopped short-control response introduced an unconditional exactly-one reminder on evaluation, conflicting with the at-most-once rule and its own later suppression rule. The other two short responses were budget-limited.
+- Model baseline got both transitions, rejection as terminal, and approved reopening unspecified. Short repeats 1 and 3 did too. Full-skill output often got the core rules in the visible text but every response was cut off.
+- Design passed all three short controls: clear state owner, notification retry owner, no automatic case reopen, and no chosen delivery provider. All Design baseline and full-skill responses were budget-limited.
+
+No full-skill response finished normally, so don't claim the full skills reduce quality or select a winner from these pass totals. Before considering a new authorized batch, inspect an appropriate larger shared completion budget (which includes reasoning for this route) and a concise common answer contract, then compare at the same settings. Keep T43 open for that budget-controlled comparison. No additional run was dispatched.
 
 ## Resume the hosted executor
 
