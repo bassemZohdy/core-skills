@@ -15,6 +15,11 @@ ARMS = ("baseline", "short-control", "full-skill")
 # full-skill answers stopped at the old 850-token cap.
 MAX_TOKENS = 4000
 REQUEST_TIMEOUT = 180
+# At temperature 0 some repeats came back word for word, so they were not extra
+# samples. Runs up to 50826378009 used temperature 0 and three repeats.
+TEMPERATURE = 0.7
+REPEATS = 5
+FIXTURES = ("behavior-smoke.json", "behavior-heldout.json", "behavior-hard.json")
 END_MARKER = "END"
 BASE = "Carry out the user request accurately and concisely."
 # Format only, identical in every arm; it must not hint at any expected answer.
@@ -48,7 +53,7 @@ def complete_answer(text):
 def request_body(prompt, seed):
     return dict(
         model=MODEL, messages=[dict(role="user", content=prompt)],
-        temperature=0, seed=seed, max_tokens=MAX_TOKENS,
+        temperature=TEMPERATURE, seed=seed, max_tokens=MAX_TOKENS,
         reasoning={"effort": "low", "exclude": True},
         provider={"only": ["nvidia"], "allow_fallbacks": False,
                   "max_price": {"prompt": 0, "completion": 0}},
@@ -94,7 +99,7 @@ def completion(key, prompt, seed):
 
 def load_cases(root, name):
     """Only the public synthetic fixture files in tests/fixtures may be sent."""
-    if name not in ("behavior-smoke.json", "behavior-heldout.json"):
+    if name not in FIXTURES:
         raise SystemExit(f"unknown fixture file {name}")
     cases = json.loads((root / "tests/fixtures" / name).read_text())
     return [dict(id=c["id"], skill=c["skill"], prompt=c["prompt"]) for c in cases]
@@ -107,7 +112,7 @@ def main():
     root = Path(__file__).resolve().parents[1]
     cases = load_cases(root, os.environ.get("CORE_SKILLS_FIXTURES", "behavior-smoke.json"))
     requests = 0
-    for repeat in range(3):
+    for repeat in range(REPEATS):
         for c in cases:
             for arm in ARMS:
                 if requests:
@@ -119,6 +124,7 @@ def main():
                 print(json.dumps(dict(id=c["id"], arm=arm, repeat=repeat+1, model=result["model"],
                                       provider=result["provider"], seconds=latency, finished=choice["finish_reason"],
                                       end_marker=complete_answer(text), max_tokens=MAX_TOKENS,
+                                      temperature=TEMPERATURE, seed=42+repeat,
                                       prompt_tokens=result.get("usage", {}).get("prompt_tokens"),
                                       completion_tokens=result.get("usage", {}).get("completion_tokens"),
                                       cost=result.get("usage", {}).get("cost"),
