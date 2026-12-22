@@ -97,12 +97,15 @@ def completion(key, prompt, seed):
             time.sleep(5)
 
 
-def load_cases(root, name):
+def load_cases(root, name, only=""):
     """Only the public synthetic fixture files in tests/fixtures may be sent."""
     if name not in FIXTURES:
         raise SystemExit(f"unknown fixture file {name}")
     cases = json.loads((root / "tests/fixtures" / name).read_text())
-    return [dict(id=c["id"], skill=c["skill"], prompt=c["prompt"]) for c in cases]
+    wanted = [part.strip() for part in only.split(",") if part.strip()]
+    if set(wanted) - {c["id"] for c in cases}:
+        raise SystemExit(f"unknown case in {only!r}")
+    return [dict(id=c["id"], skill=c["skill"], prompt=c["prompt"]) for c in cases if not wanted or c["id"] in wanted]
 
 
 def main():
@@ -110,7 +113,8 @@ def main():
     if not key:
         raise SystemExit("OPENROUTER_API_KEY is not available to this workflow")
     root = Path(__file__).resolve().parents[1]
-    cases = load_cases(root, os.environ.get("CORE_SKILLS_FIXTURES", "behavior-smoke.json"))
+    cases = load_cases(root, os.environ.get("CORE_SKILLS_FIXTURES", "behavior-smoke.json"),
+                       os.environ.get("CORE_SKILLS_CASES", ""))
     requests = 0
     for repeat in range(REPEATS):
         for c in cases:

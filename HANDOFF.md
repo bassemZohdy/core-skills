@@ -1,12 +1,12 @@
 # Core Skills evaluation handoff
 
-Updated 2026-12-21. The action list is in [TODO.md](TODO.md#p1--core-skills-behavior-evaluation-2026-12-21). The evaluation design and commands are in [docs/EVALS.md](docs/EVALS.md).
+Updated 2026-12-22. The action list is in [TODO.md](TODO.md#p1--core-skills-behavior-evaluation-2026-12-21). The evaluation design and commands are in [docs/EVALS.md](docs/EVALS.md).
 
 ## Where to resume
 
 - Repository: `bassemZohdy/core-skills`. [PR #22](https://github.com/bassemZohdy/core-skills/pull/22) merged the eleven skills and harness documentation on `main` (merge `cba683826e269454e520216c0ba4496298abeccf`). No marketplace release was made; plugin version remains `0.1.1`.
 - [PR #23](https://github.com/bassemZohdy/core-skills/pull/23), branch `test/keyless-skill-rubrics`, holds the pilots, fixtures, held-out cases and results. The maintainer asked for it to be merged into `main` on Dec 21, 2026, as one squash commit. No plugin version bump or marketplace release came with it; plugin version remains `0.1.1`. Since Dec 22 the OpenRouter workflow is manual-only.
-- **Next steps wait on the maintainer** (see [Open decisions](#open-decisions-dec-21-2026)): spend for the held-out `claude plugin eval` cases (T44), a held-out OpenRouter batch (T44), the Jev key and a verified Jev request format (T45), and what to keep or merge (T46). Do not start a hosted or billed run without that approval.
+- **Open work:** native routing with `claude plugin eval --tag heldout` (T44, about $15–20 on the maintainer's credential) and an independent second labeler for the judge set (T45). Do not start a hosted or billed run without the maintainer's approval.
 - Keep three questions separate: **content execution** (generate an output), **grading** (check output against criteria), and **routing** (which skill the host loads). Explicitly including a skill in the input does not test native routing. CI green is not a quality verdict.
 
 ## Evidence already collected
@@ -14,9 +14,9 @@ Updated 2026-12-21. The action list is in [TODO.md](TODO.md#p1--core-skills-beha
 | Evidence | What it establishes |
 | --- | --- |
 | [Keyless validation](https://github.com/bassemZohdy/core-skills/actions/runs/50803693778) | The package checker and 38 unit tests passed. The grader unit tests use fixtures, not fresh model outputs. |
-| [SmolLM2 controls](https://github.com/bassemZohdy/core-skills/actions/runs/50808165729) | Same three synthetic tasks, baseline/short/full arms and 220-token budget. Eight of nine ran into the cap; concise Specify preserved the facts, while concise Model and Design still failed. SmolLM2 is useful for testing CI plumbing, not for judging skill quality. No skill was changed based on this. |
+| [SmolLM2 controls](https://github.com/bassemZohdy/core-skills/actions/runs/50808165729) | Same three synthetic tasks, baseline/short/full arms and 220-token budget. Eight of nine ran into the cap; concise Specify preserved the facts, while concise Model and Design still failed. SmolLM2 is useful for testing CI plumbing, not for judging skill quality; the pilot was removed Dec 22. No skill was changed based on this. |
 | [Laya INT4 advisory run](https://github.com/bassemZohdy/core-skills/actions/runs/50806266371) | Verified cache reuse, no inference API key, about half a second per two-order check. Binary: 2/5 correct, 3 false passes. Four-way: 1/5 correct, 4 abstentions, 0 false passes. Five variants of one criterion only. Not a merge gate. |
-| [Groq diagnostic](https://github.com/bassemZohdy/core-skills/actions/runs/50811145360) | Secret was available to the job, but GPT-OSS 120B, models list and Qwen probe all returned 403; cause unclassified, zero comparison outputs. Groq workflow is parked behind `CORE_SKILLS_ENABLE_GROQ == 'true'`. |
+| [Groq diagnostic](https://github.com/bassemZohdy/core-skills/actions/runs/50811145360) | Secret was available to the job, but GPT-OSS 120B, models list and Qwen probe all returned 403; cause unclassified, zero comparison outputs. The workflow was removed Dec 22. |
 | [OpenRouter run](https://github.com/bassemZohdy/core-skills/actions/runs/50812362219) | 27/27 responses returned through the pinned free endpoint; 15 truncated. See scored results below. Code under test: `d544d5aed043d59572435d7d8ea5b683e0af4a1c`. |
 
 ### OpenRouter outcome: Dec 21, 2026
@@ -134,7 +134,7 @@ Answers that met every check (grader A / grader B, of 5 unless noted):
 - **The full-skill lead comes from one case.** Without search precision, the baseline has 10 / 11 of 25 and the full skill 9 / 10 of 25. This is not evidence that the skills help in general.
 - **Specify stops invented numbers.** In search precision, all 5 baseline answers state a 100 ms limit as a requirement; no full-skill answer does. The short control also met that check 5 of 5 times, but left a delay for deleted items open in 4 of 5.
 - **Model reports a contradiction more often.** In project membership, the full skill reported that an empty archived project cannot have a lead in 4 of 5 answers, the baseline in 0. No arm reliably reported the lead-leaves contradiction (0, 1 and 1 of 5).
-- **Possible gap in Specify.** All 15 cancellation answers, full skill included, fail the check on reporting that "full price, no exceptions" conflicts with the 40 euro limit. The ones read apply the cap silently. The skill never says to check agreed rules against each other. The check is strict, since letting the limit win is a natural reading. No skill was changed.
+- **Possible gap in Specify.** All 15 cancellation answers, full skill included, fail the check on reporting that "full price, no exceptions" conflicts with the 40 euro limit. The ones read apply the cap silently. The skill never says to check agreed rules against each other. The check is strict, since letting the limit win is a natural reading. An edit was tried and removed (next section).
 - **Design did not help on seat holds.** Full-skill answers miss the late callback (3 / 2 of 5) and the missing callback (2 of 5), and one accepts "small oversell risk".
 - **Format:** 9 of 10 full-skill Design answers exceed 300 words, against 2 of 10 for the short control and 0 for the baseline.
 - **Limits:** one executor model, five samples per cell, both graders are Claude with the same rubric, and Claude wrote the cases.
@@ -150,6 +150,20 @@ It is much weaker here than on the easy set: 22 of 77 failures passed, and 15 of
 
 Rows: `docs/eval-runs/openrouter-50948091050.jsonl`, `blind-grades-50948091050.jsonl`, `jev-50954337585.jsonl`.
 
+### Specify edit tried and removed (Dec 22, 2026)
+
+The cancellation result suggested one more sentence in step 4 of Specify: "Check agreed requirements against each other: if two cannot both hold in some case, name that case and report the conflict as an open decision instead of silently letting one win." [Run 50959682128](https://github.com/bassemZohdy/core-skills/actions/runs/50959682128) tested it on commit `3e749ce` with the two Specify cases: 30 zero-cost answers, all complete. Two blind graders scored them mixed with the ten earlier full-skill answers and agreed on 39 of 40.
+
+| Case | Baseline | Short control | Full skill before | Full skill with the sentence |
+| --- | --- | --- | --- | --- |
+| Cancellation notes | 0 of 5 | 0 of 5 | 0 of 5 | 1 of 5 |
+| Search precision | 0 of 5 | 1 / 2 of 5 | 5 of 5 | 5 of 5 |
+
+- **The sentence was removed.** One answer in five is not a reliable fix. The other four still write "min(full price, €40)" with no comment. One of them reports a different conflict, between free premium cancellation and the no-show charge, and misses this one.
+- **The search result repeated.** The baseline states invented limits as requirements in all 5 new answers. Over both runs, full-skill answers pass 10 of 10 (5 of them with the sentence) and the baseline 0 of 10. This is still one case and one model.
+- Before trying another wording, decide whether the check is fair (a limit that says "never more than" can be read as winning), and add a second conflict case, so that the skill is not tuned to one prompt.
+- Rows: `docs/eval-runs/openrouter-50959682128.jsonl` and `blind-grades-50959682128.jsonl` (`full-skill-before` marks the ten earlier answers).
+
 ## Judge calibration (T45)
 
 - **Laya** ([run 50824657689](https://github.com/bassemZohdy/core-skills/actions/runs/50824657689), started by hand on `7303e42`; nothing else ran): the labeled set `tests/fixtures/judge-labels.json` has 112 items over ten requirements. 90 are real answers labeled by Claude in this session (4 FAIL), and 22 are deliberate edits: 10 omissions and 12 contradictions. Of the 26 expected FAILs, Laya said FAIL on 2, UNCERTAIN on 5 and PASS on 19, including every contradiction. Of the 86 expected PASSes: 71 PASS, 3 UNCERTAIN, 0 FAIL, 12 skipped (over 512 tokens). Conclusion: Laya is a near-constant PASS on this set and must not gate anything. Rows are in `docs/eval-runs/laya-50824657689.jsonl`.
@@ -163,25 +177,23 @@ Rows: `docs/eval-runs/openrouter-50948091050.jsonl`, `blind-grades-50948091050.j
 
 ## Open decisions (Dec 21, 2026)
 
-T46 recommendation; the maintainer decides:
+The maintainer asked for the cleanup on Dec 22, and the recommendations below were applied:
 
 | Item | Recommendation | Why |
 | --- | --- | --- |
 | `validate.yml`, the unit tests and fixtures, `docs/eval-runs/` | Keep | Keyless, deterministic, and they protect the evidence |
 | OpenRouter executor | **Done Dec 22:** kept, manual-only (`workflow_dispatch`) | Before, any push to PR #23 without `[skip ci]` started another 27-request batch |
-| Laya pilot | Keep as an optional manual run; no gate | Near-constant PASS on the labeled set |
+| Laya pilot | **Done Dec 22:** manual-only; no gate | Near-constant PASS on the labeled set |
 | Jev key probe and judge | Keep manual-only and advisory | The judge caught 21 of 26 failures on the easy set, but only 40 of 77 on harder answers, and passed 22 |
-| SmolLM2 pilot | Drop, or make it manual-only | It tested CI plumbing only; it says nothing about quality |
-| Groq pilot | Remove | Parked since HTTP 403; it only adds skipped runs |
+| SmolLM2 pilot | **Done Dec 22:** removed | It tested CI plumbing only; Git history keeps it (`13f9576`) |
+| Groq pilot | **Done Dec 22:** removed | Parked since HTTP 403; Git history keeps it (`13f9576`). The `GROQ_API_KEY` secret was not touched |
 | Plugin version and release | No bump, no publish | PR #23 changes no skill text; the evidence does not show the full skills beating the baseline |
 | PR #23 | **Done Dec 21:** merged | The maintainer asked for it |
 
-## Resume the hosted executor
+## Run the hosted executor again
 
-1. Read the OpenRouter run above and its job summary/logs first. Do not restart a good or still-running job. The proposed executor is `nvidia/nemotron-3.5-super-vl:free`, NVIDIA only, with fallbacks off and zero-price caps. The owner added `OPENROUTER_API_KEY` as a GitHub Actions secret. The credential was never read or copied into the repository. Leave the Groq secret alone unless the owner asks to change it.
-2. Reproduce through `.github/workflows/openrouter-execution-pilot.yml` and `scripts/openrouter-execution-pilot.py`. The workflow is started by hand (`workflow_dispatch`) with a choice of fixture file. Avoid fork runs with credentials, `pull_request_target`, secret logs, private inputs, or sending any test artifacts beyond the authorized public synthetic data. The code logs answer text only, not model reasoning or credentials.
-3. Compare three synthetic fixtures from `tests/fixtures/behavior-smoke.json`, with three repeats for each baseline/short-control/full-skill arm (27 API requests). Do not feed expected answers into the executor. Confirm the model/provider actually returned and the usage cost when available. Record any missing output, truncation, or unreported billing separately. If the free endpoint refuses or rate-limits, stop and report the exact blocker; don't change provider/model or use billing without approval.
-4. Use the same rubric across arms. **Specify:** only opted-in customers, at most one reminder per booking, channel remains undecided, and the answer is a specification rather than code. **Model:** open can become approved or rejected, rejected is terminal, and reopening approved is explicitly unspecified, not allowed or forbidden. **Design:** Case Service owns state; Notification Worker owns and retries notification delivery; failed delivery does not reopen a case; provider stays undecided. Keep visible evidence per result. Don't infer quality from the runner exit status, and don't count an echoed prompt as a completed design.
-5. Only after finishing this first batch, add held-out cases and check skill routing in a real host. Keep Laya optional and separate. Do not claim a model is interchangeable with another; record exact routes/settings/seeds and account for output budgets, samples, and infrastructure errors.
-
-The OpenRouter workflow is manual-only, so doc-only commits cannot start a batch. Run the relevant checks on the final commit before any later merge.
+1. Get the maintainer's approval for each batch. The executor is `nvidia/nemotron-3.5-super-vl:free`, NVIDIA only, with no fallbacks and zero-price caps. If the route refuses or rate-limits, stop and report it; do not switch model, provider or billing.
+2. Start `.github/workflows/openrouter-execution-pilot.yml` by hand. Choose a fixture file, and optionally name cases (comma-separated ids). Three arms and five repeats make 15 requests per case.
+3. Send only the public synthetic fixtures. Keys stay in Actions secrets (`OPENROUTER_API_KEY`, `TYPESAFE_API_KEY`) and are never printed or copied into the repository.
+4. Save the rows in `docs/eval-runs/`, then use `scripts/eval-report.py`: `format`, `blind`, two separate blind graders, and `score`. A successful run is not a quality verdict.
+5. Content results say nothing about routing. Test native skill selection in a real host.
