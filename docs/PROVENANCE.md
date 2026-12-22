@@ -26,7 +26,7 @@ The upstream repository has not been changed by this migration.
 | review | `51cbe0c3ccdce587630565e24a60f881ff049761` | Edited here (TODO T06/T07): description rewritten as a trigger; also T10/T28 (relationships, untrusted-content wording); description extended 2026-11-19 for the `trigger-validate-yes-3` miss (re-run 3/3); example file name in the Major finding reworded 2026-12-14 for the directory text scan; Specify boundary added; Model or Design boundary documented |
 | model | Not migrated | Added here: format-independent system and domain representations. |
 | design | Not migrated | Added here: solution structure, responsibility boundaries, and interface decisions. |
-| specify | Not migrated | Added here: observable requirements, scope, acceptance criteria, and unresolved decisions.; Model or Design boundary documented |
+| specify | Not migrated | Added here: observable requirements, scope, acceptance criteria, and unresolved decisions.; Model or Design boundary documented; step 4 checks agreed requirements for conflicts (2026-12-22, after all 15 hard-case cancellation answers missed one) |
 | validate | `82817581c798104852f1a6d47c5d2de89d4c6268` | Edited here (TODO T06/T07): description rewritten as a trigger; also T10/T28 (relationships, untrusted-content wording); Specify boundary added |
 
 `LICENSE` (Apache-2.0) is identical to upstream: `d645695673349e3947e8e5ae42332d0ac3164cd7`.

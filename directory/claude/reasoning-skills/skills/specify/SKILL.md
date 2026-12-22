@@ -25,7 +25,7 @@ Make the intended result clear enough for one person or agent to implement and a
 1. **Frame the result.** State the goal, actors or consumers, what is in scope and what is explicitly out. Preserve known constraints.
 2. **Specify behavior.** Describe triggers or inputs, observable results, and material failure or edge cases. Include relevant quality constraints such as latency or accessibility only when supported; do not invent thresholds.
 3. **Define acceptance.** For each mandatory requirement, state what observation would count as success or failure. Use conditions and expected results instead of vague terms such as “fast” or “robust.”
-4. **Resolve or expose gaps.** Ask one targeted question when a missing decision would materially change the contract; otherwise label assumptions and open points. If the issue is a term's meaning, clarify it or hand it to define. If facts are missing, use or hand off to investigate or research as appropriate.
+4. **Resolve or expose gaps.** Ask one targeted question when a missing decision would materially change the contract; otherwise label assumptions and open points. Check agreed requirements against each other: if two cannot both hold in some case, name that case and report the conflict as an open decision instead of silently letting one win. If the issue is a term's meaning, clarify it or hand it to define. If facts are missing, use or hand off to investigate or research as appropriate.
 5. **Check the handoff.** Confirm that neither an implementer nor a verifier has to guess about decision-critical requirements. Mark the output provisional if that is not yet true. Do not write a plan, implement, or claim a check ran unless separately requested.
 
 ## Outcomes

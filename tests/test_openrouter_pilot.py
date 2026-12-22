@@ -64,6 +64,12 @@ class OpenRouterPilotTests(unittest.TestCase):
                 for criterion in case["criteria"]:
                     self.assertNotIn(criterion["check"], prompt)
 
+    def test_a_run_can_be_limited_to_named_cases(self):
+        got = pilot.load_cases(ROOT, "behavior-hard.json", "design-seat-holds, specify-search-precision")
+        self.assertEqual([c["id"] for c in got], ["specify-search-precision", "design-seat-holds"])
+        with self.assertRaises(SystemExit):
+            pilot.load_cases(ROOT, "behavior-hard.json", "no-such-case")
+
     def test_unknown_arm_is_refused(self):
         with self.assertRaises(ValueError):
             pilot.build_prompt(ROOT, CASES[0], "judge")

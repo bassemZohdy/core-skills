@@ -11,6 +11,10 @@ on:
           - behavior-hard.json
           - behavior-heldout.json
           - behavior-smoke.json
+      cases:
+        description: Comma-separated case ids; empty for the whole file
+        type: string
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -32,6 +36,7 @@ jobs:
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           CORE_SKILLS_FIXTURES: ${{ inputs.fixtures }}
+          CORE_SKILLS_CASES: ${{ inputs.cases }}
         run: |
           set -o pipefail
           python scripts/openrouter-execution-pilot.py | tee openrouter-execution.jsonl
