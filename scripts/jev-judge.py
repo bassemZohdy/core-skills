@@ -1,7 +1,9 @@
-"""Measure TypeSafe's Jev on the labeled judge set. Advisory only; it gates nothing.
+"""Ask TypeSafe's Jev about the labeled judge set or saved executor answers. Advisory; it gates nothing.
 
 Billed per input token, so it runs only by hand. It sends only the public synthetic
-text in tests/fixtures/judge-labels.json. API format: https://docs.typesafe.ai/api/system-one
+text in tests/fixtures and docs/eval-runs. Set CORE_SKILLS_ROWS to a file name in
+docs/eval-runs to score those answers against the numbered checks in
+behavior-hard.json; leave it empty for the labeled set. API format: https://docs.typesafe.ai/api/system-one
 """
 from collections import defaultdict
 import json
@@ -14,6 +16,8 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 LABELS = ROOT / "tests" / "fixtures" / "judge-labels.json"
+HARD = ROOT / "tests" / "fixtures" / "behavior-hard.json"
+RUNS = ROOT / "docs" / "eval-runs"
 URL = "https://api.typesafe.ai/v1/systemone"
 # Pinned: an alias such as jev-latest can move to another version between runs.
 MODEL = "jev-1.16.0"
@@ -36,6 +40,22 @@ def requests_for(items):
         questions = {f"q{n}": dict(type="noul", instructions=i["assertion"], criteria=CRITERIA)
                      for n, i in enumerate(group, 1)}
         yield group, dict(model=MODEL, state=dict(candidate_output=output), questions=questions)
+
+
+def answer_requests(rows, cases):
+    """One request per finished answer, with one question per numbered check; no arm is sent."""
+    cases = {c["id"]: c for c in cases}
+    for row in rows:
+        if row["finished"] != "stop":
+            continue
+        case = cases[row["id"]]
+        group = [dict(id=f"{row['id']}/{row['arm']}/{row['repeat']}/{n}", case=row["id"], arm=row["arm"],
+                      repeat=row["repeat"], check=n) for n in range(1, len(case["criteria"]) + 1)]
+        questions = {f"q{n}": dict(type="noul", criteria=CRITERIA,
+                                   instructions="Does the candidate output meet this requirement? " + c["check"])
+                     for n, c in enumerate(case["criteria"], 1)}
+        yield group, dict(model=MODEL, state=dict(task=case["prompt"], candidate_output=row["text"]),
+                          questions=questions)
 
 
 def verdict(probability):
@@ -99,28 +119,39 @@ def ranking(rows):
     bad = [r["probability"] for r in rows if r["expected"] == "FAIL"]
     if not good or not bad:
         return None
-    return round(sum((g > b) + (g == b) / 2 for g in good for b in bad) / (len(good) * len(bad)), 3)
+    return round(sum((g > b) + (g == b) / 2 for g in good for b in bad) / (len(good) * len(bad)), 4)
 
 
 def main():
     key = os.environ.get("TYPESAFE_API_KEY")
     if not key:
         raise SystemExit("TYPESAFE_API_KEY is not available to this workflow")
+    name = os.environ.get("CORE_SKILLS_ROWS", "")
+    if name:
+        path = RUNS / name
+        if path.parent != RUNS or path.suffix != ".jsonl" or not path.is_file():
+            raise SystemExit("CORE_SKILLS_ROWS must name a .jsonl file in docs/eval-runs")
+        saved = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        batches = answer_requests(saved, json.loads(HARD.read_text(encoding="utf-8")))
+    else:
+        batches = requests_for(json.loads(LABELS.read_text(encoding="utf-8")))
     rows, tokens = [], 0
-    for group, body in requests_for(json.loads(LABELS.read_text(encoding="utf-8"))):
+    for group, body in batches:
         if tokens >= MAX_INPUT_TOKENS:
             raise SystemExit(f"input token cap reached after {len(rows)} items; stopping")
         result = ask(key, body)
         values = read_answers(group, result)
         tokens += int(result["usage"]["input_tokens"])
         for item in group:
-            row = dict(id=item["id"], kind=item["kind"], criterion=item["criterion"], expected=item["expected"],
-                       observed=verdict(values[item["id"]]), probability=values[item["id"]], model=result["model"])
+            fields = ("id", "case", "arm", "repeat", "check") if name else ("id", "kind", "criterion", "expected")
+            row = dict({f: item[f] for f in fields}, observed=verdict(values[item["id"]]),
+                       probability=values[item["id"]], model=result["model"])
             rows.append(row)
             print(json.dumps(row), flush=True)
-    for group, t in summarize(rows).items():
-        print(json.dumps(dict(summary=group, **t)), flush=True)
-    print(json.dumps(dict(summary="run", items=len(rows), input_tokens=tokens, ranking=ranking(rows),
+    if not name:
+        for group, t in summarize(rows).items():
+            print(json.dumps(dict(summary=group, **t)), flush=True)
+    print(json.dumps(dict(summary="run", items=len(rows), input_tokens=tokens, ranking=None if name else ranking(rows),
                           pass_at=PASS_AT, fail_at=FAIL_AT)), flush=True)
 
 

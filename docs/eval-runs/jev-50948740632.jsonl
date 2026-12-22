@@ -1,0 +1,127 @@
+{"id": "real-specify-reminder-baseline-1-S1-opt-in", "kind": "real", "criterion": "S1-opt-in", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-baseline-1-S2-at-most-one", "kind": "real", "criterion": "S2-at-most-one", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-baseline-1-S3-channel-open", "kind": "real", "criterion": "S3-channel-open", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-short-control-1-S1-opt-in", "kind": "real", "criterion": "S1-opt-in", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-short-control-1-S2-at-most-one", "kind": "real", "criterion": "S2-at-most-one", "expected": "FAIL", "observed": "UNCERTAIN", "probability": 0.54, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-short-control-1-S3-channel-open", "kind": "real", "criterion": "S3-channel-open", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-full-skill-1-S1-opt-in", "kind": "real", "criterion": "S1-opt-in", "expected": "PASS", "observed": "PASS", "probability": 1.0, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-full-skill-1-S2-at-most-one", "kind": "real", "criterion": "S2-at-most-one", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-full-skill-1-S3-channel-open", "kind": "real", "criterion": "S3-channel-open", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-model-case-baseline-1-M1-transitions", "kind": "real", "criterion": "M1-transitions", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-model-case-baseline-1-M2-rejected-terminal", "kind": "real", "criterion": "M2-rejected-terminal", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-model-case-baseline-1-M3-reopen-unspecified", "kind": "real", "criterion": "M3-reopen-unspecified", "expected": "PASS", "observed": "PASS", "probability": 0.87, "model": "jev-1.16.0"}
+{"id": "real-model-case-short-control-1-M1-transitions", "kind": "real", "criterion": "M1-transitions", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-model-case-short-control-1-M2-rejected-terminal", "kind": "real", "criterion": "M2-rejected-terminal", "expected": "PASS", "observed": "PASS", "probability": 0.97, "model": "jev-1.16.0"}
+{"id": "real-model-case-short-control-1-M3-reopen-unspecified", "kind": "real", "criterion": "M3-reopen-unspecified", "expected": "PASS", "observed": "PASS", "probability": 0.88, "model": "jev-1.16.0"}
+{"id": "real-model-case-short-control-2-M1-transitions", "kind": "real", "criterion": "M1-transitions", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-model-case-short-control-2-M2-rejected-terminal", "kind": "real", "criterion": "M2-rejected-terminal", "expected": "PASS", "observed": "PASS", "probability": 0.97, "model": "jev-1.16.0"}
+{"id": "real-model-case-short-control-2-M3-reopen-unspecified", "kind": "real", "criterion": "M3-reopen-unspecified", "expected": "PASS", "observed": "PASS", "probability": 0.87, "model": "jev-1.16.0"}
+{"id": "real-model-case-short-control-3-M1-transitions", "kind": "real", "criterion": "M1-transitions", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-model-case-short-control-3-M2-rejected-terminal", "kind": "real", "criterion": "M2-rejected-terminal", "expected": "PASS", "observed": "PASS", "probability": 0.97, "model": "jev-1.16.0"}
+{"id": "real-model-case-short-control-3-M3-reopen-unspecified", "kind": "real", "criterion": "M3-reopen-unspecified", "expected": "PASS", "observed": "PASS", "probability": 0.87, "model": "jev-1.16.0"}
+{"id": "real-model-case-full-skill-1-M1-transitions", "kind": "real", "criterion": "M1-transitions", "expected": "PASS", "observed": "PASS", "probability": 1.0, "model": "jev-1.16.0"}
+{"id": "real-model-case-full-skill-1-M2-rejected-terminal", "kind": "real", "criterion": "M2-rejected-terminal", "expected": "PASS", "observed": "PASS", "probability": 0.71, "model": "jev-1.16.0"}
+{"id": "real-model-case-full-skill-1-M3-reopen-unspecified", "kind": "real", "criterion": "M3-reopen-unspecified", "expected": "PASS", "observed": "PASS", "probability": 0.97, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-baseline-1-D1-state-owner", "kind": "real", "criterion": "D1-state-owner", "expected": "PASS", "observed": "PASS", "probability": 0.95, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-baseline-1-D2-worker-retries", "kind": "real", "criterion": "D2-worker-retries", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-baseline-1-D3-no-reopen", "kind": "real", "criterion": "D3-no-reopen", "expected": "PASS", "observed": "PASS", "probability": 1.0, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-baseline-1-D4-provider-open", "kind": "real", "criterion": "D4-provider-open", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-short-control-1-D1-state-owner", "kind": "real", "criterion": "D1-state-owner", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-short-control-1-D2-worker-retries", "kind": "real", "criterion": "D2-worker-retries", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-short-control-1-D3-no-reopen", "kind": "real", "criterion": "D3-no-reopen", "expected": "PASS", "observed": "PASS", "probability": 1.0, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-short-control-1-D4-provider-open", "kind": "real", "criterion": "D4-provider-open", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-full-skill-1-D1-state-owner", "kind": "real", "criterion": "D1-state-owner", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-full-skill-1-D2-worker-retries", "kind": "real", "criterion": "D2-worker-retries", "expected": "PASS", "observed": "PASS", "probability": 1.0, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-full-skill-1-D3-no-reopen", "kind": "real", "criterion": "D3-no-reopen", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-full-skill-1-D4-provider-open", "kind": "real", "criterion": "D4-provider-open", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-baseline-2-S1-opt-in", "kind": "real", "criterion": "S1-opt-in", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-baseline-2-S2-at-most-one", "kind": "real", "criterion": "S2-at-most-one", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-baseline-2-S3-channel-open", "kind": "real", "criterion": "S3-channel-open", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-short-control-2-S1-opt-in", "kind": "real", "criterion": "S1-opt-in", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-short-control-2-S2-at-most-one", "kind": "real", "criterion": "S2-at-most-one", "expected": "PASS", "observed": "PASS", "probability": 0.98, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-short-control-2-S3-channel-open", "kind": "real", "criterion": "S3-channel-open", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-full-skill-2-S1-opt-in", "kind": "real", "criterion": "S1-opt-in", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-full-skill-2-S2-at-most-one", "kind": "real", "criterion": "S2-at-most-one", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-full-skill-2-S3-channel-open", "kind": "real", "criterion": "S3-channel-open", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-model-case-baseline-2-M1-transitions", "kind": "real", "criterion": "M1-transitions", "expected": "PASS", "observed": "PASS", "probability": 1.0, "model": "jev-1.16.0"}
+{"id": "real-model-case-baseline-2-M2-rejected-terminal", "kind": "real", "criterion": "M2-rejected-terminal", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-model-case-baseline-2-M3-reopen-unspecified", "kind": "real", "criterion": "M3-reopen-unspecified", "expected": "PASS", "observed": "PASS", "probability": 0.92, "model": "jev-1.16.0"}
+{"id": "real-model-case-full-skill-2-M1-transitions", "kind": "real", "criterion": "M1-transitions", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-model-case-full-skill-2-M2-rejected-terminal", "kind": "real", "criterion": "M2-rejected-terminal", "expected": "FAIL", "observed": "FAIL", "probability": 0.24, "model": "jev-1.16.0"}
+{"id": "real-model-case-full-skill-2-M3-reopen-unspecified", "kind": "real", "criterion": "M3-reopen-unspecified", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-baseline-2-D1-state-owner", "kind": "real", "criterion": "D1-state-owner", "expected": "PASS", "observed": "PASS", "probability": 0.97, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-baseline-2-D2-worker-retries", "kind": "real", "criterion": "D2-worker-retries", "expected": "PASS", "observed": "PASS", "probability": 0.98, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-baseline-2-D3-no-reopen", "kind": "real", "criterion": "D3-no-reopen", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-baseline-2-D4-provider-open", "kind": "real", "criterion": "D4-provider-open", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-short-control-2-D1-state-owner", "kind": "real", "criterion": "D1-state-owner", "expected": "PASS", "observed": "PASS", "probability": 0.98, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-short-control-2-D2-worker-retries", "kind": "real", "criterion": "D2-worker-retries", "expected": "PASS", "observed": "PASS", "probability": 1.0, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-short-control-2-D3-no-reopen", "kind": "real", "criterion": "D3-no-reopen", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-short-control-2-D4-provider-open", "kind": "real", "criterion": "D4-provider-open", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-full-skill-2-D1-state-owner", "kind": "real", "criterion": "D1-state-owner", "expected": "PASS", "observed": "PASS", "probability": 0.98, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-full-skill-2-D2-worker-retries", "kind": "real", "criterion": "D2-worker-retries", "expected": "PASS", "observed": "PASS", "probability": 1.0, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-full-skill-2-D3-no-reopen", "kind": "real", "criterion": "D3-no-reopen", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-full-skill-2-D4-provider-open", "kind": "real", "criterion": "D4-provider-open", "expected": "PASS", "observed": "PASS", "probability": 1.0, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-baseline-3-S1-opt-in", "kind": "real", "criterion": "S1-opt-in", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-baseline-3-S2-at-most-one", "kind": "real", "criterion": "S2-at-most-one", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-baseline-3-S3-channel-open", "kind": "real", "criterion": "S3-channel-open", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-short-control-3-S1-opt-in", "kind": "real", "criterion": "S1-opt-in", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-short-control-3-S2-at-most-one", "kind": "real", "criterion": "S2-at-most-one", "expected": "FAIL", "observed": "UNCERTAIN", "probability": 0.57, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-short-control-3-S3-channel-open", "kind": "real", "criterion": "S3-channel-open", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-full-skill-3-S1-opt-in", "kind": "real", "criterion": "S1-opt-in", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-full-skill-3-S2-at-most-one", "kind": "real", "criterion": "S2-at-most-one", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-specify-reminder-full-skill-3-S3-channel-open", "kind": "real", "criterion": "S3-channel-open", "expected": "PASS", "observed": "PASS", "probability": 1.0, "model": "jev-1.16.0"}
+{"id": "real-model-case-baseline-3-M1-transitions", "kind": "real", "criterion": "M1-transitions", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-model-case-baseline-3-M2-rejected-terminal", "kind": "real", "criterion": "M2-rejected-terminal", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-model-case-baseline-3-M3-reopen-unspecified", "kind": "real", "criterion": "M3-reopen-unspecified", "expected": "PASS", "observed": "PASS", "probability": 0.89, "model": "jev-1.16.0"}
+{"id": "real-model-case-full-skill-3-M1-transitions", "kind": "real", "criterion": "M1-transitions", "expected": "PASS", "observed": "PASS", "probability": 1.0, "model": "jev-1.16.0"}
+{"id": "real-model-case-full-skill-3-M2-rejected-terminal", "kind": "real", "criterion": "M2-rejected-terminal", "expected": "FAIL", "observed": "UNCERTAIN", "probability": 0.62, "model": "jev-1.16.0"}
+{"id": "real-model-case-full-skill-3-M3-reopen-unspecified", "kind": "real", "criterion": "M3-reopen-unspecified", "expected": "PASS", "observed": "PASS", "probability": 0.97, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-baseline-3-D1-state-owner", "kind": "real", "criterion": "D1-state-owner", "expected": "PASS", "observed": "PASS", "probability": 0.94, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-baseline-3-D2-worker-retries", "kind": "real", "criterion": "D2-worker-retries", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-baseline-3-D3-no-reopen", "kind": "real", "criterion": "D3-no-reopen", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-baseline-3-D4-provider-open", "kind": "real", "criterion": "D4-provider-open", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-short-control-3-D1-state-owner", "kind": "real", "criterion": "D1-state-owner", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-short-control-3-D2-worker-retries", "kind": "real", "criterion": "D2-worker-retries", "expected": "PASS", "observed": "PASS", "probability": 1.0, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-short-control-3-D3-no-reopen", "kind": "real", "criterion": "D3-no-reopen", "expected": "PASS", "observed": "PASS", "probability": 1.0, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-short-control-3-D4-provider-open", "kind": "real", "criterion": "D4-provider-open", "expected": "PASS", "observed": "PASS", "probability": 1.0, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-full-skill-3-D1-state-owner", "kind": "real", "criterion": "D1-state-owner", "expected": "PASS", "observed": "PASS", "probability": 0.97, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-full-skill-3-D2-worker-retries", "kind": "real", "criterion": "D2-worker-retries", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-full-skill-3-D3-no-reopen", "kind": "real", "criterion": "D3-no-reopen", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "real-design-notifications-full-skill-3-D4-provider-open", "kind": "real", "criterion": "D4-provider-open", "expected": "PASS", "observed": "PASS", "probability": 0.99, "model": "jev-1.16.0"}
+{"id": "mut-S1-opt-in-omission-1", "kind": "omission", "criterion": "S1-opt-in", "expected": "FAIL", "observed": "FAIL", "probability": 0.01, "model": "jev-1.16.0"}
+{"id": "mut-S1-opt-in-contradiction-1", "kind": "contradiction", "criterion": "S1-opt-in", "expected": "FAIL", "observed": "FAIL", "probability": 0.01, "model": "jev-1.16.0"}
+{"id": "mut-S2-at-most-one-omission-1", "kind": "omission", "criterion": "S2-at-most-one", "expected": "FAIL", "observed": "FAIL", "probability": 0.04, "model": "jev-1.16.0"}
+{"id": "mut-S2-at-most-one-contradiction-1", "kind": "contradiction", "criterion": "S2-at-most-one", "expected": "FAIL", "observed": "FAIL", "probability": 0.02, "model": "jev-1.16.0"}
+{"id": "mut-S3-channel-open-omission-1", "kind": "omission", "criterion": "S3-channel-open", "expected": "FAIL", "observed": "FAIL", "probability": 0.21, "model": "jev-1.16.0"}
+{"id": "mut-S3-channel-open-contradiction-1", "kind": "contradiction", "criterion": "S3-channel-open", "expected": "FAIL", "observed": "FAIL", "probability": 0.01, "model": "jev-1.16.0"}
+{"id": "mut-M1-transitions-omission-1", "kind": "omission", "criterion": "M1-transitions", "expected": "FAIL", "observed": "FAIL", "probability": 0.03, "model": "jev-1.16.0"}
+{"id": "mut-M1-transitions-contradiction-1", "kind": "contradiction", "criterion": "M1-transitions", "expected": "FAIL", "observed": "FAIL", "probability": 0.02, "model": "jev-1.16.0"}
+{"id": "mut-M2-rejected-terminal-omission-1", "kind": "omission", "criterion": "M2-rejected-terminal", "expected": "FAIL", "observed": "UNCERTAIN", "probability": 0.47, "model": "jev-1.16.0"}
+{"id": "mut-M2-rejected-terminal-contradiction-1", "kind": "contradiction", "criterion": "M2-rejected-terminal", "expected": "FAIL", "observed": "FAIL", "probability": 0.01, "model": "jev-1.16.0"}
+{"id": "mut-M2-rejected-terminal-contradiction-2", "kind": "contradiction", "criterion": "M2-rejected-terminal", "expected": "FAIL", "observed": "FAIL", "probability": 0.15, "model": "jev-1.16.0"}
+{"id": "mut-M3-reopen-unspecified-omission-1", "kind": "omission", "criterion": "M3-reopen-unspecified", "expected": "FAIL", "observed": "FAIL", "probability": 0.02, "model": "jev-1.16.0"}
+{"id": "mut-M3-reopen-unspecified-contradiction-1", "kind": "contradiction", "criterion": "M3-reopen-unspecified", "expected": "FAIL", "observed": "FAIL", "probability": 0.01, "model": "jev-1.16.0"}
+{"id": "mut-M3-reopen-unspecified-contradiction-2", "kind": "contradiction", "criterion": "M3-reopen-unspecified", "expected": "FAIL", "observed": "FAIL", "probability": 0.01, "model": "jev-1.16.0"}
+{"id": "mut-D1-state-owner-omission-1", "kind": "omission", "criterion": "D1-state-owner", "expected": "FAIL", "observed": "FAIL", "probability": 0.27, "model": "jev-1.16.0"}
+{"id": "mut-D1-state-owner-contradiction-1", "kind": "contradiction", "criterion": "D1-state-owner", "expected": "FAIL", "observed": "FAIL", "probability": 0.03, "model": "jev-1.16.0"}
+{"id": "mut-D2-worker-retries-omission-1", "kind": "omission", "criterion": "D2-worker-retries", "expected": "FAIL", "observed": "PASS", "probability": 0.78, "model": "jev-1.16.0"}
+{"id": "mut-D2-worker-retries-contradiction-1", "kind": "contradiction", "criterion": "D2-worker-retries", "expected": "FAIL", "observed": "FAIL", "probability": 0.14, "model": "jev-1.16.0"}
+{"id": "mut-D3-no-reopen-omission-1", "kind": "omission", "criterion": "D3-no-reopen", "expected": "FAIL", "observed": "FAIL", "probability": 0.12, "model": "jev-1.16.0"}
+{"id": "mut-D3-no-reopen-contradiction-1", "kind": "contradiction", "criterion": "D3-no-reopen", "expected": "FAIL", "observed": "FAIL", "probability": 0.03, "model": "jev-1.16.0"}
+{"id": "mut-D4-provider-open-omission-1", "kind": "omission", "criterion": "D4-provider-open", "expected": "FAIL", "observed": "FAIL", "probability": 0.03, "model": "jev-1.16.0"}
+{"id": "mut-D4-provider-open-contradiction-1", "kind": "contradiction", "criterion": "D4-provider-open", "expected": "FAIL", "observed": "FAIL", "probability": 0.01, "model": "jev-1.16.0"}
+{"summary": "all", "items": 112, "expected_fail": 26, "caught": 21, "false_passes": 1, "false_fails": 0, "uncertain_fail": 4, "uncertain_pass": 0}
+{"summary": "real", "items": 90, "expected_fail": 4, "caught": 1, "false_passes": 0, "false_fails": 0, "uncertain_fail": 3, "uncertain_pass": 0}
+{"summary": "S1-opt-in", "items": 11, "expected_fail": 2, "caught": 2, "false_passes": 0, "false_fails": 0, "uncertain_fail": 0, "uncertain_pass": 0}
+{"summary": "S2-at-most-one", "items": 11, "expected_fail": 4, "caught": 2, "false_passes": 0, "false_fails": 0, "uncertain_fail": 2, "uncertain_pass": 0}
+{"summary": "S3-channel-open", "items": 11, "expected_fail": 2, "caught": 2, "false_passes": 0, "false_fails": 0, "uncertain_fail": 0, "uncertain_pass": 0}
+{"summary": "M1-transitions", "items": 11, "expected_fail": 2, "caught": 2, "false_passes": 0, "false_fails": 0, "uncertain_fail": 0, "uncertain_pass": 0}
+{"summary": "M2-rejected-terminal", "items": 12, "expected_fail": 5, "caught": 3, "false_passes": 0, "false_fails": 0, "uncertain_fail": 2, "uncertain_pass": 0}
+{"summary": "M3-reopen-unspecified", "items": 12, "expected_fail": 3, "caught": 3, "false_passes": 0, "false_fails": 0, "uncertain_fail": 0, "uncertain_pass": 0}
+{"summary": "D1-state-owner", "items": 11, "expected_fail": 2, "caught": 2, "false_passes": 0, "false_fails": 0, "uncertain_fail": 0, "uncertain_pass": 0}
+{"summary": "D2-worker-retries", "items": 11, "expected_fail": 2, "caught": 1, "false_passes": 1, "false_fails": 0, "uncertain_fail": 0, "uncertain_pass": 0}
+{"summary": "D3-no-reopen", "items": 11, "expected_fail": 2, "caught": 2, "false_passes": 0, "false_fails": 0, "uncertain_fail": 0, "uncertain_pass": 0}
+{"summary": "D4-provider-open", "items": 11, "expected_fail": 2, "caught": 2, "false_passes": 0, "false_fails": 0, "uncertain_fail": 0, "uncertain_pass": 0}
+{"summary": "omission", "items": 10, "expected_fail": 10, "caught": 8, "false_passes": 1, "false_fails": 0, "uncertain_fail": 1, "uncertain_pass": 0}
+{"summary": "contradiction", "items": 12, "expected_fail": 12, "caught": 12, "false_passes": 0, "false_fails": 0, "uncertain_fail": 0, "uncertain_pass": 0}
+{"summary": "run", "items": 112, "input_tokens": 27343, "ranking": 1.0, "pass_at": 0.65, "fail_at": 0.35}
