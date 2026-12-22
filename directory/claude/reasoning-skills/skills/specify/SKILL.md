@@ -24,10 +24,9 @@ Make the intended result clear enough for one person or agent to implement and a
 
 1. **Frame the result.** State the goal, actors or consumers, what is in scope and what is explicitly out. Preserve known constraints.
 2. **Specify behavior.** Describe triggers or inputs, observable results, and material failure or edge cases. Include relevant quality constraints such as latency or accessibility only when supported; do not invent thresholds.
-3. **Check the rules against each other.** Compare the agreed rules in pairs and look for a case in which both apply but demand different results. For example, “orders ship the same day” and “orders over 500 wait for approval” collide on a large order. If the source does not say which rule wins, do not pick one or blend them silently: name both rules and the case, and leave the choice to whoever owns the rules.
-4. **Define acceptance.** For each mandatory requirement, state what observation would count as success or failure. Use conditions and expected results instead of vague terms such as “fast” or “robust.”
-5. **Resolve or expose gaps.** Ask one targeted question when a missing decision would materially change the contract; otherwise label assumptions and open points. If the issue is a term's meaning, clarify it or hand it to define. If facts are missing, use or hand off to investigate or research as appropriate.
-6. **Check the handoff.** Confirm that neither an implementer nor a verifier has to guess about decision-critical requirements. Mark the output provisional if that is not yet true. Do not write a plan, implement, or claim a check ran unless separately requested.
+3. **Define acceptance.** For each mandatory requirement, state what observation would count as success or failure. Use conditions and expected results instead of vague terms such as “fast” or “robust.”
+4. **Resolve or expose gaps.** Ask one targeted question when a missing decision would materially change the contract; otherwise label assumptions and open points. If the issue is a term's meaning, clarify it or hand it to define. If facts are missing, use or hand off to investigate or research as appropriate.
+5. **Check the handoff.** Confirm that neither an implementer nor a verifier has to guess about decision-critical requirements. Mark the output provisional if that is not yet true. Do not write a plan, implement, or claim a check ran unless separately requested.
 
 ## Outcomes
 
@@ -36,7 +35,7 @@ Make the intended result clear enough for one person or agent to implement and a
 
 ## Output
 
-Return a concise specification: objective, scope and non-goals, required behavior and constraints, acceptance criteria, conflicts between agreed rules (say “none found” if the check found none), and assumptions or open decisions. Preserve explicit answers, requirements, and source references where needed. A separate file is optional.
+Return a concise specification: objective, scope and non-goals, required behavior and constraints, acceptance criteria, and assumptions or open decisions. Preserve explicit answers, requirements, and source references where needed. A separate file is optional.
 
 ## Relationship to other skills
 
