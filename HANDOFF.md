@@ -190,8 +190,26 @@ Commit `5c57634` gave Specify its own step ("Compare the agreed rules in pairs a
 
 - **It was removed.** It finds real conflicts, but invents others: all five cancellation answers leave open whether premium customers pay for a no-show, although their exemption covers cancelling only. Two retention answers call the complaint rule and the 12-month rule a conflict, although the notes say "even after 12 months".
 - **Without the skill, conflicts are missed too:** the baseline and the short control name the real one in 1 of 40 answers.
-- **Idea for the next try, not tested:** keep the step, and add that it is not a conflict when one rule states its own exception ("even after", "only", "unless") or when the rules cover different events. The "before" run can be reused, so one more run is enough.
+- **Idea for the second try:** keep the step, and add that it is not a conflict when one rule states its own exception ("even after", "only", "unless") or when the rules cover different events.
 - **Second try, pass mark set before the run:** the wording with that limit stays only if the ten full-skill conflict answers name the real conflict in at least 7, treat a settled rule as undecided in at most 1, and search stays at 5 of 5.
+- **Second try, result: mark missed, wording removed.** [Run 51069048491](https://github.com/bassemZohdy/core-skills/actions/runs/51069048491) on `7e5502f`, 45 zero-cost answers, all complete. Two new blind graders scored them mixed with the 30 earlier full-skill answers, agreed on every check, and gave the earlier answers the same grades as before.
+
+| Full-skill answers | Before | First try | Second try | Mark |
+| --- | --- | --- | --- | --- |
+| Name the real conflict | 1 of 10 | 8 of 10 | 10 of 10 | at least 7 |
+| Treat a settled rule as undecided | 0 of 10 | 7 of 10 | 5 of 10 | at most 1 |
+| Search case, every check | 5 of 5 | 5 of 5 | 5 of 5 | 5 |
+| Every check, all three cases | 6 of 15 | 8 of 15 | 10 of 15 | none set |
+
+- Four of the five false alarms are the same question: does a premium customer pay for a no-show? The fifth sets the 12-month rule against account closure.
+- **Overall the second wording is better than none** (10 against 6 fully correct), but the mark was set before the run and is not moved afterwards.
+- **Do not tune a third wording on these cases.** Two versions were already written after reading their answers. Write new conflict cases first, each with one real conflict and one rule that only looks like one, and compare the current text with the second wording on those.
+- **The second wording, for that comparison:** a new step 3 (later steps move down one), and "conflicts between agreed rules (say “none found” if the check found none)" in the Output list after the acceptance criteria. The step:
+
+  > **Check the rules against each other.** Compare the agreed rules in pairs and look for a case in which both apply but demand different results. For example, “orders ship the same day” and “orders over 500 wait for approval” collide on a large order. If the source does not say which rule wins, do not pick one or blend them silently: name both rules and the case, and leave the choice to whoever owns the rules. It is not a conflict when one rule already says what happens in that case (“orders over 500 wait for approval, even urgent ones” settles urgent orders), or when the rules cover different events (free returns say nothing about exchanges). Specify those as settled and do not list them as open.
+
+- **Five answers per cell is noisy.** The short control has the same prompt in all three runs and passed the search case 4, 4 and 0 times out of 5 (the last run had different graders).
+- Rows: `openrouter-51069048491.jsonl` and `blind-grades-51069048491.jsonl` (all three wordings).
 - One model, five answers per cell, and graders from the same model family. The new output line can reveal the wording to a grader.
 - Rows: `openrouter-51058055397.jsonl`, `openrouter-51061725759.jsonl` and `blind-grades-51061725759.jsonl` in `docs/eval-runs/`.
 
