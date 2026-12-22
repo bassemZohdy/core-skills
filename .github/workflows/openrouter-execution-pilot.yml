@@ -1,9 +1,16 @@
 name: OpenRouter free skill execution comparison
+# Manual only: every run sends a full batch, so no push or pull request may start one.
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/openrouter-execution-pilot.yml'
-      - 'scripts/openrouter-execution-pilot.py'
+  workflow_dispatch:
+    inputs:
+      fixtures:
+        description: Public synthetic cases to send
+        type: choice
+        default: behavior-hard.json
+        options:
+          - behavior-hard.json
+          - behavior-heldout.json
+          - behavior-smoke.json
 permissions:
   contents: read
 concurrency:
@@ -11,21 +18,20 @@ concurrency:
   cancel-in-progress: false
 jobs:
   advisory:
-    if: github.event.pull_request.number == 23 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'test/keyless-skill-rubrics'
+    if: github.repository == 'bassemZohdy/core-skills'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Generate outputs through the pinned zero-price route
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          CORE_SKILLS_FIXTURES: behavior-heldout.json
+          CORE_SKILLS_FIXTURES: ${{ inputs.fixtures }}
         run: |
           set -o pipefail
           python scripts/openrouter-execution-pilot.py | tee openrouter-execution.jsonl
