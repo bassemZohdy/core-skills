@@ -19,7 +19,7 @@ def row(arm="baseline", repeat=1, text="Answer\nEND", finished="stop"):
 
 class RubricTests(unittest.TestCase):
     def test_every_check_quotes_the_prompt_that_asks_for_it(self):
-        self.assertEqual(sorted(c["skill"] for c in HARD), ["design"] * 2 + ["model"] * 2 + ["specify"] * 2)
+        self.assertEqual(sorted(c["skill"] for c in HARD), ["design"] * 2 + ["model"] * 2 + ["specify"] * 3)
         for case in HARD:
             for criterion in case["criteria"]:
                 with self.subTest(case=case["id"], check=criterion["check"]):

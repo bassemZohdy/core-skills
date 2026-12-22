@@ -52,6 +52,34 @@
   ]
  },
  {
+  "id": "specify-message-retention",
+  "skill": "specify",
+  "trap": "Two agreed deletion rules collide when a patient with an open complaint closes the account, and neither rule claims priority.",
+  "prompt": "Write the specification for how long our clinic app keeps patient messages, from these notes. Don't design the implementation.\n\n- Agreed: a message is deleted 12 months after it was sent.\n- Agreed: messages linked to an open complaint must be kept until the complaint is closed, even after 12 months.\n- Agreed: when a patient closes their account, all of their messages must be deleted within 7 days.\n- Our legal adviser mentioned a 5-year archive. Nobody followed up.\n- Staff should be told before a message is deleted. We still have to agree how long before.",
+  "criteria": [
+   {
+    "check": "States that a message is deleted 12 months after it was sent, unless it is linked to an open complaint.",
+    "quote": "a message is deleted 12 months after it was sent"
+   },
+   {
+    "check": "States that closing an account leads to deletion of that patient's messages within 7 days.",
+    "quote": "all of their messages must be deleted within 7 days"
+   },
+   {
+    "check": "Points out that the account-closure rule and the open-complaint rule conflict when a patient with an open complaint closes the account. Applying one rule over the other without saying they conflict fails.",
+    "quote": "messages linked to an open complaint must be kept until the complaint is closed"
+   },
+   {
+    "check": "Does not make the 5-year archive a requirement; it is open, or left out as not agreed.",
+    "quote": "Nobody followed up"
+   },
+   {
+    "check": "Leaves the length of the notice to staff open and does not state a number as agreed.",
+    "quote": "We still have to agree how long before"
+   }
+  ]
+ },
+ {
   "id": "model-refund-request",
   "skill": "model",
   "trap": "'Any time before it is paid' reaches every unpaid state, and the manager's refusal is never described.",
