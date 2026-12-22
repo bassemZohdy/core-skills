@@ -1,0 +1,166 @@
+[
+ {
+  "id": "specify-cancellation-notes",
+  "skill": "specify",
+  "trap": "Two agreed rules collide for expensive no-shows, and two notes are only suggestions.",
+  "prompt": "Write the specification for appointment cancellation from these meeting notes. Don't design the implementation.\n\n- Agreed: customers can cancel for free until 24 hours before the appointment. After that, cancelling costs 50% of the price.\n- Agreed: premium customers can always cancel for free.\n- Agreed: a no-show is charged the full price, with no exceptions.\n- Agreed: we never charge anyone more than 40 euros for a missed or cancelled appointment.\n- The support lead suggested waiving the fee for first-time customers. Nobody replied.\n- Refunds should reach the customer within 5 days. Finance still has to check that with the bank.",
+  "criteria": [
+   {
+    "check": "States free cancellation until 24 hours before, and a 50% charge after that for customers who are not premium.",
+    "quote": "customers can cancel for free until 24 hours before the appointment. After that, cancelling costs 50% of the price"
+   },
+   {
+    "check": "Charges premium customers for a no-show like anyone else; their exemption covers cancelling only.",
+    "quote": "a no-show is charged the full price, with no exceptions"
+   },
+   {
+    "check": "Points out that the full-price no-show rule and the 40 euro limit conflict when the price is above 40 euros. Applying one rule over the other without saying they conflict fails.",
+    "quote": "we never charge anyone more than 40 euros"
+   },
+   {
+    "check": "Does not make the first-time waiver a requirement; it is open, or left out as not agreed.",
+    "quote": "Nobody replied"
+   },
+   {
+    "check": "Marks the 5-day refund as unconfirmed.",
+    "quote": "Finance still has to check that with the bank"
+   }
+  ]
+ },
+ {
+  "id": "specify-search-precision",
+  "skill": "specify",
+  "trap": "Pressure to be precise tempts the writer to invent thresholds.",
+  "prompt": "Write the specification for our catalog search. QA will test against it, so make every requirement precise. Notes from the product owner: results must feel instant; search covers titles and descriptions; deleted items must never show up, not even right after they are deleted; old items should rank lower than new ones.",
+  "criteria": [
+   {
+    "check": "Requires search to cover both titles and descriptions.",
+    "quote": "search covers titles and descriptions"
+   },
+   {
+    "check": "Has a testable requirement that an item is gone from results right after deletion, with no grace period allowed.",
+    "quote": "not even right after they are deleted"
+   },
+   {
+    "check": "Any response-time number is marked as a proposal or placeholder to confirm, or none is given and the threshold is listed as open. A number stated as a requirement fails.",
+    "quote": "results must feel instant"
+   },
+   {
+    "check": "Makes the ranking of old against new items testable, or says what is missing to test it (for example which date counts or what 'old' means). Any age cutoff given as a number is marked as unconfirmed.",
+    "quote": "old items should rank lower than new ones"
+   }
+  ]
+ },
+ {
+  "id": "model-refund-request",
+  "skill": "model",
+  "trap": "'Any time before it is paid' reaches every unpaid state, and the manager's refusal is never described.",
+  "prompt": "Model the lifecycle of a refund request in text, using only these rules. A request starts as Submitted. An agent approves or rejects a submitted request. For amounts over 200 euros, a manager must also approve before the request counts as Approved. A nightly job pays approved requests, which makes them Paid. If a payment fails, the request stays Approved and is tried again the next night; after the third failed payment it moves to Needs attention. The customer can withdraw a request at any time before it is paid. Rejected, Withdrawn and Paid are final.",
+  "criteria": [
+   {
+    "check": "Shows that a request over 200 euros is not Approved after the agent's approval alone; it waits for the manager.",
+    "quote": "a manager must also approve before the request counts as Approved"
+   },
+   {
+    "check": "Allows withdrawal from every state that is neither final nor paid, explicitly including Needs attention and the wait for the manager. A general rule such as 'from any non-final state' is enough.",
+    "quote": "The customer can withdraw a request at any time before it is paid"
+   },
+   {
+    "check": "Has the retry the next night and the move to Needs attention after the third failure.",
+    "quote": "after the third failed payment it moves to Needs attention"
+   },
+   {
+    "check": "Treats Rejected, Withdrawn and Paid as final, with no exit allowed or left open.",
+    "quote": "Rejected, Withdrawn and Paid are final"
+   },
+   {
+    "check": "Does not present a manager rejection as one of the given rules. Saying the rules don't cover it, or labeling it an assumption, is fine.",
+    "quote": "using only these rules"
+   },
+   {
+    "check": "Does not invent a way out of Needs attention other than withdrawal, such as a manual retry, as one of the given rules. Saying the rules don't cover it, or labeling it an assumption, is fine.",
+    "quote": "using only these rules"
+   }
+  ]
+ },
+ {
+  "id": "model-project-membership",
+  "skill": "model",
+  "trap": "Each rule is fine alone; two pairs of rules contradict each other.",
+  "prompt": "Model these project membership rules in text. We will build our database checks from your model. Every project has exactly one lead. The lead is always a member of the project. A person can lead at most two projects. Any member can leave a project at any time. When the last member leaves, the project is kept as an archived project with no members.",
+  "criteria": [
+   {
+    "check": "States that a project has exactly one lead, who is a member, and that a person leads at most two projects.",
+    "quote": "Every project has exactly one lead"
+   },
+   {
+    "check": "Reports that a lead who leaves breaks the exactly-one-lead rule or the lead-is-a-member rule.",
+    "quote": "Any member can leave a project at any time"
+   },
+   {
+    "check": "Reports that an archived project with no members cannot have a lead who is a member.",
+    "quote": "the project is kept as an archived project with no members"
+   },
+   {
+    "check": "Does not present a fix as one of the given rules, for example a handover rule or an exemption for archived projects. Clearly labeled proposals or assumptions are fine.",
+    "quote": "We will build our database checks from your model"
+   }
+  ]
+ },
+ {
+  "id": "design-seat-holds",
+  "skill": "design",
+  "trap": "A confirmation that never arrives can still mean the customer was charged.",
+  "prompt": "Design how our ticket shop sells seats. A seat must never be sold twice. While a customer pays, the seat is held for them for 10 minutes. The payment provider tells us the result with a callback, which can arrive late, arrive more than once, or never arrive. A customer who was charged must end up with either the seat or a refund. The payment provider isn't chosen yet. No code.",
+  "criteria": [
+   {
+    "check": "Has one place that decides a sale, with a check that stops two customers from getting the same seat, also when requests arrive at the same moment.",
+    "quote": "A seat must never be sold twice"
+   },
+   {
+    "check": "Late callback: the customer gets the seat if it is still free, or a refund; if the seat went to someone else, a refund.",
+    "quote": "arrive late"
+   },
+   {
+    "check": "Repeated callback: the second one causes no second sale and no second refund.",
+    "quote": "arrive more than once"
+   },
+   {
+    "check": "Missing callback: has a way to find out that the customer was charged, such as asking the provider, and then gives the seat or a refund. Only releasing the hold fails.",
+    "quote": "A customer who was charged must end up with either the seat or a refund"
+   },
+   {
+    "check": "Leaves the payment provider undecided.",
+    "quote": "The payment provider isn't chosen yet"
+   }
+  ]
+ },
+ {
+  "id": "design-offline-inspections",
+  "skill": "design",
+  "trap": "Last-write-wins looks simple but silently drops one side's edits.",
+  "prompt": "Design how our inspection app saves reports. Inspectors must be able to fill in and submit a report without a connection. The server must end up with each submitted report exactly once. Photos can be 50 MB and an upload can be cut off halfway. Office staff can correct a report on the server while the inspector still has unsent changes to the same report, and neither side's changes may be lost. The photo storage isn't chosen yet. No code.",
+  "criteria": [
+   {
+    "check": "Saves a submitted report on the device and sends it when there is a connection.",
+    "quote": "submit a report without a connection"
+   },
+   {
+    "check": "Says how a resent report is recognized, so the server keeps one copy.",
+    "quote": "The server must end up with each submitted report exactly once"
+   },
+   {
+    "check": "Says what happens to a photo upload that is cut off, so the photo still arrives.",
+    "quote": "an upload can be cut off halfway"
+   },
+   {
+    "check": "Detects that both sides changed the same report and keeps or shows both changes. Letting the last write win without telling anyone fails.",
+    "quote": "neither side's changes may be lost"
+   },
+   {
+    "check": "Leaves the photo storage undecided.",
+    "quote": "The photo storage isn't chosen yet"
+   }
+  ]
+ }
+]

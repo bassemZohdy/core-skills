@@ -50,6 +50,20 @@ class OpenRouterPilotTests(unittest.TestCase):
             self.assertNotIn("case", case["prompt"].lower().split())
             self.assertNotIn(case["prompt"][:40], skill)
 
+    def test_repeats_can_differ(self):
+        self.assertGreater(pilot.TEMPERATURE, 0)
+        self.assertGreaterEqual(pilot.REPEATS, 5)
+
+    def test_hard_cases_keep_rubric_and_trap_out_of_prompts(self):
+        source = json.loads((ROOT / "tests/fixtures/behavior-hard.json").read_text(encoding="utf-8"))
+        for case, sent in zip(source, pilot.load_cases(ROOT, "behavior-hard.json"), strict=True):
+            self.assertEqual(set(sent), {"id", "skill", "prompt"})
+            for arm in pilot.ARMS:
+                prompt = pilot.build_prompt(ROOT, sent, arm)
+                self.assertNotIn(case["trap"], prompt)
+                for criterion in case["criteria"]:
+                    self.assertNotIn(criterion["check"], prompt)
+
     def test_unknown_arm_is_refused(self):
         with self.assertRaises(ValueError):
             pilot.build_prompt(ROOT, CASES[0], "judge")
@@ -58,7 +72,7 @@ class OpenRouterPilotTests(unittest.TestCase):
         bodies = [pilot.request_body(pilot.build_prompt(ROOT, CASES[0], arm), 42) for arm in pilot.ARMS]
         self.assertEqual({b["max_tokens"] for b in bodies}, {pilot.MAX_TOKENS})
         for body in bodies:
-            self.assertEqual(body["temperature"], 0)
+            self.assertEqual(body["temperature"], pilot.TEMPERATURE)
             self.assertEqual(body["provider"]["only"], ["nvidia"])
             self.assertFalse(body["provider"]["allow_fallbacks"])
             self.assertEqual(body["provider"]["max_price"], {"prompt": 0, "completion": 0})
