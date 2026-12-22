@@ -32,6 +32,19 @@ class JevJudgeTests(unittest.TestCase):
                     self.assertNotIn(secret, sent)
         self.assertEqual(sorted(asked), sorted(i["id"] for i in ITEMS))
 
+    def test_saved_answers_are_asked_per_check_without_their_arm(self):
+        cases = json.loads(jev.HARD.read_text(encoding="utf-8"))
+        rows = [dict(id=c["id"], arm=arm, repeat=1, finished=done, text="An answer.")
+                for c in cases for arm, done in (("full-skill", "stop"), ("short-control", "length"))]
+        got = list(jev.answer_requests(rows, cases))
+        self.assertEqual(len(got), len(cases))
+        for case, (group, body) in zip(cases, got, strict=True):
+            self.assertEqual(body["state"], dict(task=case["prompt"], candidate_output="An answer."))
+            self.assertEqual(len(body["questions"]), len(case["criteria"]))
+            self.assertEqual(len(jev.read_answers(group, answer(group))), len(group))
+            for secret in ("full-skill", case["id"], case["trap"]):
+                self.assertNotIn(secret, json.dumps(body, ensure_ascii=False))
+
     def test_verdict_thresholds(self):
         self.assertEqual([jev.verdict(p) for p in (0.65, 0.64, 0.36, 0.35)],
                          ["PASS", "UNCERTAIN", "UNCERTAIN", "FAIL"])

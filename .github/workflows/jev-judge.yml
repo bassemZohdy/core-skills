@@ -2,6 +2,11 @@ name: Jev judge calibration
 # Manual only: TypeSafe bills per input token. Advisory; it gates nothing.
 on:
   workflow_dispatch:
+    inputs:
+      rows:
+        description: File in docs/eval-runs with hard-case answers; empty for the labeled set
+        type: string
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -22,11 +27,12 @@ jobs:
       - name: Score the labeled set
         env:
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+          CORE_SKILLS_ROWS: ${{ inputs.rows }}
         run: |
           set -o pipefail
           python scripts/jev-judge.py | tee jev-judge.jsonl
           {
-            echo '### Jev on the labeled judge set (advisory)'
+            echo '### Jev verdicts (advisory)'
             echo '~~~json'
             cat jev-judge.jsonl
             echo '~~~'
