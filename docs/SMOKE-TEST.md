@@ -10,7 +10,7 @@ claude plugin install reasoning-skills@reasoning-skills
 claude plugin list
 ```
 
-Expect: the plugin is `enabled`, and eight `skills/<name>/SKILL.md` files exist under `<config>/plugins/cache/reasoning-skills/reasoning-skills/<version>/`. The Claude manifest pins `0.1.0`, so that is the version shown (before 2026-12-05 it had none and showed the source commit's short SHA). To see the registered names in a session, run `claude -p --plugin-dir ./plugin --output-format stream-json --verbose --max-turns 1 "ok"` and read the `skills` list in the `init` event: eight `reasoning-skills:<name>` entries and no bare `plan` or `review`.
+Expect: the plugin is `enabled`, and eleven `skills/<name>/SKILL.md` files exist under `<config>/plugins/cache/reasoning-skills/reasoning-skills/<version>/`. The Claude manifest pins `0.1.0`, so that is the version shown (before 2026-12-05 it had none and showed the source commit's short SHA). To see the registered names in a session, run `claude -p --plugin-dir ./plugin --output-format stream-json --verbose --max-turns 1 "ok"` and read the `skills` list in the `init` event: eight `reasoning-skills:<name>` entries and no bare `plan` or `review`.
 
 ## Codex
 
@@ -21,7 +21,7 @@ codex plugin add reasoning-skills@reasoning-skills
 codex plugin list
 ```
 
-Expect: `reasoning-skills@reasoning-skills` shows `installed, enabled` at version `0.1.1`, and eight `skills/<name>/SKILL.md` files under `<CODEX_HOME>/plugins/cache/reasoning-skills/reasoning-skills/0.1.1/` (no icon since 0.1.1; it lives in `branding/` for listing uploads). Invoking a skill (`$plan`) needs a signed-in Codex, which a scratch home does not have; run `codex exec '$plan ...'` in your real config, then run `codex plugin remove` and `codex plugin marketplace remove` to undo it.
+Expect: `reasoning-skills@reasoning-skills` shows `installed, enabled` at version `0.1.2`, and eleven `skills/<name>/SKILL.md` files under `<CODEX_HOME>/plugins/cache/reasoning-skills/reasoning-skills/0.1.2/` (no icon since 0.1.1; it lives in `branding/` for listing uploads). Invoking a skill (`$plan`) needs a signed-in Codex, which a scratch home does not have; run `codex exec '$plan ...'` in your real config, then run `codex plugin remove` and `codex plugin marketplace remove` to undo it.
 
 ## Record
 

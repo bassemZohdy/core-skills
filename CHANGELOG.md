@@ -4,10 +4,18 @@ All notable changes to this repository. The first tag is `v0.1.0`; `v0.1.1` is t
 
 ## Unreleased
 
+## 0.1.2 - 2026-12-22
+
+The plugin now has eleven skills.
+
+### Changed
+- `analyze` description extended so that it loads for short questions about why a few numbers changed (1 of 12 runs before, 14 of 14 after; see `docs/EVALS.md`).
+- The other skills name Specify, Model and Design where the boundary matters.
+
 ### Added
 - Model for explicit system or domain representations, in text or another suitable format.
 - Design for solution structure, responsibility boundaries, interfaces, and trade-offs.
-- Specify, the ninth skill: turn agreed needs into bounded, testable requirements without designing the implementation.
+- Specify: turn agreed needs into bounded, testable requirements without designing the implementation.
 
 ## 0.1.1 - 2026-12-18
 
