@@ -99,7 +99,7 @@ def ranking(rows):
     bad = [r["probability"] for r in rows if r["expected"] == "FAIL"]
     if not good or not bad:
         return None
-    return round(sum((g > b) + (g == b) / 2 for g in good for b in bad) / (len(good) * len(bad)), 3)
+    return round(sum((g > b) + (g == b) / 2 for g in good for b in bad) / (len(good) * len(bad)), 4)
 
 
 def main():

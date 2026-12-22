@@ -50,7 +50,7 @@ class JevJudgeTests(unittest.TestCase):
                 row("PASS", "FAIL", 0.2), row("PASS", "PASS", 0.95)]
         self.assertEqual(jev.summarize(rows)["all"], dict(items=5, expected_fail=3, caught=1, false_passes=1,
                                                           false_fails=1, uncertain_fail=1, uncertain_pass=0))
-        self.assertEqual(jev.ranking(rows), 0.667)
+        self.assertEqual(jev.ranking(rows), 0.6667)
 
 
 if __name__ == "__main__":
