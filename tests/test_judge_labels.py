@@ -1,4 +1,4 @@
-"""Offline checks for the hand-labeled judge set; no judge model runs here."""
+"""Offline checks for the labeled judge set; no judge model runs here."""
 import json
 from pathlib import Path
 import unittest
