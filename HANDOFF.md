@@ -162,7 +162,7 @@ The cancellation result suggested one more sentence in step 4 of Specify: "Check
 
 - **The sentence was removed.** One answer in five is not a reliable fix. The other four still write "min(full price, €40)" with no comment. One of them reports a different conflict, between free premium cancellation and the no-show charge, and misses this one.
 - **The search result repeated.** The baseline states invented limits as requirements in all 5 new answers. Over both runs, full-skill answers pass 10 of 10 (5 of them with the sentence) and the baseline 0 of 10. This is still one case and one model.
-- Before trying another wording, decide whether the check is fair (a limit that says "never more than" can be read as winning), and use more than one conflict case, so that the skill is not tuned to one prompt. A second case, `specify-message-retention`, was written on Dec 22: closing an account and an open complaint give opposite deletion rules, and neither claims priority, so the check is fairer than the cancellation one. No model has run it yet. `behavior-hard.json` now has seven cases (105 requests for a full batch).
+- Before trying another wording, decide whether the check is fair (a limit that says "never more than" can be read as winning), and use more than one conflict case, so that the skill is not tuned to one prompt. A second case, `specify-message-retention`, was written on Dec 22: closing an account and an open complaint give opposite deletion rules, and neither claims priority, so the check is fairer than the cancellation one. It was first run the same day (next section). `behavior-hard.json` now has seven cases (105 requests for a full batch).
 - Rows: `docs/eval-runs/openrouter-50959682128.jsonl` and `blind-grades-50959682128.jsonl` (`full-skill-before` marks the ten earlier answers).
 
 ## Judge calibration (T45)
@@ -175,6 +175,24 @@ The cancellation result suggested one more sentence in step 4 of Specify: "Check
   - **Limits:** one run, labels by Claude, only 4 real FAILs, and 22 edits made from 3 answers on easy cases. On harder answers it missed far more ([hard-case batch](#hard-case-openrouter-batch-dec-22-2026)), so it stays a hint, not a gate. Each run bills the maintainer's key and needs approval.
   - `jev-judge.yml` and `jev-key-probe.yml` are manual-only. The key is the Actions secret `TYPESAFE_API_KEY`; the session never sees it. The account lists `jev-latest` and `jev-preview`; the pinned id also works. Format and prices: docs.typesafe.ai, read Dec 22. Rows: `docs/eval-runs/jev-50948740632.jsonl`.
 - **Decision models on OpenRouter** (public `GET /api/v1/models`, 482 models, read Dec 21 through Firecrawl with the maintainer's one-time approval): the only TypeSafe entry is `typesafe/jev-router`, priced `-1` (variable). It is a chat router that "picks the best model and reasoning effort for each request" and runs on Jev. It is not the Jev decision model, and it can switch models between calls, so it is unsuitable as a reproducible judge. Its description links a `~typesafe/jev-latest` alias that is not in the list. Neither that alias nor `typesafe/jev-1.13` (from a community tutorial describing `/api/alpha/decisions`) appears in this chat catalogue, so OpenRouter access to the Jev decision model is still unconfirmed. No free decision, judge or classifier model is listed. `openai/gpt-oss-safeguard-20b` and `meta-llama/llama-guard-4-12b` are paid safety classifiers, not rubric judges. Of the 18 zero-price models, a free judge separate from the executor could be one of `nvidia/nemotron-3-ultra-550b-a55b:free`, `z-ai/glm-5.3:free` or `google/gemma-4-31b-it:free` (LLM-as-judge, not a decision model). Measure any of them on `judge-labels.json` before use, and only with approval.
+
+### Stronger conflict wording for Specify: tried and removed (Dec 22, 2026)
+
+Commit `5c57634` gave Specify its own step ("Compare the agreed rules in pairs and look for a case in which both apply but demand different results... name both rules and the case") and a required line in the output for conflicts, or "none found". Two runs of the three Specify cases, 45 zero-cost answers each, all complete: [before](https://github.com/bassemZohdy/core-skills/actions/runs/51058055397) on `99c2de7` and [after](https://github.com/bassemZohdy/core-skills/actions/runs/51061725759) on `5c57634`. Two blind Claude graders scored all 90 mixed together and agreed on every check.
+
+| Full-skill answers | Before | After |
+| --- | --- | --- |
+| Name the real conflict, cancellation notes | 0 of 5 | 3 of 5 |
+| Name the real conflict, message retention | 1 of 5 | 5 of 5 |
+| Also treat a settled rule as undecided, both cases | 0 of 10 | 7 of 10 |
+| Meet every check, cancellation / retention / search | 0 / 1 / 5 of 5 | 0 / 3 / 5 of 5 |
+| Single checks met, all three cases | 61 of 70 | 61 of 70 |
+
+- **It was removed.** It finds real conflicts, but invents others: all five cancellation answers leave open whether premium customers pay for a no-show, although their exemption covers cancelling only. Two retention answers call the complaint rule and the 12-month rule a conflict, although the notes say "even after 12 months".
+- **Without the skill, conflicts are missed too:** the baseline and the short control name the real one in 1 of 40 answers.
+- **Idea for the next try, not tested:** keep the step, and add that it is not a conflict when one rule states its own exception ("even after", "only", "unless") or when the rules cover different events. The "before" run can be reused, so one more run is enough.
+- One model, five answers per cell, and graders from the same model family. The new output line can reveal the wording to a grader.
+- Rows: `openrouter-51058055397.jsonl`, `openrouter-51061725759.jsonl` and `blind-grades-51061725759.jsonl` in `docs/eval-runs/`.
 
 ### Labeling page for a second, human labeler (Dec 22, 2026; waiting for labels)
 
