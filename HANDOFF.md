@@ -108,11 +108,47 @@ What the earlier write-ups missed:
 ### Fixes after the audit (Dec 22, 2026; no hosted run)
 
 - **Rubrics only ask what the prompt asks.** `tests/fixtures/behavior-hard.json` has six new cases (two per skill, 29 numbered checks). Each check quotes the words in the prompt that call for it, and `tests/test_eval_report.py` fails if a quote is not in the prompt. Clauses the prompts never asked for were removed from four held-out graders: `design-upload-scan`, `design-email-worker-ownership`, `specify-vague-fast-safe` and `model-course-catalog`. `model-loan-lifecycle` got a clarification. The grades for run 50826378009 above used the old wording and were not redone.
-- **Harder, but not proven hard.** Each case hides a trap, such as two agreed rules that collide. A Claude Haiku subagent with no skill passed 5 of 6 cases (28 of 29 checks) on the first draft. After giveaway sentences were removed, it passed 4 of 6 (26 of 29). It still passes both Design cases in full. This is one sample per case, all six prompts in one session, graded by the Claude session that wrote the cases. Rows for the revised prompts are in `docs/eval-runs/hard-cases-pilot-20261222.jsonl`. The NVIDIA executor has not seen these cases.
+- **Harder, but not proven hard.** Each case hides a trap, such as two agreed rules that collide. A Claude Haiku subagent with no skill passed 5 of 6 cases (28 of 29 checks) on the first draft. After giveaway sentences were removed, it passed 4 of 6 (26 of 29). It still passes both Design cases in full. This is one sample per case, all six prompts in one session, graded by the Claude session that wrote the cases. Rows for the revised prompts are in `docs/eval-runs/hard-cases-pilot-20261222.jsonl`. The NVIDIA executor's results are in the next section.
 - **Real repeats.** The executor now uses temperature 0.7 and five repeats, and records temperature and seed in each row. Results are not directly comparable with the earlier temperature-0 runs.
 - **Format apart from content.** `scripts/eval-report.py format` reports stops, `END` lines, word limit, distinct answers (near copies count once), tokens and time. `blind` drops cut-off answers, strips the `END` line and the source, and shuffles; give the grader only its `for-grader` folder. `score` gives totals per arm, single checks passed, and agreement between two graders.
-- **Hosted batch, approved by the maintainer Dec 22:** start `openrouter-execution-pilot.yml` by hand with `behavior-hard.json`: 90 requests (6 cases, 3 arms, 5 repeats), about 40 minutes at the last batch's pace; job limit 90 minutes. The workflow is now manual-only, so no push or PR can start a batch. Grade with two blind graders. Each later batch needs its own approval.
+- **Hosted batch, done Dec 22 (next section):** started `openrouter-execution-pilot.yml` by hand with `behavior-hard.json`: 90 requests (6 cases, 3 arms, 5 repeats), 39 minutes; job limit 90 minutes. The workflow is now manual-only, so no push or PR can start a batch. Grade with two blind graders. Each later batch needs its own approval.
 - **Not done:** a length-matched control arm (audit item 8) and a second labeler for the judge set (item 9).
+
+### Hard-case OpenRouter batch (Dec 22, 2026)
+
+[Run 50948091050](https://github.com/bassemZohdy/core-skills/actions/runs/50948091050), approved by the maintainer: 90 of 90 answers, zero cost, all from the pinned NVIDIA route, all distinct. One was cut off at the token limit (Model refund, short control) and was not graded for content. Two separate Claude graders scored the other 89 blind to arm. They agreed on 87 answers and on 423 of 429 single checks.
+
+Answers that met every check (grader A / grader B, of 5 unless noted):
+
+| Case | Baseline | Short control | Full skill |
+| --- | --- | --- | --- |
+| Specify: cancellation notes | 0 / 0 | 0 / 0 | 0 / 0 |
+| Specify: search precision | 0 / 0 | 1 / 1 | **5 / 5** |
+| Model: refund request | 4 / 4 | 0 / 0 of 4 | 3 / 3 |
+| Model: project membership | 0 / 0 | 0 / 0 | 1 / 1 |
+| Design: seat holds | 2 / 2 | 0 / 0 | 0 / 1 |
+| Design: offline inspections | 4 / 5 | 4 / 4 | 5 / 5 |
+| **All answers** | 10 / 11 of 30 | 5 / 5 of 29 | **14 / 15 of 30** |
+| **Single checks met** | 114 / 115 of 145 | 107 / 111 of 139 | **125 / 126 of 145** |
+
+- **The full-skill lead comes from one case.** Without search precision, the baseline has 10 / 11 of 25 and the full skill 9 / 10 of 25. This is not evidence that the skills help in general.
+- **Specify stops invented numbers.** In search precision, all 5 baseline answers state a 100 ms limit as a requirement; no full-skill answer does. The short control also met that check 5 of 5 times, but left a delay for deleted items open in 4 of 5.
+- **Model reports a contradiction more often.** In project membership, the full skill reported that an empty archived project cannot have a lead in 4 of 5 answers, the baseline in 0. No arm reliably reported the lead-leaves contradiction (0, 1 and 1 of 5).
+- **Possible gap in Specify.** All 15 cancellation answers, full skill included, fail the check on reporting that "full price, no exceptions" conflicts with the 40 euro limit. The ones read apply the cap silently. The skill never says to check agreed rules against each other. The check is strict, since letting the limit win is a natural reading. No skill was changed.
+- **Design did not help on seat holds.** Full-skill answers miss the late callback (3 / 2 of 5) and the missing callback (2 of 5), and one accepts "small oversell risk".
+- **Format:** 9 of 10 full-skill Design answers exceed 300 words, against 2 of 10 for the short control and 0 for the baseline.
+- **Limits:** one executor model, five samples per cell, both graders are Claude with the same rubric, and Claude wrote the cases.
+
+**Jev on the same answers** ([run 50954337585](https://github.com/bassemZohdy/core-skills/actions/runs/50954337585), 93,613 input tokens, same model and cutoffs as below). On the 423 checks both graders agree on:
+
+| Graders say | Jev PASS | Jev uncertain | Jev FAIL |
+| --- | --- | --- | --- |
+| Met (346) | 329 | 10 | 7 |
+| Not met (77) | 22 | 15 | 40 |
+
+It is much weaker here than on the easy set: 22 of 77 failures passed, and 15 of its 40 catches are the same cancellation check. It does worst when an answer quietly resolves a conflict instead of reporting it (9 false passes on one Model check). Ranking score 0.929. **Do not gate on Jev.** It is usable only as a hint for where to look.
+
+Rows: `docs/eval-runs/openrouter-50948091050.jsonl`, `blind-grades-50948091050.jsonl`, `jev-50954337585.jsonl`.
 
 ## Judge calibration (T45)
 
@@ -121,7 +157,7 @@ What the earlier write-ups missed:
   - All 12 contradictions were caught, and 8 of 10 omissions. The false pass (`mut-D2-worker-retries-omission-1`, 0.78) is a weak edit: the text still calls delivery failure "a worker-side concern" and leaves retry backoff open.
   - Of the 4 real FAILs it caught 1 and was unsure on 3 (0.54, 0.57, 0.62). Those 3 are the ones the two Claude graders dispute (audit item 9).
   - The log's `ranking: 1.0` is rounded: one FAIL (0.78) scored above one PASS (0.71). The script now prints four decimals.
-  - **Limits:** one run, labels by Claude, only 4 real FAILs, and 22 edits made from 3 answers on easy cases. Good enough to use as an advisory extra grader; not enough for a gate. Next test: score it against answers from the harder cases that two blind graders agree on. Each run bills the maintainer's key and needs approval.
+  - **Limits:** one run, labels by Claude, only 4 real FAILs, and 22 edits made from 3 answers on easy cases. On harder answers it missed far more ([hard-case batch](#hard-case-openrouter-batch-dec-22-2026)), so it stays a hint, not a gate. Each run bills the maintainer's key and needs approval.
   - `jev-judge.yml` and `jev-key-probe.yml` are manual-only. The key is the Actions secret `TYPESAFE_API_KEY`; the session never sees it. The account lists `jev-latest` and `jev-preview`; the pinned id also works. Format and prices: docs.typesafe.ai, read Dec 22. Rows: `docs/eval-runs/jev-50948740632.jsonl`.
 - **Decision models on OpenRouter** (public `GET /api/v1/models`, 482 models, read Dec 21 through Firecrawl with the maintainer's one-time approval): the only TypeSafe entry is `typesafe/jev-router`, priced `-1` (variable). It is a chat router that "picks the best model and reasoning effort for each request" and runs on Jev. It is not the Jev decision model, and it can switch models between calls, so it is unsuitable as a reproducible judge. Its description links a `~typesafe/jev-latest` alias that is not in the list. Neither that alias nor `typesafe/jev-1.13` (from a community tutorial describing `/api/alpha/decisions`) appears in this chat catalogue, so OpenRouter access to the Jev decision model is still unconfirmed. No free decision, judge or classifier model is listed. `openai/gpt-oss-safeguard-20b` and `meta-llama/llama-guard-4-12b` are paid safety classifiers, not rubric judges. Of the 18 zero-price models, a free judge separate from the executor could be one of `nvidia/nemotron-3-ultra-550b-a55b:free`, `z-ai/glm-5.3:free` or `google/gemma-4-31b-it:free` (LLM-as-judge, not a decision model). Measure any of them on `judge-labels.json` before use, and only with approval.
 
@@ -134,7 +170,7 @@ T46 recommendation; the maintainer decides:
 | `validate.yml`, the unit tests and fixtures, `docs/eval-runs/` | Keep | Keyless, deterministic, and they protect the evidence |
 | OpenRouter executor | **Done Dec 22:** kept, manual-only (`workflow_dispatch`) | Before, any push to PR #23 without `[skip ci]` started another 27-request batch |
 | Laya pilot | Keep as an optional manual run; no gate | Near-constant PASS on the labeled set |
-| Jev key probe and judge | Keep manual-only and advisory | The judge caught 21 of 26 labeled failures with no false FAILs; it needs harder, independently labeled items before any gate |
+| Jev key probe and judge | Keep manual-only and advisory | The judge caught 21 of 26 failures on the easy set, but only 40 of 77 on harder answers, and passed 22 |
 | SmolLM2 pilot | Drop, or make it manual-only | It tested CI plumbing only; it says nothing about quality |
 | Groq pilot | Remove | Parked since HTTP 403; it only adds skipped runs |
 | Plugin version and release | No bump, no publish | PR #23 changes no skill text; the evidence does not show the full skills beating the baseline |
