@@ -54,7 +54,7 @@ Behavior, 6 cases, 3 runs per arm: the skill loaded in 17 of 18 runs. The defaul
 
 | Runs in which Analyze loaded | Before | After |
 | --- | --- | --- |
-| Two new cause-from-numbers cases | 0 / 6 | 6 / 6 |
+| Two new cause-from-numbers cases | 0 / 6 | 8 / 8 |
 | `trigger-design-no-8` and `trigger-model-no-3` (Analyze is the right sibling) | 1 / 6 | 6 / 6 |
 | New plain calculation (should stay out) | 0 / 3 | 0 / 4 |
 | `trigger-analyze-yes-5` (how a B-tree index works) | 2 / 5 | 3 / 6 |
