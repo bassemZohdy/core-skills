@@ -134,7 +134,7 @@ Answers that met every check (grader A / grader B, of 5 unless noted):
 - **The full-skill lead comes from one case.** Without search precision, the baseline has 10 / 11 of 25 and the full skill 9 / 10 of 25. This is not evidence that the skills help in general.
 - **Specify stops invented numbers.** In search precision, all 5 baseline answers state a 100 ms limit as a requirement; no full-skill answer does. The short control also met that check 5 of 5 times, but left a delay for deleted items open in 4 of 5.
 - **Model reports a contradiction more often.** In project membership, the full skill reported that an empty archived project cannot have a lead in 4 of 5 answers, the baseline in 0. No arm reliably reported the lead-leaves contradiction (0, 1 and 1 of 5).
-- **Possible gap in Specify.** All 15 cancellation answers, full skill included, fail the check on reporting that "full price, no exceptions" conflicts with the 40 euro limit. The ones read apply the cap silently. The skill never says to check agreed rules against each other. The check is strict, since letting the limit win is a natural reading. No skill was changed.
+- **Possible gap in Specify.** All 15 cancellation answers, full skill included, fail the check on reporting that "full price, no exceptions" conflicts with the 40 euro limit. The ones read apply the cap silently. The skill never says to check agreed rules against each other. The check is strict, since letting the limit win is a natural reading. An edit was tried and removed (next section).
 - **Design did not help on seat holds.** Full-skill answers miss the late callback (3 / 2 of 5) and the missing callback (2 of 5), and one accepts "small oversell risk".
 - **Format:** 9 of 10 full-skill Design answers exceed 300 words, against 2 of 10 for the short control and 0 for the baseline.
 - **Limits:** one executor model, five samples per cell, both graders are Claude with the same rubric, and Claude wrote the cases.
@@ -149,6 +149,20 @@ Answers that met every check (grader A / grader B, of 5 unless noted):
 It is much weaker here than on the easy set: 22 of 77 failures passed, and 15 of its 40 catches are the same cancellation check. It does worst when an answer quietly resolves a conflict instead of reporting it (9 false passes on one Model check). Ranking score 0.929. **Do not gate on Jev.** It is usable only as a hint for where to look.
 
 Rows: `docs/eval-runs/openrouter-50948091050.jsonl`, `blind-grades-50948091050.jsonl`, `jev-50954337585.jsonl`.
+
+### Specify edit tried and removed (Dec 22, 2026)
+
+The cancellation result suggested one more sentence in step 4 of Specify: "Check agreed requirements against each other: if two cannot both hold in some case, name that case and report the conflict as an open decision instead of silently letting one win." [Run 50959682128](https://github.com/bassemZohdy/core-skills/actions/runs/50959682128) tested it on commit `3e749ce` with the two Specify cases: 30 zero-cost answers, all complete. Two blind graders scored them mixed with the ten earlier full-skill answers and agreed on 39 of 40.
+
+| Case | Baseline | Short control | Full skill before | Full skill with the sentence |
+| --- | --- | --- | --- | --- |
+| Cancellation notes | 0 of 5 | 0 of 5 | 0 of 5 | 1 of 5 |
+| Search precision | 0 of 5 | 1 / 2 of 5 | 5 of 5 | 5 of 5 |
+
+- **The sentence was removed.** One answer in five is not a reliable fix. The other four still write "min(full price, €40)" with no comment. One of them reports a different conflict, between free premium cancellation and the no-show charge, and misses this one.
+- **The search result repeated.** The baseline states invented limits as requirements in all 5 new answers. Over both runs, full-skill answers pass 10 of 10 (5 of them with the sentence) and the baseline 0 of 10. This is still one case and one model.
+- Before trying another wording, decide whether the check is fair (a limit that says "never more than" can be read as winning), and add a second conflict case, so that the skill is not tuned to one prompt.
+- Rows: `docs/eval-runs/openrouter-50959682128.jsonl` and `blind-grades-50959682128.jsonl` (`full-skill-before` marks the ten earlier answers).
 
 ## Judge calibration (T45)
 
