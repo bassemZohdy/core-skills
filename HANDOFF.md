@@ -191,6 +191,7 @@ Commit `5c57634` gave Specify its own step ("Compare the agreed rules in pairs a
 - **It was removed.** It finds real conflicts, but invents others: all five cancellation answers leave open whether premium customers pay for a no-show, although their exemption covers cancelling only. Two retention answers call the complaint rule and the 12-month rule a conflict, although the notes say "even after 12 months".
 - **Without the skill, conflicts are missed too:** the baseline and the short control name the real one in 1 of 40 answers.
 - **Idea for the next try, not tested:** keep the step, and add that it is not a conflict when one rule states its own exception ("even after", "only", "unless") or when the rules cover different events. The "before" run can be reused, so one more run is enough.
+- **Second try, pass mark set before the run:** the wording with that limit stays only if the ten full-skill conflict answers name the real conflict in at least 7, treat a settled rule as undecided in at most 1, and search stays at 5 of 5.
 - One model, five answers per cell, and graders from the same model family. The new output line can reveal the wording to a grader.
 - Rows: `openrouter-51058055397.jsonl`, `openrouter-51061725759.jsonl` and `blind-grades-51061725759.jsonl` in `docs/eval-runs/`.
 
