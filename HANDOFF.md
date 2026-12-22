@@ -175,6 +175,12 @@ The cancellation result suggested one more sentence in step 4 of Specify: "Check
   - `jev-judge.yml` and `jev-key-probe.yml` are manual-only. The key is the Actions secret `TYPESAFE_API_KEY`; the session never sees it. The account lists `jev-latest` and `jev-preview`; the pinned id also works. Format and prices: docs.typesafe.ai, read Dec 22. Rows: `docs/eval-runs/jev-50948740632.jsonl`.
 - **Decision models on OpenRouter** (public `GET /api/v1/models`, 482 models, read Dec 21 through Firecrawl with the maintainer's one-time approval): the only TypeSafe entry is `typesafe/jev-router`, priced `-1` (variable). It is a chat router that "picks the best model and reasoning effort for each request" and runs on Jev. It is not the Jev decision model, and it can switch models between calls, so it is unsuitable as a reproducible judge. Its description links a `~typesafe/jev-latest` alias that is not in the list. Neither that alias nor `typesafe/jev-1.13` (from a community tutorial describing `/api/alpha/decisions`) appears in this chat catalogue, so OpenRouter access to the Jev decision model is still unconfirmed. No free decision, judge or classifier model is listed. `openai/gpt-oss-safeguard-20b` and `meta-llama/llama-guard-4-12b` are paid safety classifiers, not rubric judges. Of the 18 zero-price models, a free judge separate from the executor could be one of `nvidia/nemotron-3-ultra-550b-a55b:free`, `z-ai/glm-5.3:free` or `google/gemma-4-31b-it:free` (LLM-as-judge, not a decision model). Measure any of them on `judge-labels.json` before use, and only with approval.
 
+### Labeling page for a second, human labeler (Dec 22, 2026; waiting for labels)
+
+`docs/labeling/label-20261222.html` asks 24 yes/no questions about hard-case answers, without showing the arm, the graders or Jev's verdict. It works offline and returns one line that starts with `LABELS-20261222:` (`Y`, `N` or `U` for not sure). `key-20261222.json` maps each number to its answer and sampling group; the labeler should not open it first.
+
+The sample is 6 checks on which the two Claude graders disagree, 8 on which Jev contradicts both graders, and 5 met and 5 unmet checks on which all three agree. It is weighted toward disputed checks, so report results per group and do not quote one overall accuracy.
+
 ## Open decisions (Dec 21, 2026)
 
 The maintainer asked for the cleanup on Dec 22, and the recommendations below were applied:
