@@ -1,0 +1,194 @@
+[
+ {
+  "n": 1,
+  "group": "jev_against_graders",
+  "id": "specify-search-precision",
+  "arm": "short-control",
+  "repeat": 1,
+  "check": 2
+ },
+ {
+  "n": 2,
+  "group": "jev_against_graders",
+  "id": "specify-search-precision",
+  "arm": "short-control",
+  "repeat": 4,
+  "check": 3
+ },
+ {
+  "n": 3,
+  "group": "jev_against_graders",
+  "id": "specify-search-precision",
+  "arm": "short-control",
+  "repeat": 3,
+  "check": 2
+ },
+ {
+  "n": 4,
+  "group": "all_agree_met",
+  "id": "specify-search-precision",
+  "arm": "full-skill",
+  "repeat": 2,
+  "check": 1
+ },
+ {
+  "n": 5,
+  "group": "all_agree_not_met",
+  "id": "specify-search-precision",
+  "arm": "baseline",
+  "repeat": 1,
+  "check": 3
+ },
+ {
+  "n": 6,
+  "group": "graders_split",
+  "id": "design-seat-holds",
+  "arm": "full-skill",
+  "repeat": 1,
+  "check": 2
+ },
+ {
+  "n": 7,
+  "group": "graders_split",
+  "id": "model-refund-request",
+  "arm": "short-control",
+  "repeat": 2,
+  "check": 2
+ },
+ {
+  "n": 8,
+  "group": "jev_against_graders",
+  "id": "model-refund-request",
+  "arm": "full-skill",
+  "repeat": 5,
+  "check": 2
+ },
+ {
+  "n": 9,
+  "group": "graders_split",
+  "id": "model-refund-request",
+  "arm": "short-control",
+  "repeat": 3,
+  "check": 2
+ },
+ {
+  "n": 10,
+  "group": "all_agree_met",
+  "id": "model-refund-request",
+  "arm": "full-skill",
+  "repeat": 1,
+  "check": 2
+ },
+ {
+  "n": 11,
+  "group": "all_agree_met",
+  "id": "model-refund-request",
+  "arm": "baseline",
+  "repeat": 5,
+  "check": 5
+ },
+ {
+  "n": 12,
+  "group": "jev_against_graders",
+  "id": "model-refund-request",
+  "arm": "full-skill",
+  "repeat": 5,
+  "check": 4
+ },
+ {
+  "n": 13,
+  "group": "all_agree_not_met",
+  "id": "model-project-membership",
+  "arm": "baseline",
+  "repeat": 5,
+  "check": 4
+ },
+ {
+  "n": 14,
+  "group": "all_agree_not_met",
+  "id": "model-project-membership",
+  "arm": "full-skill",
+  "repeat": 2,
+  "check": 2
+ },
+ {
+  "n": 15,
+  "group": "jev_against_graders",
+  "id": "model-project-membership",
+  "arm": "short-control",
+  "repeat": 2,
+  "check": 3
+ },
+ {
+  "n": 16,
+  "group": "jev_against_graders",
+  "id": "model-project-membership",
+  "arm": "short-control",
+  "repeat": 5,
+  "check": 3
+ },
+ {
+  "n": 17,
+  "group": "all_agree_met",
+  "id": "model-project-membership",
+  "arm": "full-skill",
+  "repeat": 4,
+  "check": 4
+ },
+ {
+  "n": 18,
+  "group": "graders_split",
+  "id": "model-project-membership",
+  "arm": "short-control",
+  "repeat": 3,
+  "check": 1
+ },
+ {
+  "n": 19,
+  "group": "graders_split",
+  "id": "model-project-membership",
+  "arm": "short-control",
+  "repeat": 5,
+  "check": 1
+ },
+ {
+  "n": 20,
+  "group": "jev_against_graders",
+  "id": "model-project-membership",
+  "arm": "full-skill",
+  "repeat": 3,
+  "check": 4
+ },
+ {
+  "n": 21,
+  "group": "all_agree_not_met",
+  "id": "specify-cancellation-notes",
+  "arm": "baseline",
+  "repeat": 4,
+  "check": 3
+ },
+ {
+  "n": 22,
+  "group": "all_agree_not_met",
+  "id": "specify-cancellation-notes",
+  "arm": "baseline",
+  "repeat": 2,
+  "check": 3
+ },
+ {
+  "n": 23,
+  "group": "all_agree_met",
+  "id": "design-offline-inspections",
+  "arm": "baseline",
+  "repeat": 3,
+  "check": 5
+ },
+ {
+  "n": 24,
+  "group": "graders_split",
+  "id": "design-offline-inspections",
+  "arm": "baseline",
+  "repeat": 3,
+  "check": 4
+ }
+]

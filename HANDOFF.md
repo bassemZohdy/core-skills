@@ -4,6 +4,7 @@ Updated 2026-12-22. The action list is in [TODO.md](TODO.md#p1--core-skills-beha
 
 ## Where to resume
 
+- **Priority (maintainer, Dec 22):** make progress and keep everything pushed; leave release work for last. The `v0.1.2` tag and GitHub release are therefore parked. Version `0.1.2` is already on `main`.
 - Repository: `bassemZohdy/core-skills`. [PR #22](https://github.com/bassemZohdy/core-skills/pull/22) merged the eleven skills and harness documentation on `main` (merge `cba683826e269454e520216c0ba4496298abeccf`). No marketplace release was made; plugin version remains `0.1.1`.
 - [PR #23](https://github.com/bassemZohdy/core-skills/pull/23), branch `test/keyless-skill-rubrics`, holds the pilots, fixtures, held-out cases and results. The maintainer asked for it to be merged into `main` on Dec 21, 2026, as one squash commit. No plugin version bump or marketplace release came with it; the version was still `0.1.1` then. Since Dec 22 the OpenRouter workflow is manual-only.
 - **Open work:** an independent second labeler for the judge set (T45). Native routing was measured on Dec 22 ([results](docs/EVALS.md#results-2026-11-11)): the three new skills loaded in 61 of 63 runs where they should, and in none of 57 where they should not. Analyze missed short cause-from-numbers questions (1 of 12 runs); its description was extended the same day and it then loaded in 14 of 14. Plugin version `0.1.2` (Dec 22) carries that wording and the three new skills to installed copies. Do not start a hosted or billed run without the maintainer's approval.
@@ -161,7 +162,7 @@ The cancellation result suggested one more sentence in step 4 of Specify: "Check
 
 - **The sentence was removed.** One answer in five is not a reliable fix. The other four still write "min(full price, €40)" with no comment. One of them reports a different conflict, between free premium cancellation and the no-show charge, and misses this one.
 - **The search result repeated.** The baseline states invented limits as requirements in all 5 new answers. Over both runs, full-skill answers pass 10 of 10 (5 of them with the sentence) and the baseline 0 of 10. This is still one case and one model.
-- Before trying another wording, decide whether the check is fair (a limit that says "never more than" can be read as winning), and add a second conflict case, so that the skill is not tuned to one prompt.
+- Before trying another wording, decide whether the check is fair (a limit that says "never more than" can be read as winning), and use more than one conflict case, so that the skill is not tuned to one prompt. A second case, `specify-message-retention`, was written on Dec 22: closing an account and an open complaint give opposite deletion rules, and neither claims priority, so the check is fairer than the cancellation one. No model has run it yet. `behavior-hard.json` now has seven cases (105 requests for a full batch).
 - Rows: `docs/eval-runs/openrouter-50959682128.jsonl` and `blind-grades-50959682128.jsonl` (`full-skill-before` marks the ten earlier answers).
 
 ## Judge calibration (T45)
@@ -174,6 +175,12 @@ The cancellation result suggested one more sentence in step 4 of Specify: "Check
   - **Limits:** one run, labels by Claude, only 4 real FAILs, and 22 edits made from 3 answers on easy cases. On harder answers it missed far more ([hard-case batch](#hard-case-openrouter-batch-dec-22-2026)), so it stays a hint, not a gate. Each run bills the maintainer's key and needs approval.
   - `jev-judge.yml` and `jev-key-probe.yml` are manual-only. The key is the Actions secret `TYPESAFE_API_KEY`; the session never sees it. The account lists `jev-latest` and `jev-preview`; the pinned id also works. Format and prices: docs.typesafe.ai, read Dec 22. Rows: `docs/eval-runs/jev-50948740632.jsonl`.
 - **Decision models on OpenRouter** (public `GET /api/v1/models`, 482 models, read Dec 21 through Firecrawl with the maintainer's one-time approval): the only TypeSafe entry is `typesafe/jev-router`, priced `-1` (variable). It is a chat router that "picks the best model and reasoning effort for each request" and runs on Jev. It is not the Jev decision model, and it can switch models between calls, so it is unsuitable as a reproducible judge. Its description links a `~typesafe/jev-latest` alias that is not in the list. Neither that alias nor `typesafe/jev-1.13` (from a community tutorial describing `/api/alpha/decisions`) appears in this chat catalogue, so OpenRouter access to the Jev decision model is still unconfirmed. No free decision, judge or classifier model is listed. `openai/gpt-oss-safeguard-20b` and `meta-llama/llama-guard-4-12b` are paid safety classifiers, not rubric judges. Of the 18 zero-price models, a free judge separate from the executor could be one of `nvidia/nemotron-3-ultra-550b-a55b:free`, `z-ai/glm-5.3:free` or `google/gemma-4-31b-it:free` (LLM-as-judge, not a decision model). Measure any of them on `judge-labels.json` before use, and only with approval.
+
+### Labeling page for a second, human labeler (Dec 22, 2026; waiting for labels)
+
+`docs/labeling/label-20261222.html` asks 24 yes/no questions about hard-case answers, without showing the arm, the graders or Jev's verdict. It works offline and returns one line that starts with `LABELS-20261222:` (`Y`, `N` or `U` for not sure). `key-20261222.json` maps each number to its answer and sampling group; the labeler should not open it first.
+
+The sample is 6 checks on which the two Claude graders disagree, 8 on which Jev contradicts both graders, and 5 met and 5 unmet checks on which all three agree. It is weighted toward disputed checks, so report results per group and do not quote one overall accuracy.
 
 ## Open decisions (Dec 21, 2026)
 
