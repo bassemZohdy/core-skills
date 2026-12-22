@@ -4,7 +4,7 @@ Two kinds of case live in `plugin/evals/`, run with `claude plugin eval` (Claude
 
 - **Behavior cases** (16, two per skill; for example `review-clean-diff-no-manufactured-findings`): a realistic prompt aimed at something a default model may get wrong, an LLM-judged `criteria` grader, and a `skill-fired` grader.
 - **Trigger cases** (80, `trigger-<skill>-yes-N` and `trigger-<skill>-no-N`; five of each per skill; queries 1-3 were used to tune descriptions, 4-5 are held out): a prompt that should (yes) or should not (no, a near miss that belongs to a sibling skill) load the named skill, graded only by whether the `Skill` tool was called for it.
-- **Held-out cases for Specify, Model and Design** (added 2026-12-21, tag `heldout`, not run yet): six behavior cases (`specify-trial-limits`, `specify-vague-fast-safe`, `model-loan-lifecycle`, `model-course-catalog`, `design-upload-scan`, `design-email-worker-ownership`) and 40 trigger cases, so these three skills now have eight should-fire and eight near-miss cases each, like the other eight. Each new should-fire and behavior case also has a `wrong-sibling-absent` grader (the closest sibling must not load). Each new near-miss has a `sibling-fired` grader naming the skill that should load instead, except `trigger-model-no-8`, a plain format conversion that no skill should handle. None of these prompts reuse a skill's own example. Run them with `--tag heldout`.
+- **Held-out cases for Specify, Model and Design** (added 2026-12-21, tag `heldout`, run 2026-12-22): six behavior cases (`specify-trial-limits`, `specify-vague-fast-safe`, `model-loan-lifecycle`, `model-course-catalog`, `design-upload-scan`, `design-email-worker-ownership`) and 40 trigger cases, so these three skills now have eight should-fire and eight near-miss cases each, like the other eight. Each new should-fire and behavior case also has a `wrong-sibling-absent` grader (the closest sibling must not load). Each new near-miss has a `sibling-fired` grader naming the skill that should load instead, except `trigger-model-no-8`, a plain format conversion that no skill should handle. None of these prompts reuse a skill's own example. Run them with `--tag heldout`.
 
 ## Running
 
@@ -37,6 +37,18 @@ Recorded to keep the claims below honest; the numbers are small and noisy.
 **Final size (same day).** 128 trigger cases, eight of each kind per skill. Third run over the first 80: near-misses 40/40, should-fire 39/40. The newest 48 (3 runs): near-misses 72/72, should-fire 62/72 before description changes. All near-miss cases pass. Should-fire cases still below a 0.5 rate: `trigger-evaluate-yes-7` and `trigger-validate-yes-3`.
 
 **Update 2026-11-19 (Claude Code 2.1.325).** The `evaluate` and `validate` descriptions were extended for those two cases. Re-run of only those cases, plugin only, 3 runs each, about $0.56: `trigger-evaluate-yes-7` 3/3, `trigger-validate-yes-3` 3/3. Regression over the 32 `evaluate` and `validate` trigger cases, plugin only, about $5.15: near-misses 47/47 runs (3 runs per case, except `trigger-evaluate-no-7` with 2 because a cost cap cut the batch), should-fire 16/16 (1 run per case, so a weak check). Not re-run: the 96 trigger cases of the other six skills, whose descriptions did not change. The earlier runs were on 2.1.322, so the host version changed along with the descriptions. `trigger-evaluate-yes-7` was a held-out query and is now tuned against.
+
+**Held-out Specify, Model and Design cases, 2026-12-22 (Claude Code 2.1.355, Claude Sonnet 5.6, the evaluator's default model; $8.37 in total).** Rows: `docs/eval-runs/plugin-eval-20261222.jsonl`.
+
+| Skill picking, plugin only, 3 runs per case | Specify | Model | Design | All |
+| --- | --- | --- | --- | --- |
+| Skill loads when it should | 21 / 21 | 19 / 21 | 21 / 21 | 61 / 63 |
+| Skill stays out of near-misses | 18 / 18 | 21 / 21 | 18 / 18 | 57 / 57 |
+| The right sibling loads on near-misses | 16 / 18 | 16 / 18 | 15 / 18 | 47 / 54 |
+
+No run loaded a wrong skill: in all nine misses Claude answered without any skill. They are `trigger-design-no-8` (0/3, expected Analyze), `trigger-model-no-3` (1/3, expected Analyze), `trigger-specify-no-5` (1/3, expected Define; one miss hit the two-turn limit while still searching), `trigger-model-yes-4` (2/3) and `trigger-model-yes-8` (2/3). Five of the nine are Analyze not loading for a short cause-from-numbers question. Other runs that hit the turn limit had already loaded a skill.
+
+Behavior, 6 cases, 3 runs per arm: the skill loaded in 17 of 18 runs. The default Haiku judge passed 18 of 18 answers with the plugin and 14 of 18 without. **Do not read that as a gain.** Claude read the four failed answers: `model-loan-lifecycle` run 2 meets every check, so the judge is wrong; both `model-course-catalog` answers mark the two open points as open, though their SQL picks a provisional default; `specify-trial-limits` run 1 recommends a retention period but leaves it undecided. The cases are too easy for this model to show a difference.
 
 ## Keyless behavior-rubric smoke checks
 

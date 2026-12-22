@@ -6,7 +6,7 @@ Updated 2026-12-22. The action list is in [TODO.md](TODO.md#p1--core-skills-beha
 
 - Repository: `bassemZohdy/core-skills`. [PR #22](https://github.com/bassemZohdy/core-skills/pull/22) merged the eleven skills and harness documentation on `main` (merge `cba683826e269454e520216c0ba4496298abeccf`). No marketplace release was made; plugin version remains `0.1.1`.
 - [PR #23](https://github.com/bassemZohdy/core-skills/pull/23), branch `test/keyless-skill-rubrics`, holds the pilots, fixtures, held-out cases and results. The maintainer asked for it to be merged into `main` on Dec 21, 2026, as one squash commit. No plugin version bump or marketplace release came with it; plugin version remains `0.1.1`. Since Dec 22 the OpenRouter workflow is manual-only.
-- **Open work:** native routing with `claude plugin eval --tag heldout` (T44, about $15–20 on the maintainer's credential) and an independent second labeler for the judge set (T45). Do not start a hosted or billed run without the maintainer's approval.
+- **Open work:** an independent second labeler for the judge set (T45). Native routing was measured on Dec 22 ([results](docs/EVALS.md#results-2026-11-11)): the three new skills loaded in 61 of 63 runs where they should, and in none of 57 where they should not. The weak spot is Analyze, which did not load in 5 of 6 short cause-from-numbers runs. Do not start a hosted or billed run without the maintainer's approval.
 - Keep three questions separate: **content execution** (generate an output), **grading** (check output against criteria), and **routing** (which skill the host loads). Explicitly including a skill in the input does not test native routing. CI green is not a quality verdict.
 
 ## Evidence already collected
@@ -61,7 +61,7 @@ The maintainer approved the run. Commit `08a3fad` was fast-forwarded onto `test/
 
 ## Held-out and routing cases (T44, written, not run)
 
-- `plugin/evals/`: six held-out behavior cases and 40 trigger cases for Specify, Model and Design, so each has 8 should-fire and 8 near-miss cases. New graders check the correct sibling too: `wrong-sibling-absent` on should-fire and behavior cases, `sibling-fired` on near-misses (see `docs/EVALS.md`). Run with `claude plugin eval ./plugin --trust-plugin --tag heldout -j 4 --max-cost-usd 20 --json out.json`. It bills the maintainer's Claude credential. Estimate from earlier per-run costs: about $15–20 for 120 trigger runs plus 36 behavior runs with and without the plugin. Not run.
+- `plugin/evals/`: six held-out behavior cases and 40 trigger cases for Specify, Model and Design, so each has 8 should-fire and 8 near-miss cases. New graders check the correct sibling too: `wrong-sibling-absent` on should-fire and behavior cases, `sibling-fired` on near-misses (see `docs/EVALS.md`). Run with `claude plugin eval ./plugin --trust-plugin --tag heldout -j 4 --max-cost-usd 20 --json out.json`. It bills the maintainer's Claude credential. Run Dec 22 for $8.37: 120 trigger runs with `--ablation none` and 36 behavior runs. `--case` takes one glob and no brace lists, so run the behavior cases one per command.
 - `tests/fixtures/behavior-heldout.json`: the held-out Specify, Model and Design prompts for the OpenRouter executor, with their rubrics. The script sends only `id`, `skill` and `prompt`, and accepts only the public fixture files. Neither the Model nor the Design prompt copies a skill example, unlike the original smoke cases. To run it, choose the file when starting the workflow by hand; each batch needs approval.
 - The new Model case `model-loan-lifecycle` states a final state outright ("A closed loan is final"). It checks whether the weakening seen in the Model full-skill answers repeats on a case the skill has not seen.
 
@@ -103,7 +103,7 @@ What the earlier write-ups missed:
 7. **Cost was not weighed.** The full skill used about 6.6–8.3× the baseline's prompt tokens (about 900 vs 110–165), 1.5–2× the completion tokens and 1.5–1.6× the time, for no reliable gain.
 8. **The short control is not length-matched,** so "more instructions" and "a longer prompt" cannot be told apart. Add a length-matched neutral-text arm if the question matters.
 9. **The labeled judge set inherits the first grader's contested labels.** Of its 4 real FAILs, 3 are ambiguous items above: the two "exactly one" reminders, which the blind grader passed, and Model full-skill repeat 3. Both graders clearly failed the fourth, Model full-skill repeat 2. Its 22 edits come from only 3 base answers, and Laya skipped the 12 longest (all full-skill Design). Laya's failure is large enough that this does not change the conclusion (no gate), but the set needs a second, independent labeler and more varied failures before it judges any other model.
-10. **Still never tested:** native routing for the new skills in a real host (`--tag heldout`), any second executor model, and the 46 new eval cases' grader syntax (no dry-run exists; same format as the existing cases).
+10. **Tested since (Dec 22):** native routing, the 46 cases' graders, and a second model (Claude Sonnet 5.6); see `docs/EVALS.md`.
 
 ### Fixes after the audit (Dec 22, 2026; no hosted run)
 
