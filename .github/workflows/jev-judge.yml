@@ -1,0 +1,33 @@
+name: Jev judge calibration
+# Manual only: TypeSafe bills per input token. Advisory; it gates nothing.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: jev-judge
+  cancel-in-progress: false
+jobs:
+  advisory:
+    if: github.repository == 'bassemZohdy/core-skills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Score the labeled set
+        env:
+          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+        run: |
+          set -o pipefail
+          python scripts/jev-judge.py | tee jev-judge.jsonl
+          {
+            echo '### Jev on the labeled judge set (advisory)'
+            echo '~~~json'
+            cat jev-judge.jsonl
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
