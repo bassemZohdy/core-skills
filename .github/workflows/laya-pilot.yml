@@ -1,12 +1,6 @@
 name: Laya judge pilot
+# Manual only: a near-constant PASS on the labeled set, so it gates nothing.
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/laya-pilot.yml'
-      - 'scripts/laya-pilot.py'
-      - 'scripts/fetch-laya-pilot.sh'
-      - 'tests/fixtures/laya-assertions.json'
-      - 'tests/fixtures/judge-labels.json'
   workflow_dispatch:
 permissions:
   contents: read
