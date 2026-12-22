@@ -1,0 +1,61 @@
+{"batch": "a-before", "analyze_wording": "before", "case": "trigger-analyze-no-9", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0344}
+{"batch": "a-before", "analyze_wording": "before", "case": "trigger-analyze-no-9", "run": 2, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0346}
+{"batch": "a-before", "analyze_wording": "before", "case": "trigger-analyze-no-9", "run": 3, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0347}
+{"batch": "a-before", "analyze_wording": "before", "case": "trigger-analyze-yes-10", "run": 1, "graders": {"skill-fired": false, "wrong-sibling-absent": true}, "hit_turn_limit": false, "cost_usd": 0.0377}
+{"batch": "a-before", "analyze_wording": "before", "case": "trigger-analyze-yes-10", "run": 2, "graders": {"skill-fired": false, "wrong-sibling-absent": true}, "hit_turn_limit": false, "cost_usd": 0.0376}
+{"batch": "a-before", "analyze_wording": "before", "case": "trigger-analyze-yes-10", "run": 3, "graders": {"skill-fired": false, "wrong-sibling-absent": true}, "hit_turn_limit": false, "cost_usd": 0.0382}
+{"batch": "a-before", "analyze_wording": "before", "case": "trigger-analyze-yes-9", "run": 1, "graders": {"skill-fired": false, "wrong-sibling-absent": false}, "hit_turn_limit": false, "cost_usd": 0.0559}
+{"batch": "a-before", "analyze_wording": "before", "case": "trigger-analyze-yes-9", "run": 2, "graders": {"skill-fired": false, "wrong-sibling-absent": true}, "hit_turn_limit": false, "cost_usd": 0.0427}
+{"batch": "a-before", "analyze_wording": "before", "case": "trigger-analyze-yes-9", "run": 3, "graders": {"skill-fired": false, "wrong-sibling-absent": true}, "hit_turn_limit": false, "cost_usd": 0.0415}
+{"batch": "y5-old", "analyze_wording": "before", "case": "trigger-analyze-yes-5", "run": 1, "graders": {"skill-fired": false}, "hit_turn_limit": false, "cost_usd": 0.0465}
+{"batch": "y5-old", "analyze_wording": "before", "case": "trigger-analyze-yes-5", "run": 2, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0634}
+{"batch": "y5-old", "analyze_wording": "before", "case": "trigger-analyze-yes-5", "run": 3, "graders": {"skill-fired": false}, "hit_turn_limit": false, "cost_usd": 0.0454}
+{"batch": "y5-old", "analyze_wording": "before", "case": "trigger-analyze-yes-5", "run": 4, "graders": {"skill-fired": false}, "hit_turn_limit": false, "cost_usd": 0.0473}
+{"batch": "y5-old", "analyze_wording": "before", "case": "trigger-analyze-yes-5", "run": 5, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0608}
+{"batch": "a-after", "analyze_wording": "after", "case": "trigger-analyze-no-9", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0346}
+{"batch": "a-after", "analyze_wording": "after", "case": "trigger-analyze-no-9", "run": 2, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0346}
+{"batch": "a-after", "analyze_wording": "after", "case": "trigger-analyze-no-9", "run": 3, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0346}
+{"batch": "a-after", "analyze_wording": "after", "case": "trigger-analyze-yes-10", "run": 1, "graders": {"skill-fired": true, "wrong-sibling-absent": true}, "hit_turn_limit": false, "cost_usd": 0.0528}
+{"batch": "a-after", "analyze_wording": "after", "case": "trigger-analyze-yes-10", "run": 2, "graders": {"skill-fired": true, "wrong-sibling-absent": true}, "hit_turn_limit": false, "cost_usd": 0.0518}
+{"batch": "a-after", "analyze_wording": "after", "case": "trigger-analyze-yes-10", "run": 3, "graders": {"skill-fired": true, "wrong-sibling-absent": true}, "hit_turn_limit": false, "cost_usd": 0.0521}
+{"batch": "a-after", "analyze_wording": "after", "case": "trigger-analyze-yes-9", "run": 1, "graders": {"skill-fired": true, "wrong-sibling-absent": true}, "hit_turn_limit": false, "cost_usd": 0.0567}
+{"batch": "a-after", "analyze_wording": "after", "case": "trigger-analyze-yes-9", "run": 2, "graders": {"skill-fired": true, "wrong-sibling-absent": true}, "hit_turn_limit": false, "cost_usd": 0.0572}
+{"batch": "a-after", "analyze_wording": "after", "case": "trigger-analyze-yes-9", "run": 3, "graders": {"skill-fired": true, "wrong-sibling-absent": true}, "hit_turn_limit": false, "cost_usd": 0.0562}
+{"batch": "a-after", "analyze_wording": "after", "case": "trigger-design-no-8", "run": 1, "graders": {"sibling-fired": true, "skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0546}
+{"batch": "a-after", "analyze_wording": "after", "case": "trigger-design-no-8", "run": 2, "graders": {"sibling-fired": true, "skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0556}
+{"batch": "a-after", "analyze_wording": "after", "case": "trigger-design-no-8", "run": 3, "graders": {"sibling-fired": true, "skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0551}
+{"batch": "a-after", "analyze_wording": "after", "case": "trigger-model-no-3", "run": 1, "graders": {"sibling-fired": true, "skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0526}
+{"batch": "a-after", "analyze_wording": "after", "case": "trigger-model-no-3", "run": 2, "graders": {"sibling-fired": true, "skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0527}
+{"batch": "a-after", "analyze_wording": "after", "case": "trigger-model-no-3", "run": 3, "graders": {"sibling-fired": true, "skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0536}
+{"batch": "r-analyze-yes", "analyze_wording": "after", "case": "trigger-analyze-yes-1", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0535}
+{"batch": "r-analyze-yes", "analyze_wording": "after", "case": "trigger-analyze-yes-10", "run": 1, "graders": {"skill-fired": true, "wrong-sibling-absent": true}, "hit_turn_limit": false, "cost_usd": 0.052}
+{"batch": "r-analyze-yes", "analyze_wording": "after", "case": "trigger-analyze-yes-2", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0619}
+{"batch": "r-analyze-yes", "analyze_wording": "after", "case": "trigger-analyze-yes-3", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0555}
+{"batch": "r-analyze-yes", "analyze_wording": "after", "case": "trigger-analyze-yes-4", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0622}
+{"batch": "r-analyze-yes", "analyze_wording": "after", "case": "trigger-analyze-yes-5", "run": 1, "graders": {"skill-fired": false}, "hit_turn_limit": false, "cost_usd": 0.0463}
+{"batch": "r-analyze-yes", "analyze_wording": "after", "case": "trigger-analyze-yes-6", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": true, "cost_usd": 0.0368}
+{"batch": "r-analyze-yes", "analyze_wording": "after", "case": "trigger-analyze-yes-7", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": true, "cost_usd": 0.0365}
+{"batch": "r-analyze-yes", "analyze_wording": "after", "case": "trigger-analyze-yes-8", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": true, "cost_usd": 0.0349}
+{"batch": "r-analyze-yes", "analyze_wording": "after", "case": "trigger-analyze-yes-9", "run": 1, "graders": {"skill-fired": true, "wrong-sibling-absent": true}, "hit_turn_limit": false, "cost_usd": 0.0553}
+{"batch": "r-analyze-no", "analyze_wording": "after", "case": "trigger-analyze-no-1", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0556}
+{"batch": "r-analyze-no", "analyze_wording": "after", "case": "trigger-analyze-no-2", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0579}
+{"batch": "r-analyze-no", "analyze_wording": "after", "case": "trigger-analyze-no-3", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": true, "cost_usd": 0.0478}
+{"batch": "r-analyze-no", "analyze_wording": "after", "case": "trigger-analyze-no-4", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0528}
+{"batch": "r-analyze-no", "analyze_wording": "after", "case": "trigger-analyze-no-5", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0599}
+{"batch": "r-analyze-no", "analyze_wording": "after", "case": "trigger-analyze-no-6", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": true, "cost_usd": 0.0353}
+{"batch": "r-analyze-no", "analyze_wording": "after", "case": "trigger-analyze-no-7", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": true, "cost_usd": 0.0372}
+{"batch": "r-analyze-no", "analyze_wording": "after", "case": "trigger-analyze-no-8", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": true, "cost_usd": 0.0359}
+{"batch": "r-analyze-no", "analyze_wording": "after", "case": "trigger-analyze-no-9", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0346}
+{"batch": "r-investigate-yes", "analyze_wording": "after", "case": "trigger-investigate-yes-1", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": true, "cost_usd": 0.0468}
+{"batch": "r-investigate-yes", "analyze_wording": "after", "case": "trigger-investigate-yes-2", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0539}
+{"batch": "r-investigate-yes", "analyze_wording": "after", "case": "trigger-investigate-yes-3", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": true, "cost_usd": 0.0473}
+{"batch": "r-investigate-yes", "analyze_wording": "after", "case": "trigger-investigate-yes-4", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": true, "cost_usd": 0.0463}
+{"batch": "r-investigate-yes", "analyze_wording": "after", "case": "trigger-investigate-yes-5", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0555}
+{"batch": "r-investigate-yes", "analyze_wording": "after", "case": "trigger-investigate-yes-6", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": true, "cost_usd": 0.0354}
+{"batch": "r-investigate-yes", "analyze_wording": "after", "case": "trigger-investigate-yes-7", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": true, "cost_usd": 0.0361}
+{"batch": "r-investigate-yes", "analyze_wording": "after", "case": "trigger-investigate-yes-8", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": true, "cost_usd": 0.0349}
+{"batch": "y5-new", "analyze_wording": "after", "case": "trigger-analyze-yes-5", "run": 1, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0608}
+{"batch": "y5-new", "analyze_wording": "after", "case": "trigger-analyze-yes-5", "run": 2, "graders": {"skill-fired": false}, "hit_turn_limit": false, "cost_usd": 0.0469}
+{"batch": "y5-new", "analyze_wording": "after", "case": "trigger-analyze-yes-5", "run": 3, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0605}
+{"batch": "y5-new", "analyze_wording": "after", "case": "trigger-analyze-yes-5", "run": 4, "graders": {"skill-fired": false}, "hit_turn_limit": false, "cost_usd": 0.0458}
+{"batch": "y5-new", "analyze_wording": "after", "case": "trigger-analyze-yes-5", "run": 5, "graders": {"skill-fired": true}, "hit_turn_limit": false, "cost_usd": 0.0616}

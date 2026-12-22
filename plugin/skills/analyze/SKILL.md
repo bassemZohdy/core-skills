@@ -1,6 +1,6 @@
 ---
 name: analyze
-description: Explain how a subject works or why something happens by breaking it into components, relationships, causes, and trade-offs, using evidence that is already available. Use this skill when the user asks to analyze, explain, interpret findings or data, understand trade-offs, or work out the likely causes of something they have evidence for. Not for gathering missing facts (investigate), picking between options (evaluate), finding defects (review), or checking pass or fail (validate).
+description: Explain how a subject works or why something happens by breaking it into components, relationships, causes, and trade-offs, using evidence that is already available. Use this skill when the user asks to analyze, explain, interpret findings or data, understand trade-offs, or work out the likely causes of something they have evidence for. Load it first when the user gives a few numbers, measurements, or events and asks why something changed or what most likely caused it, even when the evidence is short and the answer looks obvious. Not for a plain calculation, gathering missing facts (investigate), picking between options (evaluate), finding defects (review), or checking pass or fail (validate).
 license: Apache-2.0
 ---
 

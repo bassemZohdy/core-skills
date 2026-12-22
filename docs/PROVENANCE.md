@@ -17,7 +17,7 @@ The upstream repository has not been changed by this migration.
 
 | Skill | Upstream blob (`SKILL.md`) | Status here |
 | --- | --- | --- |
-| analyze | `905e6b63f8e6cb81ca855164ed92756feb9da41e` | Edited here (TODO T06/T07): description rewritten as a trigger; also T10/T22/T24/T28 (relationships, removed Specializations and disclaimers, untrusted-content wording); Model or Design boundary documented |
+| analyze | `905e6b63f8e6cb81ca855164ed92756feb9da41e` | Edited here (TODO T06/T07): description rewritten as a trigger; also T10/T22/T24/T28 (relationships, removed Specializations and disclaimers, untrusted-content wording); Model or Design boundary documented; description extended 2026-12-22 for short cause-from-numbers questions (1/12 runs before, 12/12 after) |
 | define | `de569d6b65bcc02bad917eb3b140f7642b69ba35` | Edited here (TODO T06/T07/T08): description rewritten as an on-demand trigger; also T10/T28 (relationships, untrusted-content wording); Specify boundary added; Model or Design boundary documented |
 | evaluate | `70b2912aac7c40366d23464308ad410f6a7ec426` | Edited here (TODO T01: removed upstream-only references; T06/T07: description); also T10/T24/T28 (relationships, removed disclaimers, untrusted-content wording); description extended 2026-11-19 for the `trigger-evaluate-yes-7` miss (re-run 3/3); Model or Design boundary documented |
 | investigate | `c0cfc157180736009a06ab10df1cd11417d08a2a` | Edited here (TODO T01: removed reference to a non-existent Interview skill; T06/T07: description); also T10/T24/T28 (relationships, removed disclaimers, untrusted-content wording); Specify boundary added |

@@ -50,6 +50,17 @@ No run loaded a wrong skill: in all nine misses Claude answered without any skil
 
 Behavior, 6 cases, 3 runs per arm: the skill loaded in 17 of 18 runs. The default Haiku judge passed 18 of 18 answers with the plugin and 14 of 18 without. **Do not read that as a gain.** Claude read the four failed answers: `model-loan-lifecycle` run 2 meets every check, so the judge is wrong; both `model-course-catalog` answers mark the two open points as open, though their SQL picks a provisional default; `specify-trial-limits` run 1 recommends a retention period but leaves it undecided. The cases are too easy for this model to show a difference.
 
+**Analyze description extended, 2026-12-22 (same host and model, $2.92).** The description now says to load Analyze first when the user gives a few numbers or events and asks why something changed. Three new cases were written before the edit (`trigger-analyze-yes-9`, `-yes-10`, and `-no-9`, a plain calculation). Rows: `docs/eval-runs/plugin-eval-analyze-20261222.jsonl`.
+
+| Runs in which Analyze loaded | Before | After |
+| --- | --- | --- |
+| Two new cause-from-numbers cases | 0 / 6 | 6 / 6 |
+| `trigger-design-no-8` and `trigger-model-no-3` (Analyze is the right sibling) | 1 / 6 | 6 / 6 |
+| New plain calculation (should stay out) | 0 / 3 | 0 / 4 |
+| `trigger-analyze-yes-5` (how a B-tree index works) | 2 / 5 | 3 / 6 |
+
+After the edit, one run each: the other seven older Analyze should-fire cases 7 of 7, its eight older near-misses 8 of 8, and Investigate's eight should-fire cases 8 of 8. One run per case is a weak check. Not re-run: the other nine skills' cases. `trigger-analyze-yes-5` was already unreliable on this model and is not fixed.
+
 ## Keyless behavior-rubric smoke checks
 
 The regular GitHub Actions unit-test step also checks three behavior rubrics for Specify, Model, and Design. Run `python -m unittest discover -s tests -p 'test_behavior_rubrics.py' -v` to check them alone. It verifies that the grader accepts known-good structured results and rejects deliberately flawed results (such as an invented state transition or a missing acceptance case). This does not call an LLM, evaluate prose, or test skill selection. When comparing a real model with and without a skill, use identical prompts and output constraints, keep the expected answers out of the model context, and score both arms with the same criteria.
