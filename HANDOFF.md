@@ -227,7 +227,7 @@ One run sends the current skill (`full-skill`) and the second wording (`candidat
 
 If it passes, the maintainer decides whether it goes into the skill. If it misses, it is dropped, and this idea is closed.
 
-**Result: passed.** [Run 51237846817](https://github.com/bassemZohdy/core-skills/actions/runs/51237846817) on `99ac767`: 40 zero-cost answers, none cut off (one, with the current skill, lacks the closing END line). Two blind graders agreed on every check. The wording is **not in the skill yet**; the maintainer has been asked.
+**Result: passed.** [Run 51237846817](https://github.com/bassemZohdy/core-skills/actions/runs/51237846817) on `99ac767`: 40 zero-cost answers, none cut off (one, with the current skill, lacks the closing END line). Two blind graders agreed on every check. The maintainer approved it on Dec 23, and it is in the skill, without a version bump: installed copies get it with the next release.
 
 | Of 20 answers each | Current skill | Second wording | Mark |
 | --- | --- | --- | --- |
@@ -240,7 +240,7 @@ If it passes, the maintainer decides whether it goes into the skill. If it misse
 - **What this does not clear up:** on the older cases the same wording left a settled rule open in 5 of 10 answers, four times over the premium no-show. The new look-alike pairs may be easier: no answer with either wording fell for one.
 - The answers cost more: 1,358 completion tokens on average against 1,092, and 3 of 20 pass the 300-word limit (0 of 20 before).
 - One model, and cases by the author of the wording. No Claude model has run these cases.
-- **If it goes in:** apply `tests/fixtures/candidate-specify.json` to the skill, then delete that file (it no longer fits the changed text), run the directory build, and update the `specify` row in `docs/PROVENANCE.md` and the changelog. The description does not change, so skill picking is not affected.
+- `tests/fixtures/candidate-specify.json`, which built the `candidate` arm, was deleted when its text went into the skill. For the next trial wording, add a new file of that name with `{"replace": [[old, new], ...]}`.
 - Rows: `openrouter-51237846817.jsonl` and `blind-grades-51237846817.jsonl` in `docs/eval-runs/`.
 
 ### Labeling page for a second, human labeler (Dec 22, 2026; waiting for labels)
