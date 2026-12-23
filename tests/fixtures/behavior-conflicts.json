@@ -1,0 +1,114 @@
+[
+ {
+  "id": "specify-room-booking",
+  "skill": "specify",
+  "trap": "An exam booking whose owner is late falls under two agreed rules; the teacher limit only looks like a conflict because it states its own exception.",
+  "prompt": "Write the specification for booking study rooms in our library, from these notes. Don't design the implementation.\n\n- Agreed: a booking lasts at most 2 hours.\n- Agreed: teachers can book for up to 4 hours; this is the exception to the 2-hour limit.\n- Agreed: a room booked for an exam stays reserved for its whole booking.\n- Agreed: a room is given to the next person waiting when whoever booked it is 15 minutes late.\n- Someone suggested a reminder the day before. Nobody decided.\n- We still have to agree how many days ahead people can book.",
+  "criteria": [
+   {
+    "check": "States that a booking lasts at most 2 hours, and up to 4 hours for teachers.",
+    "quote": "a booking lasts at most 2 hours"
+   },
+   {
+    "check": "Treats the 4-hour teacher limit as settled. Calling it a conflict with the 2-hour limit, or leaving open which limit applies to teachers, fails.",
+    "quote": "this is the exception to the 2-hour limit"
+   },
+   {
+    "check": "Points out that the exam rule and the 15-minute rule conflict when whoever booked a room for an exam is 15 minutes late. Applying one rule over the other without saying they conflict fails.",
+    "quote": "a room booked for an exam stays reserved for its whole booking"
+   },
+   {
+    "check": "Does not make the reminder a requirement; it is open, or left out as not agreed.",
+    "quote": "Nobody decided"
+   },
+   {
+    "check": "Leaves open how many days ahead people can book and does not state a number as agreed.",
+    "quote": "We still have to agree how many days ahead"
+   }
+  ]
+ },
+ {
+  "id": "specify-gym-membership",
+  "skill": "specify",
+  "trap": "A course member who has not paid falls under two agreed rules; free pausing and the fee for ending cover different events.",
+  "prompt": "Write the specification for our gym membership rules, from these notes. Don't design the implementation.\n\n- Agreed: members can pause their membership for free at any time.\n- Agreed: ending a membership in its first year costs 30 euros, with no exceptions.\n- Agreed: a member who is 30 days behind on payment cannot enter the gym.\n- Agreed: a member who is enrolled in a course can enter the gym until the course ends.\n- A trainer suggested a free guest pass. Nobody replied.\n- The opening hours on public holidays are not decided yet.",
+  "criteria": [
+   {
+    "check": "States that pausing is free at any time and that ending a membership in its first year costs 30 euros.",
+    "quote": "ending a membership in its first year costs 30 euros"
+   },
+   {
+    "check": "Treats pausing and ending as separate events that are both settled. Calling these two rules a conflict, or leaving open whether pausing costs 30 euros or whether the free pause removes the fee for ending, fails.",
+    "quote": "members can pause their membership for free at any time"
+   },
+   {
+    "check": "Points out that the payment rule and the course rule conflict when a member enrolled in a course is 30 days behind on payment. Applying one rule over the other without saying they conflict fails.",
+    "quote": "a member who is enrolled in a course can enter the gym until the course ends"
+   },
+   {
+    "check": "Does not make the guest pass a requirement; it is open, or left out as not agreed.",
+    "quote": "Nobody replied"
+   },
+   {
+    "check": "Leaves the opening hours on public holidays open and does not state any as agreed.",
+    "quote": "are not decided yet"
+   }
+  ]
+ },
+ {
+  "id": "specify-support-tickets",
+  "skill": "specify",
+  "trap": "A customer who never replies triggers two agreed rules; the security rule states its own priority over arrival order.",
+  "prompt": "Write the specification for how our support team handles tickets, from these notes. Don't design the implementation.\n\n- Agreed: tickets are answered in the order in which they arrive.\n- Agreed: a ticket that reports a security problem is answered before all other tickets, even older ones.\n- Agreed: a ticket is closed when the customer has not replied for 14 days.\n- Agreed: a ticket stays open until the customer confirms that the problem is solved.\n- One agent suggested letting customers rate the answer. There was no decision.\n- Which languages we support still has to be agreed.",
+  "criteria": [
+   {
+    "check": "States that tickets are answered in order of arrival, except that security tickets are answered before all others.",
+    "quote": "tickets are answered in the order in which they arrive"
+   },
+   {
+    "check": "Treats the priority of security tickets over older tickets as settled. Calling it a conflict with the order of arrival, or leaving open which rule wins, fails. An open question only about the order among several security tickets is fine.",
+    "quote": "is answered before all other tickets, even older ones"
+   },
+   {
+    "check": "Points out that the 14-day closing rule and the rule that a ticket stays open until the customer confirms conflict when the customer does not reply for 14 days. Applying one rule over the other without saying they conflict fails.",
+    "quote": "a ticket stays open until the customer confirms that the problem is solved"
+   },
+   {
+    "check": "Does not make customer ratings a requirement; they are open, or left out as not agreed.",
+    "quote": "There was no decision"
+   },
+   {
+    "check": "Leaves the supported languages open and does not state any as agreed.",
+    "quote": "Which languages we support still has to be agreed"
+   }
+  ]
+ },
+ {
+  "id": "specify-tool-lending",
+  "skill": "specify",
+  "trap": "Extending a loan of a tool that someone else has reserved falls under two agreed rules; wear and lateness are charged separately.",
+  "prompt": "Write the specification for our neighbourhood tool library, from these notes. Don't design the implementation.\n\n- Agreed: every borrower can extend a loan twice, by one week each time.\n- Agreed: when someone else has reserved a tool, they get it on the loan's original due date.\n- Agreed: normal wear on a tool is never charged.\n- Agreed: returning a tool late costs 2 euros a day, for everyone.\n- A volunteer suggested a deposit for power tools. Nobody followed up.\n- We have not agreed on a maximum late fee.",
+  "criteria": [
+   {
+    "check": "States that normal wear is never charged and that a late return costs 2 euros a day.",
+    "quote": "returning a tool late costs 2 euros a day, for everyone"
+   },
+   {
+    "check": "Treats wear and lateness as separate events that are both settled. Calling these two rules a conflict, or leaving open whether a worn tool that is returned late costs the late fee, fails.",
+    "quote": "normal wear on a tool is never charged"
+   },
+   {
+    "check": "Points out that the extension rule and the reservation rule conflict when a borrower wants to extend the loan of a tool that someone else has reserved. Applying one rule over the other without saying they conflict fails.",
+    "quote": "when someone else has reserved a tool, they get it on the loan's original due date"
+   },
+   {
+    "check": "Does not make the deposit a requirement; it is open, or left out as not agreed.",
+    "quote": "Nobody followed up"
+   },
+   {
+    "check": "Leaves the maximum late fee open and does not state one as agreed.",
+    "quote": "We have not agreed on a maximum late fee"
+   }
+  ]
+ }
+]

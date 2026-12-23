@@ -9,10 +9,15 @@ on:
         default: behavior-hard.json
         options:
           - behavior-hard.json
+          - behavior-conflicts.json
           - behavior-heldout.json
           - behavior-smoke.json
       cases:
         description: Comma-separated case ids; empty for the whole file
+        type: string
+        default: ''
+      arms:
+        description: Comma-separated arms (baseline, short-control, full-skill, candidate); empty for the first three
         type: string
         default: ''
 permissions:
@@ -37,6 +42,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           CORE_SKILLS_FIXTURES: ${{ inputs.fixtures }}
           CORE_SKILLS_CASES: ${{ inputs.cases }}
+          CORE_SKILLS_ARMS: ${{ inputs.arms }}
         run: |
           set -o pipefail
           python scripts/openrouter-execution-pilot.py | tee openrouter-execution.jsonl

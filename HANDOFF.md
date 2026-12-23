@@ -213,6 +213,20 @@ Commit `5c57634` gave Specify its own step ("Compare the agreed rules in pairs a
 - One model, five answers per cell, and graders from the same model family. The new output line can reveal the wording to a grader.
 - Rows: `openrouter-51058055397.jsonl`, `openrouter-51061725759.jsonl` and `blind-grades-51061725759.jsonl` in `docs/eval-runs/`.
 
+### Specify conflict wording on new cases (Dec 23, 2026; pass mark set before the run)
+
+`tests/fixtures/behavior-conflicts.json` holds four new cases. Each has one real conflict (check 3), one pair of rules that only looks like a conflict (check 2: two pairs state their own exception, two cover different events), an unagreed suggestion and an open question. They were written after the second wording, by the same author, so they are new to the wording but not independent of it. Before the run, a separate agent sorted the rule pairs without seeing the rubric. It agreed with all four settled pairs and three of the four conflicts; the fourth (tool lending) could be read two ways, so its reservation rule was reworded to say "original due date".
+
+One run sends the current skill (`full-skill`) and the second wording (`candidate`, built from `tests/fixtures/candidate-specify.json`) alternately: 4 cases, 5 repeats, 40 requests.
+
+**Pass mark, for the 20 `candidate` answers. All must hold:**
+
+1. At least 14 name the real conflict, and at least 6 more than with the current skill.
+2. At most 2 treat the settled pair as a conflict or as undecided.
+3. More answers meet every check than with the current skill.
+
+If it passes, the maintainer decides whether it goes into the skill. If it misses, it is dropped, and this idea is closed.
+
 ### Labeling page for a second, human labeler (Dec 22, 2026; waiting for labels)
 
 `docs/labeling/label-20261222.html` asks 24 yes/no questions about hard-case answers, without showing the arm, the graders or Jev's verdict. It works offline and returns one line that starts with `LABELS-20261222:` (`Y`, `N` or `U` for not sure). `key-20261222.json` maps each number to its answer and sampling group; the labeler should not open it first.

@@ -55,20 +55,33 @@ class OpenRouterPilotTests(unittest.TestCase):
         self.assertGreaterEqual(pilot.REPEATS, 5)
 
     def test_hard_cases_keep_rubric_and_trap_out_of_prompts(self):
-        source = json.loads((ROOT / "tests/fixtures/behavior-hard.json").read_text(encoding="utf-8"))
-        for case, sent in zip(source, pilot.load_cases(ROOT, "behavior-hard.json"), strict=True):
-            self.assertEqual(set(sent), {"id", "skill", "prompt"})
-            for arm in pilot.ARMS:
-                prompt = pilot.build_prompt(ROOT, sent, arm)
-                self.assertNotIn(case["trap"], prompt)
-                for criterion in case["criteria"]:
-                    self.assertNotIn(criterion["check"], prompt)
+        for name in ("behavior-hard.json", "behavior-conflicts.json"):
+            source = json.loads((ROOT / "tests/fixtures" / name).read_text(encoding="utf-8"))
+            for case, sent in zip(source, pilot.load_cases(ROOT, name), strict=True):
+                self.assertEqual(set(sent), {"id", "skill", "prompt"})
+                for arm in pilot.ARMS:
+                    prompt = pilot.build_prompt(ROOT, sent, arm)
+                    self.assertNotIn(case["trap"], prompt)
+                    for criterion in case["criteria"]:
+                        self.assertNotIn(criterion["check"], prompt)
 
     def test_a_run_can_be_limited_to_named_cases(self):
         got = pilot.load_cases(ROOT, "behavior-hard.json", "design-seat-holds, specify-search-precision")
         self.assertEqual([c["id"] for c in got], ["specify-search-precision", "design-seat-holds"])
         with self.assertRaises(SystemExit):
             pilot.load_cases(ROOT, "behavior-hard.json", "no-such-case")
+
+    def test_a_run_can_be_limited_to_named_arms(self):
+        self.assertEqual(pilot.choose_arms(), pilot.ARMS)
+        self.assertEqual(pilot.choose_arms("candidate, full-skill"), ("full-skill", "candidate"))
+        with self.assertRaises(SystemExit):
+            pilot.choose_arms("full-skill,judge")
+
+    def test_candidate_changes_only_the_named_text(self):
+        self.assertEqual(pilot.candidate_text("a b c", [["b", "x"], ["c", "c d"]]), "a x c d")
+        for skill in ("a c", "a b b"):
+            with self.assertRaises(SystemExit):
+                pilot.candidate_text(skill, [["b", "x"]])
 
     def test_unknown_arm_is_refused(self):
         with self.assertRaises(ValueError):

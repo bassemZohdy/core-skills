@@ -9,6 +9,7 @@ SPEC = importlib.util.spec_from_file_location("eval_report", ROOT / "scripts" / 
 report = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(report)
 HARD = report.read_json(ROOT / "tests/fixtures/behavior-hard.json")
+CONFLICTS = report.read_json(ROOT / "tests/fixtures/behavior-conflicts.json")
 HELDOUT = report.read_json(ROOT / "tests/fixtures/behavior-heldout.json")
 
 
@@ -20,7 +21,8 @@ def row(arm="baseline", repeat=1, text="Answer\nEND", finished="stop"):
 class RubricTests(unittest.TestCase):
     def test_every_check_quotes_the_prompt_that_asks_for_it(self):
         self.assertEqual(sorted(c["skill"] for c in HARD), ["design"] * 2 + ["model"] * 2 + ["specify"] * 3)
-        for case in HARD:
+        self.assertEqual({len(c["criteria"]) for c in CONFLICTS}, {5})
+        for case in HARD + CONFLICTS:
             for criterion in case["criteria"]:
                 with self.subTest(case=case["id"], check=criterion["check"]):
                     self.assertGreaterEqual(len(criterion["quote"].split()), 2)

@@ -1,0 +1,21 @@
+{
+ "note": "Second conflict wording of Dec 22, 2026 (HANDOFF.md), as replacements applied to the current skill text.",
+ "replace": [
+  [
+   "3. **Define acceptance.**",
+   "3. **Check the rules against each other.** Compare the agreed rules in pairs and look for a case in which both apply but demand different results. For example, “orders ship the same day” and “orders over 500 wait for approval” collide on a large order. If the source does not say which rule wins, do not pick one or blend them silently: name both rules and the case, and leave the choice to whoever owns the rules. It is not a conflict when one rule already says what happens in that case (“orders over 500 wait for approval, even urgent ones” settles urgent orders), or when the rules cover different events (free returns say nothing about exchanges). Specify those as settled and do not list them as open.\n4. **Define acceptance.**"
+  ],
+  [
+   "4. **Resolve or expose gaps.**",
+   "5. **Resolve or expose gaps.**"
+  ],
+  [
+   "5. **Check the handoff.**",
+   "6. **Check the handoff.**"
+  ],
+  [
+   "acceptance criteria, and assumptions or open decisions. Preserve",
+   "acceptance criteria, conflicts between agreed rules (say “none found” if the check found none), and assumptions or open decisions. Preserve"
+  ]
+ ]
+}
