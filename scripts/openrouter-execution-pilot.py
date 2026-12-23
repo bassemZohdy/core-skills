@@ -10,6 +10,9 @@ from urllib.request import Request, urlopen
 MODEL = "nvidia/nemotron-3.5-super-vl:free"
 KNOWN_MODELS = {MODEL, "nvidia/nemotron-3.5-super-vl-20261015:free"}
 ARMS = ("baseline", "short-control", "full-skill")
+# A trial wording, sent only when named: the current skill with the replacements
+# in tests/fixtures/candidate-<skill>.json applied.
+CANDIDATE = "candidate"
 # One completion budget for every arm. On this route it also covers the hidden
 # reasoning: in run 50812362219 a 72-word answer used 522 tokens, and all nine
 # full-skill answers stopped at the old 850-token cap.
@@ -19,7 +22,8 @@ REQUEST_TIMEOUT = 180
 # samples. Runs up to 50826378009 used temperature 0 and three repeats.
 TEMPERATURE = 0.7
 REPEATS = 5
-FIXTURES = ("behavior-smoke.json", "behavior-heldout.json", "behavior-hard.json")
+FIXTURES = ("behavior-smoke.json", "behavior-heldout.json", "behavior-hard.json",
+            "behavior-conflicts.json")
 END_MARKER = "END"
 BASE = "Carry out the user request accurately and concisely."
 # Format only, identical in every arm; it must not hint at any expected answer.
@@ -33,12 +37,32 @@ CONTROL = {
 }
 
 
+def candidate_text(skill, replacements):
+    """The skill with a trial wording; stops if the skill has changed underneath it."""
+    for old, new in replacements:
+        if skill.count(old) != 1:
+            raise SystemExit(f"candidate wording does not fit the current skill: {old[:40]!r}")
+        skill = skill.replace(old, new)
+    return skill
+
+
+def choose_arms(only=""):
+    wanted = [part.strip() for part in only.split(",") if part.strip()]
+    if set(wanted) - {*ARMS, CANDIDATE}:
+        raise SystemExit(f"unknown arm in {only!r}")
+    return tuple(arm for arm in (*ARMS, CANDIDATE) if arm in wanted) or ARMS
+
+
 def build_prompt(root, case, arm):
     parts = [BASE]
     if arm == "short-control":
         parts.append(CONTROL[case["skill"]])
-    elif arm == "full-skill":
-        parts.append((root / "plugin/skills" / case["skill"] / "SKILL.md").read_text())
+    elif arm in ("full-skill", CANDIDATE):
+        skill = (root / "plugin/skills" / case["skill"] / "SKILL.md").read_text(encoding="utf-8")
+        if arm == CANDIDATE:
+            trial = json.loads((root / f"tests/fixtures/candidate-{case['skill']}.json").read_text(encoding="utf-8"))
+            skill = candidate_text(skill, trial["replace"])
+        parts.append(skill)
     elif arm != "baseline":
         raise ValueError(f"unknown arm {arm}")
     parts += ["## Answer format\n" + CONTRACT, "## Task\n" + case["prompt"]]
@@ -115,14 +139,17 @@ def main():
     root = Path(__file__).resolve().parents[1]
     cases = load_cases(root, os.environ.get("CORE_SKILLS_FIXTURES", "behavior-smoke.json"),
                        os.environ.get("CORE_SKILLS_CASES", ""))
+    arms = choose_arms(os.environ.get("CORE_SKILLS_ARMS", ""))
+    # Build every prompt first, so that a bad wording stops the run before any request.
+    prompts = {(c["id"], arm): build_prompt(root, c, arm) for c in cases for arm in arms}
     requests = 0
     for repeat in range(REPEATS):
         for c in cases:
-            for arm in ARMS:
+            for arm in arms:
                 if requests:
                     time.sleep(4)
                 requests += 1
-                result, latency = completion(key, build_prompt(root, c, arm), 42+repeat)
+                result, latency = completion(key, prompts[c["id"], arm], 42+repeat)
                 choice = result["choices"][0]
                 text = choice["message"]["content"]
                 print(json.dumps(dict(id=c["id"], arm=arm, repeat=repeat+1, model=result["model"],

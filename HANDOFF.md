@@ -213,6 +213,36 @@ Commit `5c57634` gave Specify its own step ("Compare the agreed rules in pairs a
 - One model, five answers per cell, and graders from the same model family. The new output line can reveal the wording to a grader.
 - Rows: `openrouter-51058055397.jsonl`, `openrouter-51061725759.jsonl` and `blind-grades-51061725759.jsonl` in `docs/eval-runs/`.
 
+### Specify conflict wording on new cases (Dec 23, 2026; pass mark set before the run)
+
+`tests/fixtures/behavior-conflicts.json` holds four new cases. Each has one real conflict (check 3), one pair of rules that only looks like a conflict (check 2: two pairs state their own exception, two cover different events), an unagreed suggestion and an open question. They were written after the second wording, by the same author, so they are new to the wording but not independent of it. Before the run, a separate agent sorted the rule pairs without seeing the rubric. It agreed with all four settled pairs and three of the four conflicts; the fourth (tool lending) could be read two ways, so its reservation rule was reworded to say "original due date".
+
+One run sends the current skill (`full-skill`) and the second wording (`candidate`, built from `tests/fixtures/candidate-specify.json`) alternately: 4 cases, 5 repeats, 40 requests.
+
+**Pass mark, for the 20 `candidate` answers. All must hold:**
+
+1. At least 14 name the real conflict, and at least 6 more than with the current skill.
+2. At most 2 treat the settled pair as a conflict or as undecided.
+3. More answers meet every check than with the current skill.
+
+If it passes, the maintainer decides whether it goes into the skill. If it misses, it is dropped, and this idea is closed.
+
+**Result: passed.** [Run 51237846817](https://github.com/bassemZohdy/core-skills/actions/runs/51237846817) on `99ac767`: 40 zero-cost answers, none cut off (one, with the current skill, lacks the closing END line). Two blind graders agreed on every check. The maintainer approved it on Dec 23, and it is in the skill, without a version bump: installed copies get it with the next release.
+
+| Of 20 answers each | Current skill | Second wording | Mark |
+| --- | --- | --- | --- |
+| Name the real conflict | 3 | 18 | at least 14, and 6 more than current |
+| Treat the settled pair as undecided | 0 | 0 | at most 2 |
+| Meet every check | 3 | 18 | more than current |
+
+- By case, current against second wording: room booking 1 and 5 of 5, gym 2 and 5, support tickets 0 and 3, tool lending 0 and 5.
+- Both misses are support tickets: one calls the 14-day rule "settled", one does not mention the clash.
+- **What this does not clear up:** on the older cases the same wording left a settled rule open in 5 of 10 answers, four times over the premium no-show. The new look-alike pairs may be easier: no answer with either wording fell for one.
+- The answers cost more: 1,358 completion tokens on average against 1,092, and 3 of 20 pass the 300-word limit (0 of 20 before).
+- One model, and cases by the author of the wording. No Claude model has run these cases.
+- `tests/fixtures/candidate-specify.json`, which built the `candidate` arm, was deleted when its text went into the skill. For the next trial wording, add a new file of that name with `{"replace": [[old, new], ...]}`.
+- Rows: `openrouter-51237846817.jsonl` and `blind-grades-51237846817.jsonl` in `docs/eval-runs/`.
+
 ### Labeling page for a second, human labeler (Dec 22, 2026; waiting for labels)
 
 `docs/labeling/label-20261222.html` asks 24 yes/no questions about hard-case answers, without showing the arm, the graders or Jev's verdict. It works offline and returns one line that starts with `LABELS-20261222:` (`Y`, `N` or `U` for not sure). `key-20261222.json` maps each number to its answer and sampling group; the labeler should not open it first.
