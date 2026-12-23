@@ -227,6 +227,22 @@ One run sends the current skill (`full-skill`) and the second wording (`candidat
 
 If it passes, the maintainer decides whether it goes into the skill. If it misses, it is dropped, and this idea is closed.
 
+**Result: passed.** [Run 51237846817](https://github.com/bassemZohdy/core-skills/actions/runs/51237846817) on `99ac767`: 40 zero-cost answers, none cut off (one, with the current skill, lacks the closing END line). Two blind graders agreed on every check. The wording is **not in the skill yet**; the maintainer has been asked.
+
+| Of 20 answers each | Current skill | Second wording | Mark |
+| --- | --- | --- | --- |
+| Name the real conflict | 3 | 18 | at least 14, and 6 more than current |
+| Treat the settled pair as undecided | 0 | 0 | at most 2 |
+| Meet every check | 3 | 18 | more than current |
+
+- By case, current against second wording: room booking 1 and 5 of 5, gym 2 and 5, support tickets 0 and 3, tool lending 0 and 5.
+- Both misses are support tickets: one calls the 14-day rule "settled", one does not mention the clash.
+- **What this does not clear up:** on the older cases the same wording left a settled rule open in 5 of 10 answers, four times over the premium no-show. The new look-alike pairs may be easier: no answer with either wording fell for one.
+- The answers cost more: 1,358 completion tokens on average against 1,092, and 3 of 20 pass the 300-word limit (0 of 20 before).
+- One model, and cases by the author of the wording. No Claude model has run these cases.
+- **If it goes in:** apply `tests/fixtures/candidate-specify.json` to the skill, then delete that file (it no longer fits the changed text), run the directory build, and update the `specify` row in `docs/PROVENANCE.md` and the changelog. The description does not change, so skill picking is not affected.
+- Rows: `openrouter-51237846817.jsonl` and `blind-grades-51237846817.jsonl` in `docs/eval-runs/`.
+
 ### Labeling page for a second, human labeler (Dec 22, 2026; waiting for labels)
 
 `docs/labeling/label-20261222.html` asks 24 yes/no questions about hard-case answers, without showing the arm, the graders or Jev's verdict. It works offline and returns one line that starts with `LABELS-20261222:` (`Y`, `N` or `U` for not sure). `key-20261222.json` maps each number to its answer and sampling group; the labeler should not open it first.
