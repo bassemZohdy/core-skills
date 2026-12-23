@@ -78,5 +78,68 @@ class ReportTests(unittest.TestCase):
                 report.checks_passed(key, [dict(item="a", **bad)])
 
 
+class JudgeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.votes = report.saved_checks()
+        cls.run_id, rows = report.LABEL_SOURCES["20261222"]
+        cls.verdicts = report.judge_verdicts(report.RUNS / rows)
+        cls.key = report.read_json(report.LABELING / "key-20261222.json")
+
+    def label(self, line):
+        date, labels = report.parse_labels(line)
+        groups, against = report.label_report(self.key, labels, self.votes, self.verdicts, self.run_id)
+        return {g["group"]: g for g in groups}, against
+
+    def test_saved_grades_give_the_documented_totals(self):
+        total = report.agreed_report(self.votes)[-1]
+        self.assertEqual((total["not_met"], total["met"], total["split"]), (230, 1156, 8))
+        met, not_met = report.judge_report(self.votes, self.verdicts, self.run_id)
+        self.assertEqual((met["PASS"], met["UNCERTAIN"], met["FAIL"]), (329, 10, 7))
+        self.assertEqual((not_met["PASS"], not_met["UNCERTAIN"], not_met["FAIL"]), (22, 15, 40))
+        with self.assertRaises(SystemExit):
+            report.judge_report(self.votes, self.verdicts, "1")
+
+    def test_page_shows_the_saved_answers_in_the_order_of_the_key(self):
+        page = (report.LABELING / "label-20261222.html").read_text(encoding="utf-8")
+        items, _ = json.JSONDecoder().raw_decode(page.split("const items=", 1)[1])
+        rows = {(r["id"], r["arm"], r["repeat"]): r
+                for r in report.read_rows(report.RUNS / f"openrouter-{self.run_id}.jsonl")}
+        cases = {c["id"]: c for c in HARD}
+        for n, (entry, item) in enumerate(zip(self.key, items, strict=True), 1):
+            with self.subTest(question=n):
+                place = entry["id"], entry["arm"], entry["repeat"]
+                case = cases[entry["id"]]
+                self.assertEqual(entry["n"], n)
+                self.assertEqual(item, dict(task=case["prompt"], answer=report.body(rows[place]["text"])[0],
+                                            check=case["criteria"][entry["check"] - 1]["check"]))
+                a, b = self.votes[(self.run_id, *place, entry["check"])][:2]
+                judged = self.verdicts[(*place, entry["check"])]
+                self.assertEqual(entry["group"], "graders_split" if a != b else
+                                 "jev_against_graders" if judged == ("FAIL" if a else "PASS") else
+                                 "all_agree_met" if a else "all_agree_not_met")
+
+    def test_a_person_who_sides_with_the_judge(self):
+        letter = {"PASS": "Y", "FAIL": "N", "UNCERTAIN": "U"}
+        said = [letter[self.verdicts[e["id"], e["arm"], e["repeat"], e["check"]]] for e in self.key]
+        groups, against = self.label("LABELS-20261222: " + " ".join(f"{n}{v}" for n, v in enumerate(said, 1)))
+        disputed = groups["jev_against_graders"]
+        self.assertEqual((disputed["judge"], disputed["grader_a"], disputed["grader_b"]), (8, 0, 0))
+        self.assertEqual(against, [e["n"] for e in self.key if e["group"] == "jev_against_graders"])
+        for name in ("all_agree_met", "all_agree_not_met"):
+            self.assertEqual((groups[name]["judge"], groups[name]["grader_a"], groups[name]["grader_b"]), (5, 5, 5))
+
+    def test_skipped_and_unsure_questions_are_not_counted_as_answers(self):
+        groups, _ = self.label(" LABELS-20261222: 1U\n2Y ")
+        self.assertEqual((groups["jev_against_graders"]["answered"], groups["jev_against_graders"]["unsure"]), (1, 1))
+        self.assertEqual(sum(g["answered"] for g in groups.values()), 1)
+
+    def test_broken_label_lines_are_refused(self):
+        for line in ("", "LABELS-20261222:", "LABELS-20261222: 1X", "LABELS-20261222: 1Y 1N",
+                     "LABELS-20261222: 25Y", "LABELS-20200101: 1Y", "1Y 2N"):
+            with self.subTest(line=line), self.assertRaises(SystemExit):
+                self.label(line)
+
+
 if __name__ == "__main__":
     unittest.main()
