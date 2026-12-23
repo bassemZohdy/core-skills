@@ -9,8 +9,8 @@ Open work first, then a one-line record of what is done. The full task notes, wi
 - [ ] **T45** Calibrate any semantic judge before gating.
   - Done: a labeled set of 112 items, and both judges measured on it ([results](docs/EVALS.md#judges)). Neither may gate anything.
   - Done Dec 23: the saved runs hold 230 real failures that both graders agree on (4 before), and `scripts/eval-report.py labels` turns a person's answers into the per-group comparison.
+  - Done Dec 23: Jev measured on all 230. It passes 9 of 179 Specify failures but 17 of 36 Model failures, so it stays advisory.
   - Open, needs a person: the labels are Claude's alone. Someone else has to label `docs/labeling/label-20261222.html` (24 yes/no questions) and paste its `LABELS-20261222:` line to Claude.
-  - Open, needs approval: Jev has seen 77 of the 230 failures. The other 153 are in five saved runs, about 211,000 input tokens, estimated at one US cent.
   - Done when: the second labels are compared with the first, reported per sampling group, and the judge results are restated against them.
 
 ## Later, not scheduled

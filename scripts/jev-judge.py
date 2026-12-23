@@ -156,7 +156,7 @@ def main():
     if not name:
         for group, t in summarize(rows).items():
             print(json.dumps(dict(summary=group, **t)), flush=True)
-    print(json.dumps(dict(summary="run", items=len(rows), input_tokens=tokens, ranking=None if name else ranking(rows),
+    print(json.dumps(dict(summary="run", answers=name or None, items=len(rows), input_tokens=tokens, ranking=None if name else ranking(rows),
                           pass_at=PASS_AT, fail_at=FAIL_AT)), flush=True)
 
 

@@ -1,4 +1,5 @@
 """Offline checks for the case rubrics and the grading helpers."""
+from collections import Counter
 import importlib.util
 import json
 from pathlib import Path
@@ -99,6 +100,16 @@ class JudgeTests(unittest.TestCase):
         self.assertEqual((not_met["PASS"], not_met["UNCERTAIN"], not_met["FAIL"]), (22, 15, 40))
         with self.assertRaises(SystemExit):
             report.judge_report(self.votes, self.verdicts, "1")
+
+    def test_all_judge_runs_give_the_documented_totals(self):
+        total = {"met": Counter(), "not met": Counter()}
+        for judged, run in (("50954337585", "50948091050"), ("51331009021", "51237846817"),
+                            ("51331095244", "50959682128"), ("51331182188", "51058055397"),
+                            ("51331273271", "51061725759"), ("51331344459", "51069048491")):
+            for line in report.judge_report(self.votes, report.judge_verdicts(report.RUNS / f"jev-{judged}.jsonl"), run):
+                total[line["graders"]].update({k: v for k, v in line.items() if k.isupper()})
+        self.assertEqual(total, {"met": dict(PASS=1132, UNCERTAIN=11, FAIL=13),
+                                 "not met": dict(PASS=29, UNCERTAIN=19, FAIL=182)})
 
     def test_page_shows_the_saved_answers_in_the_order_of_the_key(self):
         page = (report.LABELING / "label-20261222.html").read_text(encoding="utf-8")
