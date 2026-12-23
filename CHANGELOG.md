@@ -5,7 +5,7 @@ All notable changes to this repository. The first tag is `v0.1.0`; `v0.1.1` is t
 ## Unreleased
 
 ### Changed
-- Specify checks the agreed rules against each other and names any two that conflict, instead of silently letting one win (18 of 20 answers on four new cases, 3 of 20 before; see `HANDOFF.md`).
+- Specify checks the agreed rules against each other and names any two that conflict, instead of silently letting one win (18 of 20 answers on four new cases, 3 of 20 before; see `docs/EVALS.md`).
 
 ## 0.1.2 - 2026-12-22
 

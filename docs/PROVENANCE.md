@@ -42,4 +42,4 @@ From this point the skills in this repository may diverge from upstream. Update 
 
 ## Review status
 
-Editorial and structural review was done upstream. Cross-agent behavioral evaluation has not been done; see `TODO.md` (T11–T14) and `docs/RELEASE-CHECKLIST.md`.
+Editorial and structural review was done upstream. Behavior and skill picking were tested here on Claude Code and on one free model (`docs/EVALS.md`). On other hosts only a Codex install and one invocation were tried (`docs/SMOKE-TEST.md`). Task numbers such as T06 refer to `TODO.md`.

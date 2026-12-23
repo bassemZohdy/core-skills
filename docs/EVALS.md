@@ -1,10 +1,15 @@
 # Evals
 
-Two kinds of case live in `plugin/evals/`, run with `claude plugin eval` (Claude Code 2.1.322).
+How the skills are tested and what came out. Raw rows are in `docs/eval-runs/`.
 
-- **Behavior cases** (16, two per skill; for example `review-clean-diff-no-manufactured-findings`): a realistic prompt aimed at something a default model may get wrong, an LLM-judged `criteria` grader, and a `skill-fired` grader.
-- **Trigger cases** (80, `trigger-<skill>-yes-N` and `trigger-<skill>-no-N`; five of each per skill; queries 1-3 were used to tune descriptions, 4-5 are held out): a prompt that should (yes) or should not (no, a near miss that belongs to a sibling skill) load the named skill, graded only by whether the `Skill` tool was called for it.
-- **Held-out cases for Specify, Model and Design** (added 2026-12-21, tag `heldout`, run 2026-12-22): six behavior cases (`specify-trial-limits`, `specify-vague-fast-safe`, `model-loan-lifecycle`, `model-course-catalog`, `design-upload-scan`, `design-email-worker-ownership`) and 40 trigger cases, so these three skills now have eight should-fire and eight near-miss cases each, like the other eight. Each new should-fire and behavior case also has a `wrong-sibling-absent` grader (the closest sibling must not load). Each new near-miss has a `sibling-fired` grader naming the skill that should load instead, except `trigger-model-no-8`, a plain format conversion that no skill should handle. None of these prompts reuse a skill's own example. Run them with `--tag heldout`.
+| Question | Tool | Cases |
+| --- | --- | --- |
+| Does the host load the right skill? | `claude plugin eval` | 179 trigger cases in `plugin/evals/` |
+| Does the skill improve the answer? | `claude plugin eval`; the free executor | 22 behavior cases in `plugin/evals/`; 17 cases in `tests/fixtures/behavior-*.json` with several checks each |
+| Can a small model do the grading? | Laya and Jev pilots | 112 labeled answers in `tests/fixtures/judge-labels.json` |
+
+- **Behavior cases** (two per skill): a realistic prompt aimed at something a default model may get wrong, an LLM-judged `criteria` grader, and a `skill-fired` grader.
+- **Trigger cases** (`trigger-<skill>-yes-N` and `trigger-<skill>-no-N`, eight of each per skill; Analyze has ten and nine): a prompt that should, or should not, load the named skill. A `no` case is a near miss that belongs to a sibling. For the first eight skills, queries 1-3 were used to tune the descriptions. Cases with the tag `heldout` also check the sibling: `wrong-sibling-absent` on should-fire and behavior cases, `sibling-fired` on near-misses.
 
 ## Running
 
@@ -12,11 +17,11 @@ Two kinds of case live in `plugin/evals/`, run with `claude plugin eval` (Claude
 claude plugin eval ./plugin --trust-plugin -j 4 --max-cost-usd 9 --case '<glob>' --json out.json
 ```
 
-Add `--ablation none` for a plugin-only run (skill-fired graders then count toward the score). Without it each case also runs a no-plugin baseline. Cases default to 3 runs (the trigger cases set 2). Output goes to `plugin/evals/results/` (ignored by git). On Windows, `--keep-temp` leaves scratch directories in `%TEMP%` that you must delete yourself.
+Add `--ablation none` for a plugin-only run (skill-fired graders then count toward the score). Without it each case also runs a no-plugin baseline. `--case` takes one simple glob, without brace lists. Cases default to 3 runs (some trigger cases set 2). Output goes to `plugin/evals/results/` (ignored by git). On Windows, `--keep-temp` leaves scratch directories in `%TEMP%` that you must delete yourself.
 
-## Results (2026-11-11)
+## Results on Claude Code
 
-Recorded to keep the claims below honest; the numbers are small and noisy.
+The numbers are small and noisy. The first runs are from 2026-11-11 on Claude Code 2.1.322.
 
 **Behavior cases, with and without the plugin, 3 runs each, 16 cases, $7.01.** Criteria passed in 44 of 48 runs with the plugin and 38 of 48 without; mean delta +0.125.
 
@@ -61,18 +66,60 @@ Behavior, 6 cases, 3 runs per arm: the skill loaded in 17 of 18 runs. The defaul
 
 After the edit, one run each: the other seven older Analyze should-fire cases 7 of 7, its eight older near-misses 8 of 8, and Investigate's eight should-fire cases 8 of 8. One run per case is a weak check. Not re-run: the other nine skills' cases. `trigger-analyze-yes-5` was already unreliable on this model and is not fixed.
 
-## Keyless behavior-rubric smoke checks
+## Results on the free executor
 
-The regular GitHub Actions unit-test step also checks three behavior rubrics for Specify, Model, and Design. Run `python -m unittest discover -s tests -p 'test_behavior_rubrics.py' -v` to check them alone. It verifies that the grader accepts known-good structured results and rejects deliberately flawed results (such as an invented state transition or a missing acceptance case). This does not call an LLM, evaluate prose, or test skill selection. When comparing a real model with and without a skill, use identical prompts and output constraints, keep the expected answers out of the model context, and score both arms with the same criteria.
+One free model (`nvidia/nemotron-3.5-super-vl:free`) answers the same prompt in several arms: **baseline** (no skill), **short control** (two or three sentences of advice) and **full skill**. The skill is put in the prompt, so this says nothing about skill picking. Since Dec 22 every arm gets five answers at temperature 0.7, and two Claude graders score them blind to the arm.
 
-## Grading executor runs
+| Run (2026) | Cases | Answers that met every check: baseline / short / full |
+| --- | --- | --- |
+| 50812362219, Dec 21 | 3 smoke | Not usable: 15 of 27 answers were cut off at 850 tokens |
+| 50816314241, Dec 21 | 3 smoke | 9 / 9 / 7 of 9 |
+| 50826378009, Dec 21 | 3 held-out | 5 / 6 / 6 of 9 |
+| 50948091050, Dec 22 | 6 hard | 10-11 of 30 / 5 of 29 / 14-15 of 30 (two graders) |
 
-`scripts/eval-report.py` works offline on saved rows: `format` for answer format and cost, `blind` to prepare shuffled items without their arm, and `score` for content totals and agreement between two graders. Report format and content separately, and use the `distinct` count as the sample size. In `tests/fixtures/behavior-hard.json`, every rubric check quotes the part of the prompt that asks for it; keep that rule for new cases.
+The two Dec 21 rows show the blind grades. A first grader who knew the arms gave 9 / 7 / 6 and 8 / 6 / 6.
 
-## Advisory Laya decision-model pilot
+- **No general gain is shown.** On the easy cases the arms are within grader disagreement. The lead on the hard cases comes from one case, `specify-search-precision`.
+- **Specify stops invented numbers.** On that case the full skill passed 5 of 5 in every run (25 of 25, trial wordings included); the baseline passed none.
+- **Model reports a contradiction more often:** 4 of 5 answers against 0 of 5 on one check of `model-project-membership`.
+- **The full skill costs more:** about 7 times the prompt tokens and 1.5 to 2 times the completion tokens on the Dec 21 runs.
+- **Five answers per case is noisy.** The short control passed the search case 4, 4 and 0 times out of 5 in three runs, with the same prompt.
 
-The separate Laya judge pilot workflow compares five synthetic candidate outputs against a single semantic assertion. It uses a pinned community INT4 ONNX export on CPU with no API credentials. Downloads are verified and cached. Verdicts and timings are recorded even when the judge disagrees with the known labels; the experiment is not a merge gate. The two answer orders must agree and both scores must clear the provisional threshold, otherwise the result is UNCERTAIN. This probes the judge, not fresh skill execution or skill selection.
+### Specify and conflicting rules
 
-**Labeled-set calibration, 2026-12-21 ([run 50824657689](https://github.com/bassemZohdy/core-skills/actions/runs/50824657689), rows in `docs/eval-runs/laya-50824657689.jsonl`).** The pilot also scores `tests/fixtures/judge-labels.json`: 112 yes/no items over ten requirements. 90 are real answers from OpenRouter run 50816314241 labeled by Claude in this session (4 FAIL), and 22 are deliberate edits that omit (10) or contradict (12) one requirement. Of 26 expected FAIL items, Laya returned FAIL on 2, UNCERTAIN on 5, and PASS on 19 (all 12 contradictions; 7 of 10 omissions). Of 86 expected PASS items: 71 PASS, 3 UNCERTAIN, 0 FAIL, and 12 skipped because the full-skill Design answers exceed its 512-token input. It says PASS to almost everything, so it must not gate merges or skill changes.
+Without help, answers apply one of two conflicting rules and say nothing. Three wordings were tried on Specify, Dec 22 and 23.
 
-Run locally with the same pinned dependencies listed in the workflow: `bash scripts/fetch-laya-pilot.sh /tmp/laya-pilot` then `python scripts/laya-pilot.py /tmp/laya-pilot`. First inference and later timings are reported separately from model startup.
+| Wording | Run | Names the real conflict | Leaves a settled rule open |
+| --- | --- | --- | --- |
+| None, older cases | 51058055397 | 1 of 10 | 0 of 10 |
+| One sentence in an existing step | 50959682128 | 1 of 5 | not measured |
+| Its own step | 51061725759 | 8 of 10 | 7 of 10 |
+| Its own step, with a limit on what counts | 51069048491 | 10 of 10 | 5 of 10 |
+| None, four new cases | 51237846817 | 3 of 20 | 0 of 20 |
+| Its own step, with the limit, four new cases | 51237846817 | **18 of 20** | **0 of 20** |
+
+- The last wording missed its pass mark on the older cases (at most 1 settled rule left open) and passed it on the new ones (at least 14 conflicts named and 6 more than before, at most 2 settled rules left open). The maintainer approved it on Dec 23.
+- Four of its five false alarms on the older cases are one question: does a premium customer pay for a no-show?
+- Its answers use about a quarter more tokens, and 3 of 20 pass the 300-word limit.
+- One model. Claude wrote the wording, the cases and the grades. Not tested on Claude as the executor.
+
+## Judges
+
+Both were measured on the same 112 labeled answers: 86 that meet the requirement and 26 that do not (4 real failures, 10 omissions and 12 contradictions made by editing good answers). **Neither may gate a merge or a skill change.**
+
+| Judge | Of 26 failures: caught / unsure / passed | Of 86 good answers: passed / unsure / failed / skipped |
+| --- | --- | --- |
+| Laya INT4, on CPU ([run 50824657689](https://github.com/bassemZohdy/core-skills/actions/runs/50824657689)) | 2 / 5 / 19 | 71 / 3 / 0 / 12 |
+| Jev `jev-1.16.0` ([run 50948740632](https://github.com/bassemZohdy/core-skills/actions/runs/50948740632)) | 21 / 4 / 1 | 86 / 0 / 0 / 0 |
+
+- **Laya** says PASS to almost everything.
+- **Jev** is much weaker on hard answers ([run 50954337585](https://github.com/bassemZohdy/core-skills/actions/runs/50954337585)): of 77 failures that both graders agree on, it caught 40, was unsure on 15 and passed 22. It does worst when an answer quietly resolves a conflict. Use it only as a hint for where to look.
+- **The labels are Claude's alone.** `docs/labeling/label-20261222.html` asks a person 24 yes/no questions; `key-20261222.json` maps the numbers back and should not be opened first. The sample is weighted toward disputed checks (6 where the Claude graders disagree, 8 where Jev contradicts both, 5 met and 5 unmet where all agree), so report it per group, not as one accuracy.
+- Run Laya locally with the versions pinned in its workflow: `bash scripts/fetch-laya-pilot.sh /tmp/laya-pilot`, then `python scripts/laya-pilot.py /tmp/laya-pilot`.
+- Removed on Dec 22, kept in Git history at `13f9576`: the Groq pilot (HTTP 403 on every call) and the SmolLM2 pilot (too small to judge quality).
+
+## Checks without a model
+
+`python -m unittest discover -s tests` also checks the graders and fixtures. `test_behavior_rubrics.py` confirms that the smoke grader accepts good structured results and rejects flawed ones, such as an invented state transition. `test_eval_report.py` confirms that every check quotes the prompt that asks for it; keep that rule for new cases. None of this calls a model or tests skill picking.
+
+`scripts/eval-report.py` works offline on saved rows: `format` for answer format and cost, `blind` to shuffle the answers and hide their arm, `score` for totals and the agreement of two graders. Report format and content separately, and use the `distinct` count as the sample size.
