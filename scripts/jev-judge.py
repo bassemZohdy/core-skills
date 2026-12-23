@@ -2,8 +2,8 @@
 
 Billed per input token, so it runs only by hand. It sends only the public synthetic
 text in tests/fixtures and docs/eval-runs. Set CORE_SKILLS_ROWS to a file name in
-docs/eval-runs to score those answers against the numbered checks in
-behavior-hard.json; leave it empty for the labeled set. API format: https://docs.typesafe.ai/api/system-one
+docs/eval-runs to score those answers against their numbered checks in
+tests/fixtures; leave it empty for the labeled set. API format: https://docs.typesafe.ai/api/system-one
 """
 from collections import defaultdict
 import json
@@ -16,7 +16,8 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 LABELS = ROOT / "tests" / "fixtures" / "judge-labels.json"
-HARD = ROOT / "tests" / "fixtures" / "behavior-hard.json"
+# The fixtures whose cases have numbered checks.
+CHECKED = [ROOT / "tests" / "fixtures" / f"behavior-{name}.json" for name in ("hard", "conflicts")]
 RUNS = ROOT / "docs" / "eval-runs"
 URL = "https://api.typesafe.ai/v1/systemone"
 # Pinned: an alias such as jev-latest can move to another version between runs.
@@ -40,6 +41,10 @@ def requests_for(items):
         questions = {f"q{n}": dict(type="noul", instructions=i["assertion"], criteria=CRITERIA)
                      for n, i in enumerate(group, 1)}
         yield group, dict(model=MODEL, state=dict(candidate_output=output), questions=questions)
+
+
+def checked_cases():
+    return [case for path in CHECKED for case in json.loads(path.read_text(encoding="utf-8"))]
 
 
 def answer_requests(rows, cases):
@@ -132,7 +137,7 @@ def main():
         if path.parent != RUNS or path.suffix != ".jsonl" or not path.is_file():
             raise SystemExit("CORE_SKILLS_ROWS must name a .jsonl file in docs/eval-runs")
         saved = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-        batches = answer_requests(saved, json.loads(HARD.read_text(encoding="utf-8")))
+        batches = answer_requests(saved, checked_cases())
     else:
         batches = requests_for(json.loads(LABELS.read_text(encoding="utf-8")))
     rows, tokens = [], 0

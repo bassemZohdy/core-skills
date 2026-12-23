@@ -33,7 +33,7 @@ class JevJudgeTests(unittest.TestCase):
         self.assertEqual(sorted(asked), sorted(i["id"] for i in ITEMS))
 
     def test_saved_answers_are_asked_per_check_without_their_arm(self):
-        cases = json.loads(jev.HARD.read_text(encoding="utf-8"))
+        cases = jev.checked_cases()
         rows = [dict(id=c["id"], arm=arm, repeat=1, finished=done, text="An answer.")
                 for c in cases for arm, done in (("full-skill", "stop"), ("short-control", "length"))]
         got = list(jev.answer_requests(rows, cases))
@@ -44,6 +44,14 @@ class JevJudgeTests(unittest.TestCase):
             self.assertEqual(len(jev.read_answers(group, answer(group))), len(group))
             for secret in ("full-skill", case["id"], case["trap"]):
                 self.assertNotIn(secret, json.dumps(body, ensure_ascii=False))
+
+    def test_every_graded_run_after_the_easy_ones_can_be_judged(self):
+        cases = jev.checked_cases()
+        for path in sorted(jev.RUNS.glob("blind-grades-*.jsonl")):
+            saved = jev.RUNS / path.name.replace("blind-grades", "openrouter")
+            rows = [json.loads(line) for line in saved.read_text(encoding="utf-8").splitlines()]
+            with self.subTest(run=saved.name):
+                self.assertEqual(len(list(jev.answer_requests(rows, cases))), sum(r["finished"] == "stop" for r in rows))
 
     def test_verdict_thresholds(self):
         self.assertEqual([jev.verdict(p) for p in (0.65, 0.64, 0.36, 0.35)],

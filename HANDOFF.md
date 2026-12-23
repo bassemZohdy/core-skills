@@ -6,7 +6,7 @@ Updated 2026-12-23. Open work is in [TODO.md](TODO.md), results are in [docs/EVA
 
 - Eleven skills, plugin `reasoning-skills`, version `0.1.2`, everything on `main`.
 - Unreleased: Specify names agreed rules that conflict. It needs the next version number to reach installed copies.
-- One open task, T45: a person other than Claude labels 24 answers.
+- One open task, T45: a person other than Claude labels 24 answers. Then run `python scripts/eval-report.py labels "LABELS-20261222: ..."` and restate the judge results in `docs/EVALS.md`.
 - The maintainer's priority (Dec 22): make progress, keep everything pushed, leave release work for last.
 
 ## Rules
