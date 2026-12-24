@@ -20,13 +20,12 @@ Open work first, then a one-line record of what is done. The full task notes, wi
 - **Model:** naming given rules that clash. Two wordings were dropped (T47, T48). A third try needs more cases like the refund one, where "any time" meets "final" and the text does not say which wins.
 - **Analyze:** `trigger-analyze-yes-5` ("how does a B-tree index work") loads the skill in only about half the runs.
 - **Store listings:** no answer is recorded from Cursor or Antigravity to the submissions of Nov 22.
-- **`ai-skills`:** a pull request that removes its eight old copies and points to this repository (D1) is open since Dec 24. After it is merged, update the sentence in `docs/PROVENANCE.md` that says the upstream repository has not been changed.
 
 ## Decisions
 
 | # | Decision |
 | --- | --- |
-| D1 | `core-skills` is the canonical home of these skills (Nov 11, 2026). |
+| D1 | `core-skills` is the canonical home of these skills (Nov 11, 2026). The old copies in `ai-skills` were removed on Dec 24, 2026. |
 | D2 | Superseded: the Claude manifest had no `version` until Dec 5, 2026. It is now pinned and equal to the Codex and Antigravity versions. |
 | D3 | `define` is an on-demand skill with a real trigger, not an always-on guard. |
 | D4 | Keep the generic skill names; the plugin namespace separates them. Collisions are described in `docs/INSTALL.md`. |
