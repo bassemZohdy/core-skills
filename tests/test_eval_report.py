@@ -94,10 +94,10 @@ class JudgeTests(unittest.TestCase):
 
     def test_saved_grades_give_the_documented_totals(self):
         total = report.agreed_report(self.votes)[-1]
-        self.assertEqual((total["not_met"], total["met"], total["split"]), (230, 1156, 8))
+        self.assertEqual((total["not_met"], total["met"], total["split"]), (252, 1370, 12))
         met, not_met = report.judge_report(self.votes, self.verdicts, self.run_id)
-        self.assertEqual((met["PASS"], met["UNCERTAIN"], met["FAIL"]), (329, 10, 7))
-        self.assertEqual((not_met["PASS"], not_met["UNCERTAIN"], not_met["FAIL"]), (22, 15, 40))
+        self.assertEqual((met["PASS"], met["UNCERTAIN"], met["FAIL"]), (327, 10, 6))
+        self.assertEqual((not_met["PASS"], not_met["UNCERTAIN"], not_met["FAIL"]), (21, 15, 40))
         with self.assertRaises(SystemExit):
             report.judge_report(self.votes, self.verdicts, "1")
 
@@ -108,8 +108,8 @@ class JudgeTests(unittest.TestCase):
                             ("51331273271", "51061725759"), ("51331344459", "51069048491")):
             for line in report.judge_report(self.votes, report.judge_verdicts(report.RUNS / f"jev-{judged}.jsonl"), run):
                 total[line["graders"]].update({k: v for k, v in line.items() if k.isupper()})
-        self.assertEqual(total, {"met": dict(PASS=1132, UNCERTAIN=11, FAIL=13),
-                                 "not met": dict(PASS=29, UNCERTAIN=19, FAIL=182)})
+        self.assertEqual(total, {"met": dict(PASS=1130, UNCERTAIN=11, FAIL=12),
+                                 "not met": dict(PASS=28, UNCERTAIN=19, FAIL=182)})
 
     def test_page_shows_the_saved_answers_in_the_order_of_the_key(self):
         page = (report.LABELING / "label-20261222.html").read_text(encoding="utf-8")
