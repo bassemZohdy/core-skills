@@ -4,10 +4,10 @@ Updated 2026-12-24. Open work is in [TODO.md](TODO.md), results are in [docs/EVA
 
 ## State
 
-- Eleven skills, plugin `reasoning-skills`, version `0.1.2`, everything on `main`.
-- Unreleased: Specify names agreed rules that conflict. It needs the next version number to reach installed copies.
+- Eleven skills, plugin `reasoning-skills`, version `0.1.3`, everything on `main`.
+- `0.1.3` (Dec 24) brings Specify's check for agreed rules that conflict. Neither `0.1.2` nor `0.1.3` has a tag or a GitHub release. The maintainer publishes `v0.1.3` by hand: a Claude cloud session gets HTTP 403 when it creates a tag or a release, or deletes a branch.
 - T45 waits for someone other than Claude to label 24 answers. Then run `python scripts/eval-report.py labels "LABELS-20261222: 1Y 2N ..."` and restate the judge results in `docs/EVALS.md`. The maintainer has a private copy of the labeling page on claude.ai, "Label the test answers", which saves every tap: read its database collection `labels-20261222` (documents `q01` to `q24`, field `answer`: Y, N or U).
-- The maintainer's priority (Dec 22): make progress, keep everything pushed, leave release work for last. The labels and a release are what is left, and both need the maintainer.
+- The maintainer's priority (Dec 22): make progress, keep everything pushed, leave release work for last. The labels and the `v0.1.3` release on GitHub are what is left, and both need the maintainer.
 
 ## Rules
 

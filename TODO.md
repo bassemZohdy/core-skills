@@ -15,7 +15,7 @@ Open work first, then a one-line record of what is done. The full task notes, wi
 
 ## Later, not scheduled
 
-- **Release `0.1.2`:** the version is on `main`, but there is no `v0.1.2` tag or GitHub release. Parked by the maintainer on Dec 22. The Specify rule-conflict check came after it and needs the next version number.
+- **Release `v0.1.3`:** the version is on `main` since Dec 24, but there is no tag or GitHub release yet. The maintainer publishes it by hand. `0.1.2` was never tagged, so the release text covers both.
 - **Specify on Claude:** the rule-conflict check has only been tested on one free model. A Claude run is billed and needs approval.
 - **Model:** naming given rules that clash. Two wordings were dropped (T47, T48). A third try needs more cases like the refund one, where "any time" meets "final" and the text does not say which wins.
 - **Analyze:** `trigger-analyze-yes-5` ("how does a B-tree index work") loads the skill in only about half the runs.
