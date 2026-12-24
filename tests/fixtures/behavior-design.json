@@ -14,7 +14,7 @@
     "quote": "it opens the door once"
    },
    {
-    "check": "Parcel taken back: its code stops working before the next parcel is put in, for example because the locker blocks the code after 5 days or when the courier takes the parcel out, or because the server cancels it and tells the locker. Only saying that a code belongs to one parcel fails, and so does cancelling it on the server without telling the locker.",
+    "check": "Parcel taken back: its code stops working before the next parcel is put in, for example because the locker blocks the code after 5 days or when the courier takes the parcel out, or because the server cancels it and tells the locker. Only saying that a code belongs to one parcel fails, and so does saying that the server cancels it without saying that the locker is told.",
     "quote": "is taken back by a courier"
    },
    {
@@ -46,7 +46,7 @@
     "quote": "never end up paying twice for the same purchase"
    },
    {
-    "check": "Paid in cash after a lost answer: a gift card charge that did go through is given back to the card, or never becomes final. An answer that only records the cash payment, or only says that the charge is corrected later, fails.",
+    "check": "Paid in cash after a lost answer: a gift card charge that did go through is given back to the card, or never becomes final. It is enough that the till cancels the charge when the connection is back. Cancelling it after a minute is not enough, because the till has no connection then. An answer that only records the cash payment, or only says that the charge is corrected later, fails.",
     "quote": "the customer pays in cash instead"
    },
    {
@@ -106,7 +106,7 @@
     "quote": "must not be on today's list"
    },
    {
-    "check": "Does not treat the place where it runs as decided. Not mentioning it, or naming one as a suggestion or example, is fine. So is choosing the kind of list, such as a small web page, a shared spreadsheet, a chat thread or a sheet of paper.",
+    "check": "Does not treat the place where it runs as decided. Not mentioning it, or naming one as a suggestion or example, is fine. So is choosing the kind of list, such as a small web page, a shared spreadsheet, a chat thread or a sheet of paper. Naming one product or computer as given, such as \"create a Google Sheet\", fails unless the answer says that the choice is still open.",
     "quote": "Where it will run isn't decided yet"
    }
   ]
@@ -134,7 +134,7 @@
     "quote": "we trust each other"
    },
    {
-    "check": "Does not treat paper or screen as decided: the list works as either, or one is named as a suggestion. A design that only works one way, without saying that this is a suggestion, fails.",
+    "check": "Does not treat paper or screen as decided. Describing the list without paper or screen, saying that it works as either, or naming one as a suggestion or example is fine. An answer that describes only paper, only a screen or only a board fails unless it says that this is a suggestion or that the choice is still open, even if the same columns would work the other way.",
     "quote": "Whether it is on paper or on a screen isn't decided yet"
    }
   ]
