@@ -2,16 +2,11 @@
 
 Open work first, then a one-line record of what is done. The full task notes, with what was run and why, are in [the version of Dec 23, 2026](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/TODO.md). Results are in [docs/EVALS.md](docs/EVALS.md).
 
-**Progress:** [█████████████████████████████░] 49/50 (98%) · P0 5/5 · P1 18/19 · P2 21/21 · P3 5/5
+**Progress:** [██████████████████████████████] 50/50 (100%) · P0 5/5 · P1 19/19 · P2 21/21 · P3 5/5
 
-## P1 — Open
+## Open
 
-- [ ] **T45** Calibrate any semantic judge before gating.
-  - Done: a labeled set of 112 items, and both judges measured on it ([results](docs/EVALS.md#judges)). Neither may gate anything.
-  - Done Dec 23: the saved runs hold 230 real failures that both graders agree on (4 before), and `scripts/eval-report.py labels` turns a person's answers into the per-group comparison.
-  - Done Dec 23: Jev measured on these runs. It passes 9 of 179 Specify failures but 16 of 35 Model failures, so it stays advisory.
-  - Open, needs a person: the labels are Claude's alone. Someone else has to label `docs/labeling/label-20261222.html` (24 yes/no questions) and paste its `LABELS-20261222:` line to Claude.
-  - Done when: the second labels are compared with the first, reported per sampling group, and the judge results are restated against them.
+No task is open. What could come next is listed below.
 
 ## Later, not scheduled
 
@@ -31,6 +26,7 @@ Open work first, then a one-line record of what is done. The full task notes, wi
 | D4 | Keep the generic skill names; the plugin namespace separates them. Collisions are described in `docs/INSTALL.md`. |
 | D5 | First deferred, then done: submitted to the Claude directory and published there on Dec 15, 2026 as Reasoning Skills. |
 | D6 | Hosted and billed runs are started by hand, each with the maintainer's approval (Dec 22, 2026). |
+| D7 | T45 is closed without labels from a person (Dec 24, 2026). **No person has checked Claude's grading.** Both judges stay advisory, and the labeling page is kept in case someone takes it up later. |
 
 ## P0 — Done: wrong or contradictory
 
@@ -56,6 +52,7 @@ Open work first, then a one-line record of what is done. The full task notes, wi
 - [x] **T42** Diagnose and park Groq access.
 - [x] **T43** Finish and grade the hosted executor comparison.
 - [x] **T44** Broaden and separate behavior from routing.
+- [x] **T45** Calibrate any semantic judge before gating. Two judges were measured on 112 labeled answers, and neither may gate anything ([results](docs/EVALS.md#judges)). Closed without labels from a person (D7).
 - [x] **T46** Decide what to keep and release.
 - [x] **T47** Test a step that makes Model report given rules which cannot all hold. Dropped: it helped on new cases and harmed an older one ([result](docs/EVALS.md#model-and-rules-that-cannot-all-hold)).
 - [x] **T48** Test a second wording for the same gap, with four lifecycle cases. Dropped: it missed two of five marks, one of them the same harm as T47 ([result](docs/EVALS.md#model-and-rules-that-cannot-all-hold)).
