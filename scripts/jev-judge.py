@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 LABELS = ROOT / "tests" / "fixtures" / "judge-labels.json"
 # The fixtures whose cases have numbered checks.
-CHECKED = [ROOT / "tests" / "fixtures" / f"behavior-{name}.json" for name in ("hard", "conflicts")]
+CHECKED = [ROOT / "tests" / "fixtures" / f"behavior-{name}.json" for name in ("hard", "conflicts", "design")]
 RUNS = ROOT / "docs" / "eval-runs"
 URL = "https://api.typesafe.ai/v1/systemone"
 # Pinned: an alias such as jev-latest can move to another version between runs.

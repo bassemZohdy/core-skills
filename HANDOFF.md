@@ -6,7 +6,8 @@ Updated 2026-12-24. Open work is in [TODO.md](TODO.md), results are in [docs/EVA
 
 - Eleven skills, plugin `reasoning-skills`, version `0.1.2`, everything on `main`.
 - Unreleased: Specify names agreed rules that conflict. It needs the next version number to reach installed copies.
-- T45 waits for someone other than Claude to label 24 answers. Then run `python scripts/eval-report.py labels "LABELS-20261222: ..."` and restate the judge results in `docs/EVALS.md`.
+- T45 waits for someone other than Claude to label 24 answers. Then run `python scripts/eval-report.py labels "LABELS-20261222: 1Y 2N ..."` and restate the judge results in `docs/EVALS.md`. The maintainer has a private copy of the labeling page on claude.ai, "Label the test answers", which saves every tap: read its database collection `labels-20261222` (documents `q01` to `q24`, field `answer`: Y, N or U).
+- T49 is prepared and waits for approval of 70 free requests: a Design wording that follows every named failure to its end. Its pass mark is in `TODO.md`.
 - The maintainer's priority (Dec 22): make progress, keep everything pushed, leave release work for last.
 
 ## Rules
@@ -28,7 +29,7 @@ Updated 2026-12-24. Open work is in [TODO.md](TODO.md), results are in [docs/EVA
 
 - On two older cases, Specify's new step left a settled rule open in 5 of 10 answers. On four new cases it did so in none of 20.
 - Model misses about half of the clashes between a rule and an allowed event. Two wordings against it were tested and dropped on Dec 24, because both made the skill doubt a plainly allowed transition in the refund case.
-- Full-skill Design answers often run past the word limit and miss the late-callback question in `design-seat-holds`.
+- Full-skill Design answers often run past the word limit and miss the late-callback question in `design-seat-holds`. T49 tests a wording against both.
 - `trigger-analyze-yes-5` loads Analyze in about half the runs.
 - Jev is a usable first check for Specify answers, but not for Model or Design ([numbers](docs/EVALS.md#judges)).
 - All graders so far are Claude, and Claude wrote the cases.

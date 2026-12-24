@@ -2,7 +2,7 @@
 
 Open work first, then a one-line record of what is done. The full task notes, with what was run and why, are in [the version of Dec 23, 2026](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/TODO.md). Results are in [docs/EVALS.md](docs/EVALS.md).
 
-**Progress:** [█████████████████████████████░] 48/49 (97%) · P0 5/5 · P1 17/18 · P2 21/21 · P3 5/5
+**Progress:** [█████████████████████████████░] 48/50 (96%) · P0 5/5 · P1 17/19 · P2 21/21 · P3 5/5
 
 ## P1 — Open
 
@@ -12,6 +12,18 @@ Open work first, then a one-line record of what is done. The full task notes, wi
   - Done Dec 23: Jev measured on these runs. It passes 9 of 179 Specify failures but 16 of 35 Model failures, so it stays advisory.
   - Open, needs a person: the labels are Claude's alone. Someone else has to label `docs/labeling/label-20261222.html` (24 yes/no questions) and paste its `LABELS-20261222:` line to Claude.
   - Done when: the second labels are compared with the first, reported per sampling group, and the judge results are restated against them.
+
+- [ ] **T49** Test a Design wording that follows every named failure to its end.
+  - Why: in `design-seat-holds`, at most 1 of 5 answers written with the skill met every check, against 2 of 5 written without it. They name a mechanism and stop before saying what the customer ends up with. Of the 10 Design answers written with the skill, 9 passed the 300-word limit.
+  - Ready Dec 24: five new cases in `tests/fixtures/behavior-design.json` (three with failures to follow, two simple ones where an extra part is the failure) and the trial wording in `tests/fixtures/candidate-design.json`.
+  - Needs approval: 70 free requests. That is the five new cases, `design-seat-holds` and `design-offline-inspections`, with the current and the trial wording, 5 answers each, all on one day.
+  - Pass mark, set before the run. Two graders work blind; an answer counts only if both say that it meets every check, and a cut-off answer does not count. Keep the wording only if all of these hold:
+    - new failure cases: at least 10 of 15 answers count, and at least 5 more than with the current skill;
+    - `design-seat-holds`: at least 3 of 5, and at least 2 more than with the current skill;
+    - `design-offline-inspections`: at least 4 of 5;
+    - simple cases: at most 2 of 10 answers miss check 1 (stays small), and at most 1 more than with the current skill;
+    - length: no more answers over 300 words than with the current skill.
+  - If 11 or more of the 15 already count with the current skill, the new cases are too easy to decide anything; report that instead.
 
 ## Later, not scheduled
 

@@ -55,7 +55,7 @@ class OpenRouterPilotTests(unittest.TestCase):
         self.assertGreaterEqual(pilot.REPEATS, 5)
 
     def test_hard_cases_keep_rubric_and_trap_out_of_prompts(self):
-        for name in ("behavior-hard.json", "behavior-conflicts.json"):
+        for name in ("behavior-hard.json", "behavior-conflicts.json", "behavior-design.json"):
             source = json.loads((ROOT / "tests/fixtures" / name).read_text(encoding="utf-8"))
             for case, sent in zip(source, pilot.load_cases(ROOT, name), strict=True):
                 self.assertEqual(set(sent), {"id", "skill", "prompt"})
