@@ -1,12 +1,12 @@
 # Handoff
 
-Updated 2026-12-23. Open work is in [TODO.md](TODO.md), results are in [docs/EVALS.md](docs/EVALS.md). The run-by-run notes that used to be here are in [the version of Dec 23](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/HANDOFF.md).
+Updated 2026-12-24. Open work is in [TODO.md](TODO.md), results are in [docs/EVALS.md](docs/EVALS.md). The run-by-run notes that used to be here are in [the version of Dec 23](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/HANDOFF.md).
 
 ## State
 
 - Eleven skills, plugin `reasoning-skills`, version `0.1.2`, everything on `main`.
 - Unreleased: Specify names agreed rules that conflict. It needs the next version number to reach installed copies.
-- One open task, T45: a person other than Claude labels 24 answers. Then run `python scripts/eval-report.py labels "LABELS-20261222: ..."` and restate the judge results in `docs/EVALS.md`.
+- T45 waits for someone other than Claude to label 24 answers. Then run `python scripts/eval-report.py labels "LABELS-20261222: ..."` and restate the judge results in `docs/EVALS.md`.
 - The maintainer's priority (Dec 22): make progress, keep everything pushed, leave release work for last.
 
 ## Rules
@@ -27,6 +27,7 @@ Updated 2026-12-23. Open work is in [TODO.md](TODO.md), results are in [docs/EVA
 ## Known weak spots
 
 - On two older cases, Specify's new step left a settled rule open in 5 of 10 answers. On four new cases it did so in none of 20.
+- Model misses about half of the clashes between a rule and an allowed event. A step against it was tested and dropped on Dec 24, because it made settled lifecycle rules look open.
 - Full-skill Design answers often run past the word limit and miss the late-callback question in `design-seat-holds`.
 - `trigger-analyze-yes-5` loads Analyze in about half the runs.
 - Jev is a usable first check for Specify answers, but not for Model or Design ([numbers](docs/EVALS.md#judges)).

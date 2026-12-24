@@ -83,6 +83,13 @@ class OpenRouterPilotTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 pilot.candidate_text(skill, [["b", "x"]])
 
+    def test_saved_trial_wordings_fit_the_current_skills(self):
+        for path in (ROOT / "tests/fixtures").glob("candidate-*.json"):
+            case = dict(skill=path.stem.removeprefix("candidate-"), prompt="Task")
+            with self.subTest(file=path.name):
+                self.assertNotEqual(pilot.build_prompt(ROOT, case, pilot.CANDIDATE),
+                                    pilot.build_prompt(ROOT, case, "full-skill"))
+
     def test_unknown_arm_is_refused(self):
         with self.assertRaises(ValueError):
             pilot.build_prompt(ROOT, CASES[0], "judge")

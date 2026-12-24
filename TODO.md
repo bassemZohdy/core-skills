@@ -2,14 +2,14 @@
 
 Open work first, then a one-line record of what is done. The full task notes, with what was run and why, are in [the version of Dec 23, 2026](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/TODO.md). Results are in [docs/EVALS.md](docs/EVALS.md).
 
-**Progress:** [█████████████████████████████░] 46/47 (97%) · P0 5/5 · P1 15/16 · P2 21/21 · P3 5/5
+**Progress:** [█████████████████████████████░] 47/48 (97%) · P0 5/5 · P1 16/17 · P2 21/21 · P3 5/5
 
 ## P1 — Open
 
 - [ ] **T45** Calibrate any semantic judge before gating.
   - Done: a labeled set of 112 items, and both judges measured on it ([results](docs/EVALS.md#judges)). Neither may gate anything.
   - Done Dec 23: the saved runs hold 230 real failures that both graders agree on (4 before), and `scripts/eval-report.py labels` turns a person's answers into the per-group comparison.
-  - Done Dec 23: Jev measured on all 230. It passes 9 of 179 Specify failures but 17 of 36 Model failures, so it stays advisory.
+  - Done Dec 23: Jev measured on these runs. It passes 9 of 179 Specify failures but 16 of 35 Model failures, so it stays advisory.
   - Open, needs a person: the labels are Claude's alone. Someone else has to label `docs/labeling/label-20261222.html` (24 yes/no questions) and paste its `LABELS-20261222:` line to Claude.
   - Done when: the second labels are compared with the first, reported per sampling group, and the judge results are restated against them.
 
@@ -17,6 +17,7 @@ Open work first, then a one-line record of what is done. The full task notes, wi
 
 - **Release `0.1.2`:** the version is on `main`, but there is no `v0.1.2` tag or GitHub release. Parked by the maintainer on Dec 22. The Specify rule-conflict check came after it and needs the next version number.
 - **Specify on Claude:** the rule-conflict check has only been tested on one free model. A Claude run is billed and needs approval.
+- **Model:** a second wording could keep the gain of T47 without its harm. It needs new lifecycle cases first, because the refund answers have been read.
 - **Analyze:** `trigger-analyze-yes-5` ("how does a B-tree index work") loads the skill in only about half the runs.
 - **Store listings:** no answer is recorded from Cursor or Antigravity to the submissions of Nov 22.
 - **`ai-skills`:** replace its copies of these skills with a pointer to this repository (D1).
@@ -57,6 +58,7 @@ Open work first, then a one-line record of what is done. The full task notes, wi
 - [x] **T43** Finish and grade the hosted executor comparison.
 - [x] **T44** Broaden and separate behavior from routing.
 - [x] **T46** Decide what to keep and release.
+- [x] **T47** Test a step that makes Model report given rules which cannot all hold. Dropped: it helped on new cases and harmed an older one ([result](docs/EVALS.md#model-and-rules-that-cannot-all-hold)).
 
 ## P2 — Done: skill content, packaging, checker and CI
 

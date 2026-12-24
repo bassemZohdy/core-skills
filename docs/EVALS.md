@@ -5,7 +5,7 @@ How the skills are tested and what came out. Raw rows are in `docs/eval-runs/`.
 | Question | Tool | Cases |
 | --- | --- | --- |
 | Does the host load the right skill? | `claude plugin eval` | 179 trigger cases in `plugin/evals/` |
-| Does the skill improve the answer? | `claude plugin eval`; the free executor | 22 behavior cases in `plugin/evals/`; 17 cases in `tests/fixtures/behavior-*.json` with several checks each |
+| Does the skill improve the answer? | `claude plugin eval`; the free executor | 22 behavior cases in `plugin/evals/`; 21 cases in `tests/fixtures/behavior-*.json` with several checks each |
 | Can a small model do the grading? | Laya and Jev pilots | 112 labeled answers in `tests/fixtures/judge-labels.json` |
 
 - **Behavior cases** (two per skill): a realistic prompt aimed at something a default model may get wrong, an LLM-judged `criteria` grader, and a `skill-fired` grader.
@@ -103,6 +103,25 @@ Without help, answers apply one of two conflicting rules and say nothing. Three 
 - Its answers use about a quarter more tokens, and 3 of 20 pass the 300-word limit.
 - One model. Claude wrote the wording, the cases and the grades. Not tested on Claude as the executor.
 
+### Model and rules that cannot all hold
+
+A trial step for Model was tested on Dec 24 and **dropped**. It asked, for every allowed event, whether each rule that must always hold is still true, and to report the rules that clash instead of narrowing one. Two blind graders agreed on all checks of the 48 graded new answers.
+
+| Answers | Current Model | With the trial step | Mark set before the run |
+| --- | --- | --- | --- |
+| Four new cases: name the clash | 11 of 20 | 17 of 20 | at least 14, and 6 more: met |
+| Four new cases: treat a settled pair as a clash | 0 of 20 | 0 of 20 | at most 2: met |
+| Four new cases: meet every check | 11 of 20 | 17 of 20 | more than current: met |
+| `model-refund-request`: keep final states final | 3 of 5 | 1 of 5 | at least 3: **missed** |
+| `model-refund-request`: allow withdrawal wherever the rules do | 4 or 5 of 5 | 1 of 5 | none set |
+
+- **What went wrong:** the refund rules say that a customer can withdraw "at any time before it is paid" and that Rejected is final. With the step, answers called this a clash and then also left open, or dropped, a withdrawal that the rules plainly allow (from Needs attention). Whether the Rejected part is a fair clash can be argued; the second part cannot.
+- **The gap is smaller than one old case suggested.** The current skill already names the clash in 11 of 20. It misses it most on `model-warehouse-orders` (0 of 5) and `model-parking-permits` (2 of 5).
+- One answer per wording was cut off at 4,000 tokens, both on `model-warehouse-orders`, and counts as not met.
+- On `model-project-membership` the step changed little: 1 of 5 answers report a lead who leaves other members behind, before and after.
+- One model, five answers per case, and Claude wrote the wording, the cases and the grades. Runs 51522541987 (new cases) and 51522553385 (older cases); all grades are in `blind-grades-51522541987.jsonl`.
+- The dropped text, placed before "Walk through discriminating examples": "**Check each rule against each change.** For every event or action that the rules allow, ask whether each rule that must always hold is still true afterwards. For example, “every locker has an owner” breaks when “accounts can be closed at any time” is applied to an owner. When a rule breaks, name the event and the rules that cannot all hold, and leave the choice to whoever owns them. Do not make the break disappear by narrowing a rule, exempting a state, or calling the case merely unspecified. It is not a contradiction when a rule states its own exception, or when two rules cover different events; model those as settled." The output line also asked for contradictions, or "none found".
+
 ## Judges
 
 Both were measured on the same 112 labeled answers: 86 that meet the requirement and 26 that do not (4 real failures, 10 omissions and 12 contradictions made by editing good answers). **Neither may gate a merge or a skill change.**
@@ -113,21 +132,21 @@ Both were measured on the same 112 labeled answers: 86 that meet the requirement
 | Jev `jev-1.16.0` ([run 50948740632](https://github.com/bassemZohdy/core-skills/actions/runs/50948740632)) | 21 / 4 / 1 | 86 / 0 / 0 / 0 |
 
 - **Laya** says PASS to almost everything.
-- **Jev** is good on Specify and poor on Model. It was then asked about all 1,394 checks of the blind-graded answers. Where the graders agree:
+- **Jev** is good on Specify and poor on Model. It was then asked about all 1,394 checks of the six runs of Dec 22 and 23. Where all graders agree:
 
 | Skill checked | Failures: caught / unsure / passed | Met checks: passed / unsure / failed |
 | --- | --- | --- |
 | Specify | 164 / 6 / **9** of 179 | 907 / 2 / 10 of 919 |
-| Model | 13 / 6 / **17** of 36 | 96 / 6 / 2 of 104 |
+| Model | 13 / 6 / **16** of 35 | 94 / 6 / 1 of 101 |
 | Design | 5 / 7 / **3** of 15 | 129 / 3 / 1 of 133 |
-| All | 182 / 19 / **29** of 230 | 1132 / 11 / 13 of 1156 |
+| All | 182 / 19 / **28** of 229 | 1130 / 11 / 12 of 1153 |
 
 - **Naming a rule conflict in Specify answers is Jev's best check:** it caught 117 of the 118 answers that miss the conflict and passed all 42 that name it. It is a cheap first pass for that test.
-- **What it misses:** answers that say the right thing in one place and undo it in another, for example a stated rule that later appears as undecided. All seven false passes of Dec 23 are of this kind. On Model, 9 of 17 are one check: an archived project with no members cannot have a lead.
+- **What it misses:** answers that say the right thing in one place and undo it in another, for example a stated rule that later appears as undecided. All seven false passes of Dec 23 are of this kind. On Model, 9 of 16 are one check: an archived project with no members cannot have a lead.
 - **Still no gate.** The mark set before the Dec 23 runs was at most 1 in 20 failures passed. Jev met it with nothing to spare (7 of 153), and those answers are all Specify; over all skills it passes 1 in 8.
 - Jev runs and the answers they judged: 50954337585 on 50948091050; 51331009021 on 51237846817; 51331095244 on 50959682128; 51331182188 on 51058055397; 51331273271 on 51061725759; 51331344459 on 51069048491. The five of Dec 23 used 211,688 input tokens, under one US cent.
-- **There are now enough real failures, but few kinds.** The six blind-graded runs of Dec 22 and 23 hold 1,394 single checks: the graders agree on 230 as not met and 1,156 as met, and split on 8. The failures cover 21 different checks, and 99 of them come from two (naming the conflict in `specify-cancellation-notes` and in `specify-message-retention`), so report results per check as well.
-- **The Claude graders are consistent, which does not make them right.** Forty answers were graded again by new graders in a later batch; all 185 checks got the same verdict. All graders are Claude and use the same rubric.
+- **There are now enough real failures, but few kinds.** The eight blind-graded runs up to Dec 24 hold 1,634 single checks: the graders agree on 252 as not met and 1,370 as met, and split on 12. The failures cover 25 different checks, and 99 of them come from two (naming the conflict in `specify-cancellation-notes` and in `specify-message-retention`), so report results per check as well.
+- **The Claude graders are mostly consistent, which does not make them right.** Fifty answers were graded again by new graders in a later batch: 231 of 235 checks kept their verdict. The 4 that changed are all on Model, 3 of them on whether an answer presents its own exemption as a given rule. All graders are Claude and use the same rubric.
 - **The labels are Claude's alone.** `docs/labeling/label-20261222.html` asks a person 24 yes/no questions; `key-20261222.json` maps the numbers back and should not be opened first. The sample is weighted toward disputed checks (6 where the Claude graders disagree, 8 where Jev contradicts both, 5 met and 5 unmet where all agree), so report it per group, not as one accuracy. `python scripts/eval-report.py labels "LABELS-20261222: ..."` does that: per group, how often each grader and Jev side with the person.
 - Run Laya locally with the versions pinned in its workflow: `bash scripts/fetch-laya-pilot.sh /tmp/laya-pilot`, then `python scripts/laya-pilot.py /tmp/laya-pilot`.
 - Removed on Dec 22, kept in Git history at `13f9576`: the Groq pilot (HTTP 403 on every call) and the SmolLM2 pilot (too small to judge quality).
