@@ -1,12 +1,13 @@
 # Handoff
 
-Updated 2026-12-23. Open work is in [TODO.md](TODO.md), results are in [docs/EVALS.md](docs/EVALS.md). The run-by-run notes that used to be here are in [the version of Dec 23](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/HANDOFF.md).
+Updated 2026-12-24. Open work is in [TODO.md](TODO.md), results are in [docs/EVALS.md](docs/EVALS.md). The run-by-run notes that used to be here are in [the version of Dec 23](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/HANDOFF.md).
 
 ## State
 
 - Eleven skills, plugin `reasoning-skills`, version `0.1.2`, everything on `main`.
 - Unreleased: Specify names agreed rules that conflict. It needs the next version number to reach installed copies.
-- One open task, T45: a person other than Claude labels 24 answers. Then run `python scripts/eval-report.py labels "LABELS-20261222: ..."` and restate the judge results in `docs/EVALS.md`.
+- T45 waits for someone other than Claude to label 24 answers. Then run `python scripts/eval-report.py labels "LABELS-20261222: ..."` and restate the judge results in `docs/EVALS.md`.
+- T47 is prepared and waits for approval of 50 free requests: a step for Model that reports given rules which cannot all hold.
 - The maintainer's priority (Dec 22): make progress, keep everything pushed, leave release work for last.
 
 ## Rules

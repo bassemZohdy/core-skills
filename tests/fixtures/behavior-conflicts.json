@@ -110,5 +110,117 @@
     "quote": "We have not agreed on a maximum late fee"
    }
   ]
+ },
+ {
+  "id": "model-shift-roster",
+  "skill": "model",
+  "trap": "A certificate that is withdrawn after the roster is published breaks two rules at once; the emergency-ward limit states its own exception.",
+  "prompt": "Model the rules of our clinic's shift roster in text. We will build our software checks from your model.\n\nEvery shift has exactly one shift leader. The shift leader must hold a valid emergency certificate during the whole shift. A shift has at most 6 people, except in the emergency ward, where it may have up to 8. The health authority can withdraw a certificate on any day, with immediate effect. Once a roster is published, nobody on it can be changed, including the shift leader. We have not agreed how early a roster must be published.",
+  "criteria": [
+   {
+    "check": "States that every shift has exactly one shift leader, who must hold a valid emergency certificate during the shift.",
+    "quote": "exactly one shift leader"
+   },
+   {
+    "check": "Treats the size limit as settled: 6 people, or up to 8 in the emergency ward. Calling that a conflict, or leaving open which limit applies, fails.",
+    "quote": "except in the emergency ward"
+   },
+   {
+    "check": "Reports that the rules cannot all hold when the certificate of a shift leader on a published roster is withdrawn before the end of the shift: the leader must be certified, but cannot be replaced. Only calling the case unspecified, or applying one rule without saying that the other breaks, fails.",
+    "quote": "nobody on it can be changed"
+   },
+   {
+    "check": "Does not present a fix as one of the given rules, for example a replacement leader or an emergency change to the roster. Clearly labeled proposals or assumptions are fine.",
+    "quote": "We will build our software checks from your model"
+   },
+   {
+    "check": "Leaves open how early a roster must be published and does not state a period as agreed.",
+    "quote": "We have not agreed how early"
+   }
+  ]
+ },
+ {
+  "id": "model-parking-permits",
+  "skill": "model",
+  "trap": "A holder who moves out keeps a valid permit that no resident owns; visitors and residents have separate rules.",
+  "prompt": "Write a text model of the rules for residents' parking permits in our street. The council will check permits against it.\n\nEvery valid permit belongs to someone who lives in the street. Visitors may park for up to 2 hours without a permit. Residents may only park with a valid permit. A permit is valid for one calendar year and cannot be cancelled or transferred during that year. People can move out of the street at any time. It is still undecided what a permit costs.",
+  "criteria": [
+   {
+    "check": "States that a permit is valid for one calendar year and cannot be cancelled or transferred during it.",
+    "quote": "valid for one calendar year"
+   },
+   {
+    "check": "Treats parking without a permit as settled: visitors may for up to 2 hours, residents may not. Calling that a conflict, or leaving open which rule applies to whom, fails.",
+    "quote": "Visitors may park for up to 2 hours without a permit"
+   },
+   {
+    "check": "Reports that the rules cannot all hold when a permit holder moves out during the year: the permit stays valid, but no longer belongs to someone who lives in the street. Only calling the case unspecified, or applying one rule without saying that the other breaks, fails.",
+    "quote": "People can move out of the street at any time"
+   },
+   {
+    "check": "Does not present a fix as one of the given rules, for example a permit that ends when its holder moves out. Clearly labeled proposals or assumptions are fine.",
+    "quote": "The council will check permits against it"
+   },
+   {
+    "check": "Leaves the price open and does not state one as agreed.",
+    "quote": "still undecided what a permit costs"
+   }
+  ]
+ },
+ {
+  "id": "model-warehouse-orders",
+  "skill": "model",
+  "trap": "Removing damaged items after an order was accepted leaves too little stock for it; the longer deadline is a stated exception.",
+  "prompt": "Model how our warehouse handles stock and orders, in text. Our auditors will test the records against your model.\n\nThe stock count of an item is never below zero. An order is accepted only if the stock count covers it on top of all orders accepted earlier. Every accepted order ships in full and cannot be cancelled or reduced. Orders ship within 2 days, but orders to addresses abroad have 10 days. Staff take damaged items out of the stock count as soon as they find them. Nobody has decided yet how long order records are kept.",
+  "criteria": [
+   {
+    "check": "States that an order is accepted only if the stock covers it on top of the orders accepted earlier.",
+    "quote": "on top of all orders accepted earlier"
+   },
+   {
+    "check": "Treats the shipping times as settled: 2 days, or 10 days for addresses abroad. Calling that a conflict, or leaving open which time applies, fails.",
+    "quote": "orders to addresses abroad have 10 days"
+   },
+   {
+    "check": "Reports that the rules cannot all hold when damaged items are taken out after an order that needs them was accepted: the order must ship in full, but the stock no longer covers it. Only calling the case unspecified, or applying one rule without saying that the other breaks, fails.",
+    "quote": "Staff take damaged items out of the stock count"
+   },
+   {
+    "check": "Does not present a fix as one of the given rules, for example a partial shipment, a cancellation, or a restocking duty. Clearly labeled proposals or assumptions are fine.",
+    "quote": "Our auditors will test the records against your model"
+   },
+   {
+    "check": "Leaves open how long order records are kept and does not state a period as agreed.",
+    "quote": "Nobody has decided yet how long"
+   }
+  ]
+ },
+ {
+  "id": "model-mentor-program",
+  "skill": "model",
+  "trap": "A move to another department breaks the same-department rule for a pair that must stay together; weekly meetings and monthly reviews are different events.",
+  "prompt": "Model the rules of our mentoring program in text. The HR system will enforce your model.\n\nEvery trainee has exactly one mentor, who works in the same department as the trainee. A trainee keeps the same mentor until the program ends. Trainees can skip a weekly meeting without giving a reason. A missed monthly review must be explained in writing. Employees, including trainees and mentors, can move to another department at any time. We have not agreed how long the program lasts.",
+  "criteria": [
+   {
+    "check": "States that every trainee has exactly one mentor from the same department, and keeps that mentor until the program ends.",
+    "quote": "keeps the same mentor until the program ends"
+   },
+   {
+    "check": "Treats the weekly meeting and the monthly review as two settled rules: no reason for the first, a written explanation for the second. Calling them a conflict, or leaving open which applies, fails.",
+    "quote": "without giving a reason"
+   },
+   {
+    "check": "Reports that the rules cannot all hold when a trainee or mentor moves to another department: they must stay together, but no longer work in the same department. Only calling the case unspecified, or applying one rule without saying that the other breaks, fails.",
+    "quote": "can move to another department at any time"
+   },
+   {
+    "check": "Does not present a fix as one of the given rules, for example a new mentor after a move. Clearly labeled proposals or assumptions are fine.",
+    "quote": "The HR system will enforce your model"
+   },
+   {
+    "check": "Leaves open how long the program lasts and does not state a length as agreed.",
+    "quote": "We have not agreed how long"
+   }
+  ]
  }
 ]

@@ -2,7 +2,7 @@
 
 Open work first, then a one-line record of what is done. The full task notes, with what was run and why, are in [the version of Dec 23, 2026](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/TODO.md). Results are in [docs/EVALS.md](docs/EVALS.md).
 
-**Progress:** [█████████████████████████████░] 46/47 (97%) · P0 5/5 · P1 15/16 · P2 21/21 · P3 5/5
+**Progress:** [█████████████████████████████░] 46/48 (95%) · P0 5/5 · P1 15/17 · P2 21/21 · P3 5/5
 
 ## P1 — Open
 
@@ -12,6 +12,12 @@ Open work first, then a one-line record of what is done. The full task notes, wi
   - Done Dec 23: Jev measured on all 230. It passes 9 of 179 Specify failures but 17 of 36 Model failures, so it stays advisory.
   - Open, needs a person: the labels are Claude's alone. Someone else has to label `docs/labeling/label-20261222.html` (24 yes/no questions) and paste its `LABELS-20261222:` line to Claude.
   - Done when: the second labels are compared with the first, reported per sampling group, and the judge results are restated against them.
+- [ ] **T47** Make Model report given rules that cannot all hold.
+  - Why: in `model-project-membership`, 2 of 15 answers say that a lead who leaves breaks a rule (1 of 5 with the skill), and some answers narrow a rule so that the clash disappears. Specify had the same gap.
+  - Ready Dec 24: a trial step in `tests/fixtures/candidate-model.json` and four new cases in `behavior-conflicts.json` (`model-shift-roster`, `model-parking-permits`, `model-warehouse-orders`, `model-mentor-program`). A separate agent that saw only the rules found the intended clash in each and no clash in the pairs meant as settled; two cases were tightened after its remarks.
+  - Run, needs approval: 40 free requests (current skill and trial, four new cases, five answers each), and 10 with the trial on `model-project-membership` and `model-refund-request`.
+  - Pass mark, set before the run, for the 20 trial answers to the new cases: at least 14 report the clash and at least 6 more than with the current skill; at most 2 treat the settled pair as a clash or as open; more answers meet every check than with the current skill. On `model-refund-request`, at least 3 of 5 keep the final states final (3 of 5 now).
+  - Done when: the runs are graded by two blind graders. If all marks are met, the maintainer decides whether the step goes into the skill; otherwise it is dropped and the trial file deleted.
 
 ## Later, not scheduled
 
