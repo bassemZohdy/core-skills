@@ -2,7 +2,7 @@
 
 Open work first, then a one-line record of what is done. The full task notes, with what was run and why, are in [the version of Dec 23, 2026](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/TODO.md). Results are in [docs/EVALS.md](docs/EVALS.md).
 
-**Progress:** [█████████████████████████████░] 47/48 (97%) · P0 5/5 · P1 16/17 · P2 21/21 · P3 5/5
+**Progress:** [█████████████████████████████░] 48/49 (97%) · P0 5/5 · P1 17/18 · P2 21/21 · P3 5/5
 
 ## P1 — Open
 
@@ -17,7 +17,7 @@ Open work first, then a one-line record of what is done. The full task notes, wi
 
 - **Release `0.1.2`:** the version is on `main`, but there is no `v0.1.2` tag or GitHub release. Parked by the maintainer on Dec 22. The Specify rule-conflict check came after it and needs the next version number.
 - **Specify on Claude:** the rule-conflict check has only been tested on one free model. A Claude run is billed and needs approval.
-- **Model:** a second wording could keep the gain of T47 without its harm. It needs new lifecycle cases first, because the refund answers have been read.
+- **Model:** naming given rules that clash. Two wordings were dropped (T47, T48). A third try needs more cases like the refund one, where "any time" meets "final" and the text does not say which wins.
 - **Analyze:** `trigger-analyze-yes-5` ("how does a B-tree index work") loads the skill in only about half the runs.
 - **Store listings:** no answer is recorded from Cursor or Antigravity to the submissions of Nov 22.
 - **`ai-skills`:** replace its copies of these skills with a pointer to this repository (D1).
@@ -59,6 +59,7 @@ Open work first, then a one-line record of what is done. The full task notes, wi
 - [x] **T44** Broaden and separate behavior from routing.
 - [x] **T46** Decide what to keep and release.
 - [x] **T47** Test a step that makes Model report given rules which cannot all hold. Dropped: it helped on new cases and harmed an older one ([result](docs/EVALS.md#model-and-rules-that-cannot-all-hold)).
+- [x] **T48** Test a second wording for the same gap, with four lifecycle cases. Dropped: it missed two of five marks, one of them the same harm as T47 ([result](docs/EVALS.md#model-and-rules-that-cannot-all-hold)).
 
 ## P2 — Done: skill content, packaging, checker and CI
 

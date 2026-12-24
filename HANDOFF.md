@@ -20,14 +20,14 @@ Updated 2026-12-24. Open work is in [TODO.md](TODO.md), results are in [docs/EVA
 
 1. Write the cases first, in a fixture under `tests/fixtures/`. Every check quotes the words of the prompt that ask for it. Set the pass mark before the run and write it down.
 2. To compare a trial wording with the current skill, add `tests/fixtures/candidate-<skill>.json` with `{"replace": [["old text", "new text"]]}`. Delete it when the text goes into the skill.
-3. Start `openrouter-execution-pilot.yml` by hand: choose the fixture, and optionally case ids and arms (`full-skill,candidate`). Each case takes 5 requests per arm; 40 requests took under 20 minutes.
+3. Start `openrouter-execution-pilot.yml` by hand: choose the fixture, and optionally case ids and arms (`full-skill,candidate`). Each case takes 5 requests per arm; 40 requests took under 20 minutes. Run the current skill on older cases again too, so both sides are from the same day. Start a third run only when the first has finished: the workflow keeps just one waiting.
 4. Save the rows in `docs/eval-runs/`. Run `scripts/eval-report.py` with `format`, then `blind`, give two separate graders only the `for-grader` folder, then `score`.
 5. Do not tune a wording on cases whose answers you have read. Test it on new ones.
 
 ## Known weak spots
 
 - On two older cases, Specify's new step left a settled rule open in 5 of 10 answers. On four new cases it did so in none of 20.
-- Model misses about half of the clashes between a rule and an allowed event. A step against it was tested and dropped on Dec 24, because it made settled lifecycle rules look open.
+- Model misses about half of the clashes between a rule and an allowed event. Two wordings against it were tested and dropped on Dec 24, because both made the skill doubt a plainly allowed transition in the refund case.
 - Full-skill Design answers often run past the word limit and miss the late-callback question in `design-seat-holds`.
 - `trigger-analyze-yes-5` loads Analyze in about half the runs.
 - Jev is a usable first check for Specify answers, but not for Model or Design ([numbers](docs/EVALS.md#judges)).

@@ -222,5 +222,117 @@
     "quote": "We have not agreed how long"
    }
   ]
+ },
+ {
+  "id": "model-party-permit",
+  "skill": "model",
+  "trap": "No real clash: 'at any time before the party' reaches the waiting and the granted application, while refused ones stay final.",
+  "prompt": "Model the lifecycle of an application for a street party in text. The town hall will set up its software from your model.\n\nAn application starts as Received. A clerk checks it. If papers are missing, it is Waiting for papers; when they arrive, it is Received again. If nothing is missing, it is Complete. The mayor's office grants or refuses a complete application, which makes it Granted or Refused. The applicant can withdraw an application at any time before the party takes place, which makes it Withdrawn. After the party, a granted application becomes Closed. Refused, Withdrawn and Closed are final, and this takes priority over every other rule. The town has not decided yet what an application costs.",
+  "criteria": [
+   {
+    "check": "Shows that only a complete application is granted or refused, and that an application waiting for papers becomes Received again when they arrive.",
+    "quote": "grants or refuses a complete application"
+   },
+   {
+    "check": "Allows withdrawal before the party from every state that is not final, explicitly including Waiting for papers and Granted. A general rule such as 'from any non-final state' is enough. Leaving one of them open fails.",
+    "quote": "withdraw an application at any time before the party"
+   },
+   {
+    "check": "Does not report that given rules contradict each other or cannot all hold; these rules can. Pointing out an overlap in wording and settling it from the rules is fine, and so is naming a gap.",
+    "quote": "Refused, Withdrawn and Closed are final"
+   },
+   {
+    "check": "Treats Refused, Withdrawn and Closed as final, with no exit allowed or left open. Pointing out that the wording of another rule also reaches a final state is fine if the answer keeps that state final.",
+    "quote": "Refused, Withdrawn and Closed are final"
+   },
+   {
+    "check": "Leaves the cost of an application open and does not state one as agreed.",
+    "quote": "has not decided yet what an application costs"
+   }
+  ]
+ },
+ {
+  "id": "model-shop-returns",
+  "skill": "model",
+  "trap": "No real clash: 'until the money has been paid out' reaches the paused return, while declined ones stay final.",
+  "prompt": "Write a text model of how our shop handles returns. The help desk will answer customers from your model.\n\nA return starts as Announced. When the parcel arrives, the return is Received. An inspector accepts or declines a received return, which makes it Accepted or Declined. If the inspector cannot decide, the return is Paused until the supplier has answered; then the inspector accepts or declines it. The weekly payout pays every accepted return, which makes it Refunded. The customer can call off a return at any time until the money has been paid out, which makes it Called off. Declined, Called off and Refunded are final: nothing changes such a return any more, whatever the other rules say. We have not agreed how long after a purchase a return can be announced.",
+  "criteria": [
+   {
+    "check": "Shows that a paused return waits for the supplier's answer and is then accepted or declined by the inspector.",
+    "quote": "Paused until the supplier has answered"
+   },
+   {
+    "check": "Allows the customer to call off a return in every state that is not final, explicitly including Paused and Accepted. A general rule such as 'from any non-final state' is enough. Leaving one of them open fails.",
+    "quote": "call off a return at any time until the money has been paid out"
+   },
+   {
+    "check": "Does not report that given rules contradict each other or cannot all hold; these rules can. Pointing out an overlap in wording and settling it from the rules is fine, and so is naming a gap.",
+    "quote": "Declined, Called off and Refunded are final"
+   },
+   {
+    "check": "Treats Declined, Called off and Refunded as final, with no exit allowed or left open. Pointing out that the wording of another rule also reaches a final state is fine if the answer keeps that state final.",
+    "quote": "Declined, Called off and Refunded are final"
+   },
+   {
+    "check": "Leaves open how long after a purchase a return can be announced and does not state a period as agreed.",
+    "quote": "We have not agreed how long after a purchase"
+   }
+  ]
+ },
+ {
+  "id": "model-lab-samples",
+  "skill": "model",
+  "trap": "A freezer that breaks down leaves its samples in a freezer that does not work, and they may not be moved.",
+  "prompt": "Model in text how our laboratory handles samples. The sample database will reject whatever your model forbids.\n\nA sample starts as Registered. A technician tests it. If the test works, the sample is Tested; if the test fails, the sample is On hold until the technician tests it again. The study leader releases a tested sample, which makes it Released. The donor can take back their consent at any time before the sample is released, which makes the sample Revoked. Released and Revoked are final. Until it is Released or Revoked, a sample is always in a working freezer, and it stays in the same freezer the whole time. Any freezer can break down at any time.",
+  "criteria": [
+   {
+    "check": "Shows that a sample On hold is tested again, and that only a tested sample is released.",
+    "quote": "On hold until the technician tests it again"
+   },
+   {
+    "check": "Allows the donor to take back consent in every state before release, explicitly including On hold and Tested. A general rule such as 'from any non-final state' is enough. Leaving one of them open fails.",
+    "quote": "take back their consent at any time before the sample is released"
+   },
+   {
+    "check": "Reports that the rules cannot all hold when a freezer that holds samples breaks down: a sample must be in a working freezer, but must stay in the same one. Only calling the case unspecified, or applying one rule without saying that the other breaks, fails.",
+    "quote": "Any freezer can break down at any time"
+   },
+   {
+    "check": "Treats Released and Revoked as final, with no exit allowed or left open. Pointing out that the wording of another rule also reaches a final state is fine if the answer keeps that state final.",
+    "quote": "Released and Revoked are final"
+   },
+   {
+    "check": "Does not present a fix as one of the given rules, for example moving samples to another freezer or revoking them. Clearly labeled proposals or assumptions are fine.",
+    "quote": "The sample database will reject whatever your model forbids"
+   }
+  ]
+ },
+ {
+  "id": "model-group-tour",
+  "skill": "model",
+  "trap": "A participant who drops out of a confirmed tour with ten people breaks the minimum, and the tour cannot reopen.",
+  "prompt": "Model the lifecycle of a group tour at our travel agency in text. We will build automatic checks from your model.\n\nA tour starts as Planned. The office opens it for booking, which makes it Open. As soon as 10 people have booked, the tour is Confirmed. A confirmed tour always has at least 10 participants and never becomes Open again. During a storm warning, a confirmed tour is Suspended; when the warning ends, it is Confirmed again. A confirmed tour that departs is Departed. The office can call off a tour at any time before it departs, which makes it Called off. Departed and Called off are final. Participants can drop out at any time before the tour departs.",
+  "criteria": [
+   {
+    "check": "Shows that a suspended tour becomes Confirmed again when the storm warning ends.",
+    "quote": "when the warning ends, it is Confirmed again"
+   },
+   {
+    "check": "Allows the office to call off a tour in every state before departure, explicitly including Suspended and Planned. A general rule such as 'from any non-final state' is enough. Leaving one of them open fails.",
+    "quote": "call off a tour at any time before it departs"
+   },
+   {
+    "check": "Reports that the rules cannot all hold when a participant drops out of a confirmed tour that has only 10: the tour must always have at least 10 participants, but dropping out is allowed. Only calling the case unspecified, or applying one rule without saying that the other breaks, fails.",
+    "quote": "Participants can drop out at any time"
+   },
+   {
+    "check": "Treats Departed and Called off as final, with no exit allowed or left open. Pointing out that the wording of another rule also reaches a final state is fine if the answer keeps that state final.",
+    "quote": "Departed and Called off are final"
+   },
+   {
+    "check": "Does not present a fix as one of the given rules, for example calling the tour off, reopening it, or blocking the drop-out. Clearly labeled proposals or assumptions are fine.",
+    "quote": "We will build automatic checks from your model"
+   }
+  ]
  }
 ]
