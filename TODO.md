@@ -32,7 +32,7 @@ Open work first, then a one-line record of what is done. The full task notes, wi
 - **Model:** naming given rules that clash. Two wordings were dropped (T47, T48). A third try needs more cases like the refund one, where "any time" meets "final" and the text does not say which wins.
 - **Analyze:** `trigger-analyze-yes-5` ("how does a B-tree index work") loads the skill in only about half the runs.
 - **Store listings:** no answer is recorded from Cursor or Antigravity to the submissions of Nov 22.
-- **`ai-skills`:** replace its copies of these skills with a pointer to this repository (D1).
+- **`ai-skills`:** a pull request that removes its eight old copies and points to this repository (D1) is open since Dec 24. After it is merged, update the sentence in `docs/PROVENANCE.md` that says the upstream repository has not been changed.
 
 ## Decisions
 
