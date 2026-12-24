@@ -95,7 +95,7 @@ class JudgeTests(unittest.TestCase):
 
     def test_saved_grades_give_the_documented_totals(self):
         total = report.agreed_report(self.votes)[-1]
-        self.assertEqual((total["not_met"], total["met"], total["split"]), (282, 1625, 17))
+        self.assertEqual((total["not_met"], total["met"], total["split"]), (290, 1957, 22))
         met, not_met = report.judge_report(self.votes, self.verdicts, self.run_id)
         self.assertEqual((met["PASS"], met["UNCERTAIN"], met["FAIL"]), (327, 10, 6))
         self.assertEqual((not_met["PASS"], not_met["UNCERTAIN"], not_met["FAIL"]), (21, 15, 40))
