@@ -10,6 +10,7 @@ on:
         options:
           - behavior-hard.json
           - behavior-conflicts.json
+          - behavior-design.json
           - behavior-heldout.json
           - behavior-smoke.json
       cases:

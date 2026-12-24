@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       rows:
-        description: File in docs/eval-runs with answers to hard or conflict cases; empty for the labeled set
+        description: File in docs/eval-runs with answers to hard, conflict or design cases; empty for the labeled set
         type: string
         default: ''
 permissions:

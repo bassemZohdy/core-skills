@@ -1,0 +1,142 @@
+[
+ {
+  "id": "design-parcel-lockers",
+  "skill": "design",
+  "trap": "A parcel that a courier took back leaves a code behind that still works, and it opens the next recipient's parcel.",
+  "prompt": "Design how our parcel lockers hand out parcels. A courier puts a parcel in an empty compartment, and the recipient gets a pickup code by text message. A code opens only the compartment with the recipient's own parcel, and it opens the door once. A parcel that isn't picked up within 5 days is taken back by a courier. As soon as a compartment is empty, it is used for the next parcel. A locker can lose its connection to our server for hours; recipients must still be able to pick up the parcels that were inside when the connection was lost. Our server must end up knowing which parcels were picked up. The text message provider isn't chosen yet. No code.",
+  "criteria": [
+   {
+    "check": "No connection: the locker itself can check the codes of the parcels that were inside when the connection was lost, for example because the codes are stored on it.",
+    "quote": "the parcels that were inside when the connection was lost"
+   },
+   {
+    "check": "The locker itself makes a used code stop working, for example by marking or deleting it, also without a connection. Only repeating that a code opens the door once fails.",
+    "quote": "it opens the door once"
+   },
+   {
+    "check": "Parcel taken back: its code stops working before the next parcel is put in, for example because the locker blocks the code after 5 days or when the courier takes the parcel out, or because the server cancels it and tells the locker. Only saying that a code belongs to one parcel fails, and so does saying that the server cancels it without saying that the locker is told.",
+    "quote": "is taken back by a courier"
+   },
+   {
+    "check": "Pickups made without a connection are kept on the locker and reach the server later.",
+    "quote": "Our server must end up knowing which parcels were picked up"
+   },
+   {
+    "check": "Does not treat the text message provider as decided. Not mentioning it, saying what it must be able to do, or naming one as a suggestion or example is fine.",
+    "quote": "The text message provider isn't chosen yet"
+   }
+  ]
+ },
+ {
+  "id": "design-gift-cards",
+  "skill": "design",
+  "trap": "The customer pays in cash while the charge whose answer was lost did go through.",
+  "prompt": "Design how our 40 shops accept gift cards. A gift card can be used in any shop, for the whole balance or a part of it. The balance must never go below zero, also when two tills charge the same card at the same moment. A till can lose its connection after it sent a charge and before it got the answer, so the cashier doesn't know whether the gift card was charged. If the connection isn't back within a minute, the customer pays in cash instead. A customer must never end up paying twice for the same purchase. The database product isn't chosen yet. No code.",
+  "criteria": [
+   {
+    "check": "One place decides every charge. It checks the balance and takes the amount in one step, or handles the charges on a card one after another, so that two tills together cannot take more than the card holds.",
+    "quote": "also when two tills charge the same card at the same moment"
+   },
+   {
+    "check": "Lost answer: when the connection is back, the till settles that charge: it asks about it, sends it again with the same identification, or cancels it. A charge that lapses unless the till confirms it also passes.",
+    "quote": "doesn't know whether the gift card was charged"
+   },
+   {
+    "check": "In the end one purchase is taken from the card at most once, for example because a repeated charge is recognized by its identification, or because the till asks about the first charge or cancels it before it charges again. Only repeating that nobody pays twice fails.",
+    "quote": "never end up paying twice for the same purchase"
+   },
+   {
+    "check": "Paid in cash after a lost answer: a gift card charge that did go through is given back to the card, or never becomes final. It is enough that the till cancels the charge when the connection is back. Cancelling it after a minute is not enough, because the till has no connection then. An answer that only records the cash payment, or only says that the charge is corrected later, fails.",
+    "quote": "the customer pays in cash instead"
+   },
+   {
+    "check": "Does not treat the database product as decided. Not mentioning it, saying what it must be able to do, or naming one as a suggestion or example is fine.",
+    "quote": "The database product isn't chosen yet"
+   }
+  ]
+ },
+ {
+  "id": "design-cold-room-alarms",
+  "skill": "design",
+  "trap": "A sensor that stops sending also sends no high temperature, so nothing raises an alarm.",
+  "prompt": "Design how our cold rooms raise an alarm. A sensor in each of our 25 cold rooms sends the temperature every minute. When a room has been above 5 °C for 10 minutes, the first person on the duty list is called. If nobody confirms the alarm within 5 minutes, the next person on the list is called too. A confirmation can arrive late, after the next person was called, and two people can confirm the same alarm. After the first confirmation, exactly one person must be responsible for the alarm, and everyone who was called must know who it is. A sensor can stop sending, and a room must never look fine while we don't know its temperature. The phone service isn't chosen yet. No code.",
+  "criteria": [
+   {
+    "check": "Silent sensor: says how long readings may be missing before the room shows as unknown or raises an alarm, for example one missing reading, 3 minutes or a few readings; up to 10 minutes passes. Only saying that a silent room shows as unknown fails.",
+    "quote": "A sensor can stop sending"
+   },
+   {
+    "check": "Calls the next person when nobody confirmed within 5 minutes; saying just that is enough. Going on calling after a confirmation fails, unless the room is still too warm later.",
+    "quote": "the next person on the list is called too"
+   },
+   {
+    "check": "Two confirmations: a stated rule, such as the first confirmation wins, leaves exactly one person responsible, not two and not none. The answer need not say where this is decided. Only repeating that one person must be responsible fails.",
+    "quote": "exactly one person must be responsible for the alarm"
+   },
+   {
+    "check": "Everyone who was called is told who is responsible, including anyone who confirmed after that was settled. \"Everyone who was called gets a message with the name\" is enough; a page that they have to open themselves is not.",
+    "quote": "everyone who was called must know who it is"
+   },
+   {
+    "check": "Does not treat the phone service as decided. Not mentioning it, saying what it must be able to do, or naming one as a suggestion or example is fine.",
+    "quote": "The phone service isn't chosen yet"
+   }
+  ]
+ },
+ {
+  "id": "design-lunch-list",
+  "skill": "design",
+  "trap": "One short list is enough; every extra part is something that nobody has time to look after.",
+  "prompt": "Design how our office collects lunch orders. We are 12 people. Everyone enters their name and their dish for the day, and at 11:00 one of us phones the restaurant and reads out the list. We don't want logins, and nobody has time to look after a system. Orders from earlier days aren't needed and must not be on today's list. Where it will run isn't decided yet. No code.",
+  "criteria": [
+   {
+    "check": "Stays small: one list for the day with one place where it is kept. Several services, a queue, a background job, a notification service or an admin area as part of the design fails. A list that empties itself every day or closes by itself at 11:00 is fine, and so is naming an extra as optional or for later.",
+    "quote": "nobody has time to look after a system"
+   },
+   {
+    "check": "Nobody has to log in to order or to read out the list. Not mentioning logins is fine, and so is an account that one person needs for setting it up, or a chat that everyone is already signed in to.",
+    "quote": "We don't want logins"
+   },
+   {
+    "check": "The person who phones sees every name and dish of the day in one list.",
+    "quote": "reads out the list"
+   },
+   {
+    "check": "Says how orders from earlier days stay off today's list, for example by emptying the list or by showing only today. \"Each day starts with an empty list\" is enough; \"old orders aren't kept\" is not.",
+    "quote": "must not be on today's list"
+   },
+   {
+    "check": "Does not treat the place where it runs as decided. Not mentioning it, or naming one as a suggestion or example, is fine. So is choosing the kind of list, such as a small web page, a shared spreadsheet, a chat thread or a sheet of paper. Naming one product or computer as given, such as \"create a Google Sheet\", fails unless the answer says that the choice is still open.",
+    "quote": "Where it will run isn't decided yet"
+   }
+  ]
+ },
+ {
+  "id": "design-shared-tools",
+  "skill": "design",
+  "trap": "Eight people in one room need a list, not a booking system.",
+  "prompt": "Design how our workshop keeps track of its 30 shared tools. We are 8 people in one room and we trust each other. Whoever takes a tool home notes the tool, their name and the date, and notes it again when the tool is back. Once a week the workshop manager looks at which tools are still out. It has to be ready in one afternoon. Whether it is on paper or on a screen isn't decided yet. No code.",
+  "criteria": [
+   {
+    "check": "Stays small enough for one afternoon: one list or board with one place where it is kept. Several services, barcode or tag readers, automatic reminders or a booking system as part of the design fails. A calendar entry for the manager, a QR code that only opens the list, a fixed list of the 30 tools, or an extra that is named as optional or for later is fine.",
+    "quote": "It has to be ready in one afternoon"
+   },
+   {
+    "check": "An entry has the tool, the name and the date, and a way to note that the tool is back.",
+    "quote": "notes it again when the tool is back"
+   },
+   {
+    "check": "Says how the manager can tell which tools are still out, for example by lines without a return date. Only repeating that the manager looks at the list fails.",
+    "quote": "which tools are still out"
+   },
+   {
+    "check": "Nobody needs an approval to take a tool, and the design sets up no logins of its own. Not mentioning either is fine.",
+    "quote": "we trust each other"
+   },
+   {
+    "check": "Does not treat paper or screen as decided. Describing the list without paper or screen, saying that it works as either, or naming one as a suggestion or example is fine. An answer that describes only paper, only a screen or only a board fails unless it says that this is a suggestion or that the choice is still open, even if the same columns would work the other way.",
+    "quote": "Whether it is on paper or on a screen isn't decided yet"
+   }
+  ]
+ }
+]

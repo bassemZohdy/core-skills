@@ -6,8 +6,8 @@ Updated 2026-12-24. Open work is in [TODO.md](TODO.md), results are in [docs/EVA
 
 - Eleven skills, plugin `reasoning-skills`, version `0.1.2`, everything on `main`.
 - Unreleased: Specify names agreed rules that conflict. It needs the next version number to reach installed copies.
-- T45 waits for someone other than Claude to label 24 answers. Then run `python scripts/eval-report.py labels "LABELS-20261222: ..."` and restate the judge results in `docs/EVALS.md`.
-- The maintainer's priority (Dec 22): make progress, keep everything pushed, leave release work for last.
+- T45 waits for someone other than Claude to label 24 answers. Then run `python scripts/eval-report.py labels "LABELS-20261222: 1Y 2N ..."` and restate the judge results in `docs/EVALS.md`. The maintainer has a private copy of the labeling page on claude.ai, "Label the test answers", which saves every tap: read its database collection `labels-20261222` (documents `q01` to `q24`, field `answer`: Y, N or U).
+- The maintainer's priority (Dec 22): make progress, keep everything pushed, leave release work for last. The labels and a release are what is left, and both need the maintainer.
 
 ## Rules
 
@@ -20,15 +20,16 @@ Updated 2026-12-24. Open work is in [TODO.md](TODO.md), results are in [docs/EVA
 
 1. Write the cases first, in a fixture under `tests/fixtures/`. Every check quotes the words of the prompt that ask for it. Set the pass mark before the run and write it down.
 2. To compare a trial wording with the current skill, add `tests/fixtures/candidate-<skill>.json` with `{"replace": [["old text", "new text"]]}`. Delete it when the text goes into the skill.
-3. Start `openrouter-execution-pilot.yml` by hand: choose the fixture, and optionally case ids and arms (`full-skill,candidate`). Each case takes 5 requests per arm; 40 requests took under 20 minutes. Run the current skill on older cases again too, so both sides are from the same day. Start a third run only when the first has finished: the workflow keeps just one waiting.
+3. Start `openrouter-execution-pilot.yml` by hand: choose the fixture, and optionally case ids and arms (`full-skill,candidate`). Each case takes 5 requests per arm, and a request takes half a minute to a minute. Run the current skill on older cases again too, so both sides are from the same day. Start a third run only when the first has finished: the workflow keeps just one waiting.
 4. Save the rows in `docs/eval-runs/`. Run `scripts/eval-report.py` with `format`, then `blind`, give two separate graders only the `for-grader` folder, then `score`.
 5. Do not tune a wording on cases whose answers you have read. Test it on new ones.
+6. Start a trial only from a failure that shows up in more than one case. The Design trial (T49) came from a single case, and the new cases turned out too easy to decide anything.
 
 ## Known weak spots
 
 - On two older cases, Specify's new step left a settled rule open in 5 of 10 answers. On four new cases it did so in none of 20.
 - Model misses about half of the clashes between a rule and an allowed event. Two wordings against it were tested and dropped on Dec 24, because both made the skill doubt a plainly allowed transition in the refund case.
-- Full-skill Design answers often run past the word limit and miss the late-callback question in `design-seat-holds`.
+- Design answers run past a 300-word limit in 16 of 35 cases (Dec 24), 10 of them by 30 words or fewer. In `design-seat-holds` some leave out what happens after a late callback, or the check that stops two customers at once. A wording against this was tested and dropped on Dec 24.
 - `trigger-analyze-yes-5` loads Analyze in about half the runs.
 - Jev is a usable first check for Specify answers, but not for Model or Design ([numbers](docs/EVALS.md#judges)).
 - All graders so far are Claude, and Claude wrote the cases.

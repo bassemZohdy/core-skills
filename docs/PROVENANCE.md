@@ -11,7 +11,7 @@ The original eight skills in `plugin/skills/` were migrated from [`bassemZohdy/a
 | Comparison method | Git blob hashes of each `SKILL.md` (and `LICENSE`) against this repository at `7849588`; checked 2026-11-11 |
 | Result at `7849588` | All eight skills and `LICENSE` identical to upstream |
 
-The upstream repository has not been changed by this migration.
+The migration did not change the upstream repository. On 2026-12-24 its copies of these eight skills were removed (`db9114e`), and its README now points here. The compared versions stay in its Git history.
 
 ## Per-skill record
 

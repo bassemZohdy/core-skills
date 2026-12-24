@@ -23,7 +23,7 @@ REQUEST_TIMEOUT = 180
 TEMPERATURE = 0.7
 REPEATS = 5
 FIXTURES = ("behavior-smoke.json", "behavior-heldout.json", "behavior-hard.json",
-            "behavior-conflicts.json")
+            "behavior-conflicts.json", "behavior-design.json")
 END_MARKER = "END"
 BASE = "Carry out the user request accurately and concisely."
 # Format only, identical in every arm; it must not hint at any expected answer.

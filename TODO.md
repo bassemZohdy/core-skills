@@ -2,7 +2,7 @@
 
 Open work first, then a one-line record of what is done. The full task notes, with what was run and why, are in [the version of Dec 23, 2026](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/TODO.md). Results are in [docs/EVALS.md](docs/EVALS.md).
 
-**Progress:** [█████████████████████████████░] 48/49 (97%) · P0 5/5 · P1 17/18 · P2 21/21 · P3 5/5
+**Progress:** [█████████████████████████████░] 49/50 (98%) · P0 5/5 · P1 18/19 · P2 21/21 · P3 5/5
 
 ## P1 — Open
 
@@ -20,13 +20,12 @@ Open work first, then a one-line record of what is done. The full task notes, wi
 - **Model:** naming given rules that clash. Two wordings were dropped (T47, T48). A third try needs more cases like the refund one, where "any time" meets "final" and the text does not say which wins.
 - **Analyze:** `trigger-analyze-yes-5` ("how does a B-tree index work") loads the skill in only about half the runs.
 - **Store listings:** no answer is recorded from Cursor or Antigravity to the submissions of Nov 22.
-- **`ai-skills`:** replace its copies of these skills with a pointer to this repository (D1).
 
 ## Decisions
 
 | # | Decision |
 | --- | --- |
-| D1 | `core-skills` is the canonical home of these skills (Nov 11, 2026). |
+| D1 | `core-skills` is the canonical home of these skills (Nov 11, 2026). The old copies in `ai-skills` were removed on Dec 24, 2026. |
 | D2 | Superseded: the Claude manifest had no `version` until Dec 5, 2026. It is now pinned and equal to the Codex and Antigravity versions. |
 | D3 | `define` is an on-demand skill with a real trigger, not an always-on guard. |
 | D4 | Keep the generic skill names; the plugin namespace separates them. Collisions are described in `docs/INSTALL.md`. |
@@ -60,6 +59,7 @@ Open work first, then a one-line record of what is done. The full task notes, wi
 - [x] **T46** Decide what to keep and release.
 - [x] **T47** Test a step that makes Model report given rules which cannot all hold. Dropped: it helped on new cases and harmed an older one ([result](docs/EVALS.md#model-and-rules-that-cannot-all-hold)).
 - [x] **T48** Test a second wording for the same gap, with four lifecycle cases. Dropped: it missed two of five marks, one of them the same harm as T47 ([result](docs/EVALS.md#model-and-rules-that-cannot-all-hold)).
+- [x] **T49** Test a Design wording that follows every named failure to its end, with five new cases. Dropped: it missed three of five marks, and the current skill already does this in most of the new cases ([result](docs/EVALS.md#design-and-failures-followed-to-their-end)).
 
 ## P2 — Done: skill content, packaging, checker and CI
 
