@@ -29,4 +29,5 @@ Updated 2026-12-23. Open work is in [TODO.md](TODO.md), results are in [docs/EVA
 - On two older cases, Specify's new step left a settled rule open in 5 of 10 answers. On four new cases it did so in none of 20.
 - Full-skill Design answers often run past the word limit and miss the late-callback question in `design-seat-holds`.
 - `trigger-analyze-yes-5` loads Analyze in about half the runs.
+- Jev is a usable first check for Specify answers, but not for Model or Design ([numbers](docs/EVALS.md#judges)).
 - All graders so far are Claude, and Claude wrote the cases.
