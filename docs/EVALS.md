@@ -5,7 +5,7 @@ How the skills are tested and what came out. Raw rows are in `docs/eval-runs/`.
 | Question | Tool | Cases |
 | --- | --- | --- |
 | Does the host load the right skill? | `claude plugin eval` | 179 trigger cases in `plugin/evals/` |
-| Does the skill improve the answer? | `claude plugin eval`; the free executor | 22 behavior cases in `plugin/evals/`; 21 cases in `tests/fixtures/behavior-*.json` with several checks each |
+| Does the skill improve the answer? | `claude plugin eval`; the free executor | 22 behavior cases in `plugin/evals/`; 25 cases in `tests/fixtures/behavior-*.json` with several checks each |
 | Can a small model do the grading? | Laya and Jev pilots | 112 labeled answers in `tests/fixtures/judge-labels.json` |
 
 - **Behavior cases** (two per skill): a realistic prompt aimed at something a default model may get wrong, an LLM-judged `criteria` grader, and a `skill-fired` grader.
