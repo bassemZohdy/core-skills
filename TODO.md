@@ -2,7 +2,7 @@
 
 Open work first, then a one-line record of what is done. The full task notes, with what was run and why, are in [the version of Dec 23, 2026](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/TODO.md). Results are in [docs/EVALS.md](docs/EVALS.md).
 
-**Progress:** [█████████████████████████████░] 47/49 (95%) · P0 5/5 · P1 16/18 · P2 21/21 · P3 5/5
+**Progress:** [█████████████████████████████░] 48/49 (97%) · P0 5/5 · P1 17/18 · P2 21/21 · P3 5/5
 
 ## P1 — Open
 
@@ -12,21 +12,12 @@ Open work first, then a one-line record of what is done. The full task notes, wi
   - Done Dec 23: Jev measured on these runs. It passes 9 of 179 Specify failures but 16 of 35 Model failures, so it stays advisory.
   - Open, needs a person: the labels are Claude's alone. Someone else has to label `docs/labeling/label-20261222.html` (24 yes/no questions) and paste its `LABELS-20261222:` line to Claude.
   - Done when: the second labels are compared with the first, reported per sampling group, and the judge results are restated against them.
-- [ ] **T48** Test a second wording that makes Model report given rules which cannot all hold, without the harm of T47.
-  - Ready Dec 24: the wording in `tests/fixtures/candidate-model.json`, and four new lifecycle cases in `behavior-conflicts.json`. `model-lab-samples` and `model-group-tour` have a real clash; `model-party-permit` and `model-shop-returns` have none. A separate agent that saw only the rules found both real clashes. It also read "any time" against "final" as a clash in the other two, so their texts now say that final has priority.
-  - Run, approved Dec 24: 60 free requests. 40 for the new cases (current skill and trial, five answers each), 20 with the trial only on `model-parking-permits`, `model-warehouse-orders`, `model-refund-request` and `model-project-membership`.
-  - Pass mark, set before the run, for the trial answers. A cut-off answer counts as not met.
-    1. At least 15 of 20 name the clash (lab samples, group tour, parking permits, warehouse orders), and at least 5 more than with the current skill.
-    2. At least 17 of the 20 answers to the new cases keep both settled lifecycle rules (the permission reaches every state that is not final, and final states stay final), and at most 2 fewer than with the current skill.
-    3. At most 2 of the 10 answers to the cases without a clash report one.
-    4. On `model-refund-request`, at least 4 of 5 allow withdrawal wherever the rules do and at least 3 of 5 keep the final states final.
-    5. On the new cases, at least as many answers meet every check as with the current skill.
-  - Done when: the runs are graded by two blind graders. If all marks are met, the maintainer decides whether the wording goes into the skill; otherwise it is dropped and the trial file deleted.
 
 ## Later, not scheduled
 
 - **Release `0.1.2`:** the version is on `main`, but there is no `v0.1.2` tag or GitHub release. Parked by the maintainer on Dec 22. The Specify rule-conflict check came after it and needs the next version number.
 - **Specify on Claude:** the rule-conflict check has only been tested on one free model. A Claude run is billed and needs approval.
+- **Model:** naming given rules that clash. Two wordings were dropped (T47, T48). A third try needs more cases like the refund one, where "any time" meets "final" and the text does not say which wins.
 - **Analyze:** `trigger-analyze-yes-5` ("how does a B-tree index work") loads the skill in only about half the runs.
 - **Store listings:** no answer is recorded from Cursor or Antigravity to the submissions of Nov 22.
 - **`ai-skills`:** replace its copies of these skills with a pointer to this repository (D1).
@@ -68,6 +59,7 @@ Open work first, then a one-line record of what is done. The full task notes, wi
 - [x] **T44** Broaden and separate behavior from routing.
 - [x] **T46** Decide what to keep and release.
 - [x] **T47** Test a step that makes Model report given rules which cannot all hold. Dropped: it helped on new cases and harmed an older one ([result](docs/EVALS.md#model-and-rules-that-cannot-all-hold)).
+- [x] **T48** Test a second wording for the same gap, with four lifecycle cases. Dropped: it missed two of five marks, one of them the same harm as T47 ([result](docs/EVALS.md#model-and-rules-that-cannot-all-hold)).
 
 ## P2 — Done: skill content, packaging, checker and CI
 
