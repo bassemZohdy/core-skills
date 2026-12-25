@@ -10,7 +10,7 @@ claude plugin install reasoning-skills@reasoning-skills
 claude plugin list
 ```
 
-Expect: the plugin is `enabled`, and eleven `skills/<name>/SKILL.md` files exist under `<config>/plugins/cache/reasoning-skills/reasoning-skills/<version>/`. The version shown is the one in the Claude manifest, now `0.1.3`. To see the registered names in a session, run `claude -p --plugin-dir ./plugin --output-format stream-json --verbose --max-turns 1 "ok"` and read the `skills` list in the `init` event: eleven `reasoning-skills:<name>` entries and no bare `plan` or `review`.
+Expect: the plugin is `enabled`, and eleven `skills/<name>/SKILL.md` files exist under `<config>/plugins/cache/reasoning-skills/reasoning-skills/<version>/`. The version shown is the one in the Claude manifest, now `0.1.4`. To see the registered names in a session, run `claude -p --plugin-dir ./plugin --output-format stream-json --verbose --max-turns 1 "ok"` and read the `skills` list in the `init` event: eleven `reasoning-skills:<name>` entries and no bare `plan` or `review`.
 
 ## Codex
 
@@ -21,7 +21,7 @@ codex plugin add reasoning-skills@reasoning-skills
 codex plugin list
 ```
 
-Expect: `reasoning-skills@reasoning-skills` shows `installed, enabled` at version `0.1.3`, and eleven `skills/<name>/SKILL.md` files under `<CODEX_HOME>/plugins/cache/reasoning-skills/reasoning-skills/0.1.3/` (no icon since 0.1.1; it lives in `branding/` for listing uploads). Invoking a skill (`$plan`) needs a signed-in Codex, which a scratch home does not have; run `codex exec '$plan ...'` in your real config, then run `codex plugin remove` and `codex plugin marketplace remove` to undo it.
+Expect: `reasoning-skills@reasoning-skills` shows `installed, enabled` at version `0.1.4`, and eleven `skills/<name>/SKILL.md` files under `<CODEX_HOME>/plugins/cache/reasoning-skills/reasoning-skills/0.1.4/` (no icon since 0.1.1; it lives in `branding/` for listing uploads). Invoking a skill (`$plan`) needs a signed-in Codex, which a scratch home does not have; run `codex exec '$plan ...'` in your real config, then run `codex plugin remove` and `codex plugin marketplace remove` to undo it.
 
 ## Record
 
@@ -38,3 +38,5 @@ Write the date, host versions, source used (local path or GitHub), and the resul
 | 2026-12-24 | Claude Code 2.1.358 and Codex 0.180.0, on Linux | GitHub `bassemZohdy/core-skills` at 01bb3aa | installed, enabled, 0.1.2, 11 skills |
 | 2026-12-24 | Claude Code 2.1.358 | local clone, moved from the first 0.1.2 (1c902bc) to 0.1.3 | `claude plugin marketplace update` and `claude plugin update`: from 0.1.2 to 0.1.3, 11 skills, the new Specify step is there. With the new text under the old number it reported "already at the latest version" and kept the old text |
 | 2026-12-24 | Codex 0.180.0 | local clone, moved the same way | stayed at 0.1.2 until `codex plugin add` was run again, then 0.1.3, 11 skills, the new Specify step is there |
+| 2026-12-25 | Claude Code 2.1.358 | local clone, moved from 0.1.3 (0685917) to 0.1.4 | `claude plugin marketplace update` and `claude plugin update`: from 0.1.3 to 0.1.4, 11 skills, the new Model step is there |
+| 2026-12-25 | Codex 0.180.0 | local clone, moved the same way | `codex plugin add` run again: 0.1.4, 11 skills, the new Model step is there |

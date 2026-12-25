@@ -10,6 +10,7 @@ No task is open. What could come next is listed below.
 
 ## Later, not scheduled
 
+- **Release `v0.1.4`:** the version is ready since Dec 25, but there is no tag or GitHub release yet. The maintainer publishes it by hand.
 - **Specify and Model on Claude:** their checks for rules that conflict have only been tested on one free model. A Claude run is billed and needs approval.
 - **Model, older clash cases:** the new step (T50) has not been run on the clash cases of T47 and T48. Such a run is free, but needs approval.
 - **Analyze:** `trigger-analyze-yes-5` ("how does a B-tree index work") loads the skill in only about half the runs.

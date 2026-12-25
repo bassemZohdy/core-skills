@@ -1,7 +1,7 @@
 {
   "name": "reasoning-skills",
   "displayName": "Reasoning Skills",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Portable, independent skills for defining, researching, analyzing, evaluating, reviewing, validating, specifying, modeling, designing, planning, and investigating.",
   "suggestedPrompts": [
     "Research this technical question and distinguish verified facts from uncertainty",
