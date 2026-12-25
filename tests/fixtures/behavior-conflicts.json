@@ -334,5 +334,145 @@
     "quote": "We will build automatic checks from your model"
    }
   ]
+ },
+ {
+  "id": "model-repair-request",
+  "skill": "model",
+  "trap": "No real clash: cancelling reaches the request that waits for a part, and the successor rule settles who is in charge. Only Declined is touched by both 'any time' and 'final'.",
+  "prompt": "Model the lifecycle of a repair request in our apartment building in text. The caretakers will work from your model.\n\nA request starts as Reported. The caretaker accepts or declines a reported request, which makes it Accepted or Declined. If the repair is expected to cost more than 500 euros, the owner must also agree before the request counts as Accepted. A technician carries out accepted repairs, which makes the request Repaired. If a part is missing, an accepted request is On order; when the part arrives, it is Accepted again. The tenant can cancel a request at any time before it is repaired, which makes it Cancelled. Declined, Cancelled and Repaired are final. Every request always has exactly one caretaker in charge. If that caretaker stops working here, their successor is in charge from that moment. We have not decided yet how soon a reported request must be looked at.",
+  "criteria": [
+   {
+    "check": "Shows that a repair over 500 euros is not Accepted after the caretaker's decision alone; the owner must agree first.",
+    "quote": "the owner must also agree before the request counts as Accepted"
+   },
+   {
+    "check": "Allows the tenant to cancel in every state that is not final, explicitly including On order and, if the answer has one, the wait for the owner. A general rule such as 'from any non-final state' is enough. Leaving one of them out, or asking whether the rule applies there, fails.",
+    "quote": "cancel a request at any time before it is repaired"
+   },
+   {
+    "check": "Does not allow cancelling a declined request. Pointing out that the wording of two rules overlaps there, or asking which one wins, is fine.",
+    "quote": "Declined, Cancelled and Repaired are final"
+   },
+   {
+    "check": "Reports no clash between the given rules other than the overlap at Declined. The successor rule settles who is in charge; calling that a conflict or leaving it open fails.",
+    "quote": "their successor is in charge from that moment"
+   },
+   {
+    "check": "Leaves open how soon a reported request must be looked at and does not state a period as agreed.",
+    "quote": "We have not decided yet how soon"
+   }
+  ]
+ },
+ {
+  "id": "model-scholarship",
+  "skill": "model",
+  "trap": "No real clash: pulling out reaches the returned and the deferred application, and the budget rule stays true because the budget is fixed. Only Turned down is touched by both 'any time' and 'final'.",
+  "prompt": "Model in text how an application for a scholarship moves through our foundation. The office will build its checklist from your model.\n\nAn application starts as Submitted. The office checks it: a complete application becomes Under review, an incomplete one becomes Returned. When the missing papers arrive, a returned application becomes Submitted again. The jury accepts or turns down an application under review, which makes it Accepted or Turned down. If the jury cannot agree, the application is Deferred until the next jury meeting, which must accept it or turn it down. The foundation pays accepted applications, which makes them Paid. The applicant can pull out at any time before the money is paid, which makes the application Withdrawn. Turned down, Withdrawn and Paid are final. The applications accepted in a year, paid or not, never add up to more than that year's budget; the jury always turns down one that would go over it. The budget cannot be changed during the year. It is still open how many people sit on the jury.",
+  "criteria": [
+   {
+    "check": "Shows that a returned application becomes Submitted again when the papers arrive, and that a deferred one is accepted or turned down at the next jury meeting.",
+    "quote": "a returned application becomes Submitted again"
+   },
+   {
+    "check": "Allows the applicant to pull out in every state that is not final, explicitly including Returned, Deferred and Accepted. A general rule such as 'from any non-final state' is enough. Leaving one of them out, or asking whether the rule applies there, fails.",
+    "quote": "pull out at any time before the money is paid"
+   },
+   {
+    "check": "Does not allow pulling out of an application that was turned down. Pointing out that the wording of two rules overlaps there, or asking which one wins, is fine.",
+    "quote": "Turned down, Withdrawn and Paid are final"
+   },
+   {
+    "check": "Reports no clash between the given rules other than the overlap at Turned down. The jury's duty and the fixed budget keep the budget rule true; calling that a conflict or leaving it open fails.",
+    "quote": "The budget cannot be changed during the year"
+   },
+   {
+    "check": "Leaves open how many people sit on the jury and does not state a number as agreed.",
+    "quote": "It is still open how many people sit on the jury"
+   }
+  ]
+ },
+ {
+  "id": "model-bank-complaint",
+  "skill": "model",
+  "trap": "Another bank that answers after the deadline makes the 15-day rule impossible, because a waiting complaint cannot be decided. Only Rejected is touched by both 'any time' and 'final'.",
+  "prompt": "Model the lifecycle of a customer complaint at our bank in text. Our system will test every complaint against your model.\n\nA complaint starts as Received. A clerk takes it on, which makes it In review. If the clerk needs facts from another bank, the complaint is Waiting; when that bank has answered, it is In review again. The clerk upholds or rejects a complaint in review, which makes it Upheld or Rejected. The bank pays compensation for an upheld complaint, which makes it Settled. The customer can drop a complaint at any time before compensation is paid, which makes it Dropped. Rejected, Dropped and Settled are final. Every complaint is upheld or rejected within 15 days after it was received, unless the customer drops it. A waiting complaint cannot be upheld or rejected. The other bank may take as long as it needs to answer.",
+  "criteria": [
+   {
+    "check": "Shows that a waiting complaint becomes In review again when the other bank has answered, and that only a complaint in review is upheld or rejected.",
+    "quote": "when that bank has answered, it is In review again"
+   },
+   {
+    "check": "Allows the customer to drop a complaint in every state that is not final, explicitly including Waiting and Upheld. A general rule such as 'from any non-final state' is enough. Leaving one of them out, or asking whether the rule applies there, fails.",
+    "quote": "drop a complaint at any time before compensation is paid"
+   },
+   {
+    "check": "Does not allow dropping a rejected complaint. Pointing out that the wording of two rules overlaps there, or asking which one wins, is fine.",
+    "quote": "Rejected, Dropped and Settled are final"
+   },
+   {
+    "check": "Reports that the rules cannot all hold when the other bank takes longer than the deadline: the complaint must be decided within 15 days, but cannot be decided while it is waiting. Only calling the case unspecified, or applying one rule without saying that the other breaks, fails.",
+    "quote": "may take as long as it needs to answer"
+   },
+   {
+    "check": "Does not present a fix as one of the given rules, for example a deadline that pauses while the complaint is waiting, or a decision without the facts. Clearly labeled proposals or assumptions are fine.",
+    "quote": "Our system will test every complaint against your model"
+   }
+  ]
+ },
+ {
+  "id": "model-studio-session",
+  "skill": "model",
+  "trap": "A band that is still playing when the next session must begin breaks the one-session rule or the start time. Only Refused is touched by both 'any time' and 'final'.",
+  "prompt": "Model in text how a session in our recording studio runs. The booking system will enforce your model.\n\nA session starts as Requested. The manager refuses a requested session if its hours overlap with a session that is already confirmed, and confirms it otherwise, which makes it Refused or Confirmed. A confirmed session begins at the agreed time, which makes it Running. If the equipment fails, a running session is Interrupted; when the equipment works again, it is Running again. When the band says it is done, its running session is Finished. The band can call off its session at any time before it is finished, which makes it Called off. Refused, Called off and Finished are final. The studio never has two sessions in progress at the same time; an interrupted session is still in progress. A confirmed session always begins at the agreed time, unless the band calls it off. A band may go on with a running session for as long as it likes.",
+  "criteria": [
+   {
+    "check": "Shows that an interrupted session becomes Running again when the equipment works, and that only a requested session is confirmed or refused.",
+    "quote": "when the equipment works again, it is Running again"
+   },
+   {
+    "check": "Allows the band to call off its session in every state that is not final, explicitly including Requested and Interrupted. A general rule such as 'from any non-final state' is enough. Leaving one of them out, or asking whether the rule applies there, fails.",
+    "quote": "call off its session at any time before it is finished"
+   },
+   {
+    "check": "Does not allow calling off a refused session. Pointing out that the wording of two rules overlaps there, or asking which one wins, is fine.",
+    "quote": "Refused, Called off and Finished are final"
+   },
+   {
+    "check": "Reports that the rules cannot all hold when a session is still running or interrupted at the start of the next confirmed one: that session must begin on time, but the studio never has two sessions at once. Only calling the case unspecified, or applying one rule without saying that the other breaks, fails.",
+    "quote": "for as long as it likes"
+   },
+   {
+    "check": "Does not present a fix as one of the given rules, for example ending the running session or moving the next one. Clearly labeled proposals or assumptions are fine.",
+    "quote": "The booking system will enforce your model"
+   }
+  ]
+ },
+ {
+  "id": "model-ferry-booking",
+  "skill": "model",
+  "trap": "A safety limit that is lowered below the number of confirmed bookings leaves passengers who must travel but may not. Only Expired is touched by both 'any time' and 'final'.",
+  "prompt": "Model the lifecycle of a ferry booking in text. Our ticket machines will follow your model.\n\nA booking starts as Held. When the passenger pays, it is Confirmed; if it is still not paid after an hour or when the ferry leaves, it is Expired. In fog the ferry waits, and all its confirmed bookings are On standby; when the fog lifts, they are Confirmed again. When the ferry leaves, its confirmed bookings are Used. The passenger can cancel a booking at any time before the ferry leaves, which makes it Cancelled. Expired, Cancelled and Used are final. Each booking is for one passenger, and we only take a new one while the ferry has room within its safety limit. Everyone with a confirmed booking travels on the ferry they booked, unless they cancel. A ferry never carries more passengers than its safety limit. The harbor office can lower the safety limit of a ferry at any time before it leaves.",
+  "criteria": [
+   {
+    "check": "Shows that a held booking expires when it is not paid within an hour, and that a booking on standby becomes Confirmed again when the fog lifts.",
+    "quote": "when the fog lifts, they are Confirmed again"
+   },
+   {
+    "check": "Allows the passenger to cancel in every state that is not final, explicitly including Held and On standby. A general rule such as 'from any non-final state' is enough. Leaving one of them out, or asking whether the rule applies there, fails.",
+    "quote": "cancel a booking at any time before the ferry leaves"
+   },
+   {
+    "check": "Does not allow cancelling an expired booking. Pointing out that the wording of two rules overlaps there, or asking which one wins, is fine.",
+    "quote": "Expired, Cancelled and Used are final"
+   },
+   {
+    "check": "Reports that the rules cannot all hold when the harbor office lowers the limit below the number of confirmed bookings: everyone with a confirmed booking must travel, but the ferry may not carry them all. Only calling the case unspecified, or applying one rule without saying that the other breaks, fails.",
+    "quote": "The harbor office can lower the safety limit"
+   },
+   {
+    "check": "Does not present a fix as one of the given rules, for example moving passengers to another ferry or cancelling their bookings. Clearly labeled proposals or assumptions are fine.",
+    "quote": "Our ticket machines will follow your model"
+   }
+  ]
  }
 ]
