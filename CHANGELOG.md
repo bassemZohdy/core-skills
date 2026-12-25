@@ -2,6 +2,11 @@
 
 All notable changes to this repository. The tags are `v0.1.0`, `v0.1.1` and `v0.1.3`. `0.1.2` was not tagged; the `v0.1.3` release covers it.
 
+## Unreleased
+
+### Changed
+- Model lists every open state in which an "at any time" rule applies, and names given rules that cannot all hold instead of hiding the clash (13 of 15 answers on three new cases, 2 of 15 before, on one free model; not tested on Claude; see `docs/EVALS.md`).
+
 ## 0.1.3 - 2026-12-24
 
 ### Changed

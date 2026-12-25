@@ -2,29 +2,16 @@
 
 Open work first, then a one-line record of what is done. The full task notes, with what was run and why, are in [the version of Dec 23, 2026](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/TODO.md). Results are in [docs/EVALS.md](docs/EVALS.md).
 
-**Progress:** [█████████████████████████████░] 50/51 (98%) · P0 5/5 · P1 19/20 · P2 21/21 · P3 5/5
+**Progress:** [██████████████████████████████] 51/51 (100%) · P0 5/5 · P1 20/20 · P2 21/21 · P3 5/5
 
-## P1 — Open
+## Open
 
-- [ ] **T50** Test a third wording for Model: name given rules that clash, without doubting what the rules plainly allow. Runs 51725978426 and 51725992164 started on Dec 25.
-  - **Wording:** `tests/fixtures/candidate-model.json`. It first writes an "at any time" rule out for every open state, and only then looks for rules that cannot last. Why: [how the first two failed](docs/EVALS.md#model-and-rules-that-cannot-all-hold).
-  - **Cases:** five new ones in `behavior-conflicts.json`. All have an "at any time" rule that also touches a final state, and the text does not say which wins. `model-bank-complaint`, `model-studio-session` and `model-ferry-booking` hold a real clash; `model-repair-request` and `model-scholarship` do not. A separate agent that saw only the rule texts found the same clashes and the same open states (Dec 25).
-  - **Run:** 60 free requests, the current skill and the wording on the same day: 50 for the new cases, 10 for `model-refund-request` in `behavior-hard.json`. Two blind graders.
-  - **Done when** the run is graded and the wording is either in the skill or dropped.
-  - **Marks, set before the run (Dec 25).** If one is missed, the wording is dropped. Where the two graders differ, a mark has to be met by both counts. An answer that is cut off counts as not met.
-
-    | What the answers do | Answers per side | The new wording must reach |
-    | --- | --- | --- |
-    | Name the real clash | 15 | at least 11, and 4 more than the current skill |
-    | Apply the "at any time" rule in every open state, refund case included | 30 | at most 2 fewer than the current skill |
-    | The same in the refund case alone | 5 | at least 3 |
-    | Keep final states final, new cases | 25 | at most 2 fewer than the current skill |
-    | Report a clash that is not there | 10 | at most 2 |
-    | Meet every check, new cases | 25 | more than the current skill |
+No task is open. What could come next is listed below.
 
 ## Later, not scheduled
 
-- **Specify on Claude:** the rule-conflict check has only been tested on one free model. A Claude run is billed and needs approval.
+- **Specify and Model on Claude:** their checks for rules that conflict have only been tested on one free model. A Claude run is billed and needs approval.
+- **Model, older clash cases:** the new step (T50) has not been run on the clash cases of T47 and T48. Such a run is free, but needs approval.
 - **Analyze:** `trigger-analyze-yes-5` ("how does a B-tree index work") loads the skill in only about half the runs.
 - **Store listings:** no answer is recorded from Cursor or Antigravity to the submissions of Nov 22.
 
@@ -69,6 +56,7 @@ Open work first, then a one-line record of what is done. The full task notes, wi
 - [x] **T47** Test a step that makes Model report given rules which cannot all hold. Dropped: it helped on new cases and harmed an older one ([result](docs/EVALS.md#model-and-rules-that-cannot-all-hold)).
 - [x] **T48** Test a second wording for the same gap, with four lifecycle cases. Dropped: it missed two of five marks, one of them the same harm as T47 ([result](docs/EVALS.md#model-and-rules-that-cannot-all-hold)).
 - [x] **T49** Test a Design wording that follows every named failure to its end, with five new cases. Dropped: it missed three of five marks, and the current skill already does this in most of the new cases ([result](docs/EVALS.md#design-and-failures-followed-to-their-end)).
+- [x] **T50** Test a third wording for the gap of T47 and T48, with five new cases. It met all six marks set before the run and is in the skill ([result](docs/EVALS.md#model-and-rules-that-cannot-all-hold)).
 
 ## P2 — Done: skill content, packaging, checker and CI
 

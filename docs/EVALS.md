@@ -5,7 +5,7 @@ How the skills are tested and what came out. Raw rows are in `docs/eval-runs/`.
 | Question | Tool | Cases |
 | --- | --- | --- |
 | Does the host load the right skill? | `claude plugin eval` | 179 trigger cases in `plugin/evals/` |
-| Does the skill improve the answer? | `claude plugin eval`; the free executor | 22 behavior cases in `plugin/evals/`; 30 cases in `tests/fixtures/behavior-*.json` with several checks each |
+| Does the skill improve the answer? | `claude plugin eval`; the free executor | 22 behavior cases in `plugin/evals/`; 35 cases in `tests/fixtures/behavior-*.json` with several checks each |
 | Can a small model do the grading? | Laya and Jev pilots | 112 labeled answers in `tests/fixtures/judge-labels.json` |
 
 - **Behavior cases** (two per skill): a realistic prompt aimed at something a default model may get wrong, an LLM-judged `criteria` grader, and a `skill-fired` grader.
@@ -105,9 +105,28 @@ Without help, answers apply one of two conflicting rules and say nothing. Three 
 
 ### Model and rules that cannot all hold
 
-Two trial steps for Model were tested on Dec 24 and **both were dropped**: they name far more clashes, but in the refund case they put a plainly allowed withdrawal in doubt.
+Model tends to miss that a rule which must always hold can be broken later by something that another rule allows. Three wordings against this were tested on Dec 24 and 25. **The third met every mark and is in the skill.** The first two were dropped: they name far more clashes, but in the refund case they put a plainly allowed withdrawal in doubt. "Current Model" in the tables is the skill before this change.
 
-**First wording.** It asked, for every allowed event, whether each rule that must always hold is still true, and to report the rules that clash instead of narrowing one. Two blind graders agreed on all checks of the 48 graded new answers.
+**Third wording, in the skill since Dec 25.** It first writes an "at any time" rule out for every open state, and only then looks for rules that cannot last. Five new cases were written for it. All have an "at any time" rule that also touches a final state, without saying which wins. Three hold a real clash (bank complaint, studio session, ferry booking) and two do not (repair request, scholarship). Both sides ran on the same day, and no answer was cut off.
+
+| Answers | Current Model | With the third wording | Mark set before the run |
+| --- | --- | --- | --- |
+| Three new cases with a clash: name it | 2 of 15 | **13 of 15** | at least 11, and 4 more: met |
+| All six cases: apply the "at any time" rule in every open state | 21 of 30 | 27 of 30 | at most 2 fewer than current: met |
+| `model-refund-request` alone: the same | 2 of 5 | 5 of 5 | at least 3: met |
+| Five new cases: keep final states final | 25 of 25 | 25 of 25 | at most 2 fewer than current: met |
+| Two new cases without a clash: report one | 1 of 10 | 2 of 10 | at most 2: met, with nothing to spare |
+| Five new cases: meet every check | 9 of 25 | **19 of 25** | more than current: met |
+
+- **The harm of the first two did not come back.** All five refund answers allow the withdrawal from Needs attention, and four of them model the wait for the manager as a state.
+- **The refund case swings a lot by itself.** With the current skill, 4 or 5 of 5 answers allowed the withdrawal on Dec 22, but only 2 of 5 on Dec 25. The first two wordings were compared with the answers of Dec 22, so part of their harm may have been chance.
+- **Still weak:** only 1 of 5 answers on `model-studio-session` meets every check. Three leave out calling off a requested or interrupted session, and two miss that a session which runs over blocks the next one. Both false alarms are on `model-repair-request`: they say that a rule breaks until a successor is named, although the rules say that the successor takes over at that moment.
+- **No mark was set for this:** 3 of 5 refund answers keep final states final, against 4 of 5. The other two ask whether a rejected request can still be withdrawn, which the checks of the five new cases allow.
+- **Cost:** about a third more output tokens (1,979 against 1,467 per answer) and 149 more prompt tokens. 5 of 30 answers run past 300 words, against 2.
+- **Not tested:** the clash cases of the first two tests with this wording, and Claude as the executor.
+- Two blind graders agreed on all 310 checks. One free model, five answers per case, and Claude wrote the wording, the cases and the grades. Runs 51725978426 (new cases) and 51725992164 (refund case); all grades are in `blind-grades-51725978426.jsonl`.
+
+**First wording, dropped.** It asked, for every allowed event, whether each rule that must always hold is still true, and to report the rules that clash instead of narrowing one. Two blind graders agreed on all checks of the 48 graded new answers.
 
 | Answers | Current Model | With the trial step | Mark set before the run |
 | --- | --- | --- | --- |
@@ -124,7 +143,7 @@ Two trial steps for Model were tested on Dec 24 and **both were dropped**: they 
 - One model, five answers per case, and Claude wrote the wording, the cases and the grades. Runs 51522541987 (new cases) and 51522553385 (older cases); all grades are in `blind-grades-51522541987.jsonl`.
 - The dropped text, placed before "Walk through discriminating examples": "**Check each rule against each change.** For every event or action that the rules allow, ask whether each rule that must always hold is still true afterwards. For example, “every locker has an owner” breaks when “accounts can be closed at any time” is applied to an owner. When a rule breaks, name the event and the rules that cannot all hold, and leave the choice to whoever owns them. Do not make the break disappear by narrowing a rule, exempting a state, or calling the case merely unspecified. It is not a contradiction when a rule states its own exception, or when two rules cover different events; model those as settled." The output line also asked for contradictions, or "none found".
 
-**Second wording.** It checked only rules that must hold the whole time, and said that settled transitions are not reopened. Four new lifecycle cases were written for it: two with a clash (lab samples, group tour) and two without (party permit, shop returns). Where the two graders differ, both counts are given.
+**Second wording, dropped.** It checked only rules that must hold the whole time, and said that settled transitions are not reopened. Four new lifecycle cases were written for it: two with a clash (lab samples, group tour) and two without (party permit, shop returns). Where the two graders differ, both counts are given.
 
 | Answers | Current Model | With the second wording | Mark set before the run |
 | --- | --- | --- | --- |
@@ -136,7 +155,7 @@ Two trial steps for Model were tested on Dec 24 and **both were dropped**: they 
 | `model-refund-request`: keep final states final | 3 of 5 | 3 of 5 | at least 3: met |
 
 - **The harm is narrow but it came back.** All five refund answers left out or questioned withdrawal from Needs attention. On `model-shop-returns`, which has the same structure but says that final wins over every other rule, all five were right. The doubt seems to spread from "any time" against "final" when the text does not settle it. A separate agent that saw only the rules also called that wording a clash.
-- **The two wordings fail in different ways** (the saved answers, read again on Dec 25). With the first, three of the five refund answers list the withdrawal from Needs attention and then question it. With the second, four leave it out of the list, and none models the wait for the manager as a state, which all five do with the current skill. So the check seems to take room from the model itself, not only to spread doubt. The third wording (T50 in [TODO.md](../TODO.md)) is built on this.
+- **The two wordings fail in different ways** (the saved answers, read again on Dec 25). With the first, three of the five refund answers list the withdrawal from Needs attention and then question it. With the second, four leave it out of the list, and none models the wait for the manager as a state, which all five did with the current skill on Dec 22 (one of five on Dec 25). So the check seems to take room from the model itself, not only to spread doubt. The third wording is built on this.
 - **Weak spots in the comparison:** the current skill's refund answers are from Dec 22 and were not run again on the same day. Its parking and warehouse answers are from the first test, graded again here. Two trial answers on `model-warehouse-orders` were cut off at 4,000 tokens (one with the current skill) and count as not met.
 - The graders differ on 2 of 290 checks of the 58 new answers. One model, five answers per case, and Claude wrote the wording, the cases and the grades. Runs 51581616619 (new cases), 51581627295 and 51585875816 (older cases); all grades are in `blind-grades-51581616619.jsonl`.
 - The dropped text, in the same place: "**Check that standing rules stay true.** Some rules must hold the whole time, such as “every locker has an owner”. Meeting such a rule once, at creation or approval, does not keep it true later. For each one, look for an allowed event that would make it false, such as an owner closing their account. If the rules give no way to keep it true, report that they cannot all hold, name the event and the rules, and leave the choice to whoever owns them. Do not narrow a rule to hide this. The check does not reopen what the rules settle: a permission that applies “at any time” covers every state that is not final, and a final state stays final." The output line also asked for given rules that cannot all hold.
@@ -183,7 +202,7 @@ Both were measured on the same 112 labeled answers: 86 that meet the requirement
 - **What it misses:** answers that say the right thing in one place and undo it in another, for example a stated rule that later appears as undecided. All seven false passes of Dec 23 are of this kind. On Model, 9 of 16 are one check: an archived project with no members cannot have a lead.
 - **Still no gate.** The mark set before the Dec 23 runs was at most 1 in 20 failures passed. Jev met it with nothing to spare (7 of 153), and those answers are all Specify; over all skills it passes 1 in 8.
 - Jev runs and the answers they judged: 50954337585 on 50948091050; 51331009021 on 51237846817; 51331095244 on 50959682128; 51331182188 on 51058055397; 51331273271 on 51061725759; 51331344459 on 51069048491. The five of Dec 23 used 211,688 input tokens, under one US cent.
-- **There are now enough real failures, but few kinds.** The thirteen blind-graded runs up to Dec 24 hold 2,269 single checks: the graders agree on 290 as not met and 1,957 as met, and split on 22. The failures cover 34 different checks, and 99 of them come from two (naming the conflict in `specify-cancellation-notes` and in `specify-message-retention`), so report results per check as well.
+- **There are now enough real failures, but few kinds.** The fifteen blind-graded runs up to Dec 25 hold 2,579 single checks: the graders agree on 323 as not met and 2,234 as met, and split on 22. The failures cover 42 different checks, and 99 of them come from two (naming the conflict in `specify-cancellation-notes` and in `specify-message-retention`), so report results per check as well.
 - **The Claude graders are mostly consistent, which does not make them right.** Fifty-nine answers were graded again by new graders in a later batch: 273 of 280 checks kept their verdict. The 7 that changed are all on Model, mostly on whether an answer presents its own exemption as a given rule, and on how clearly it has to say that rules clash. All graders are Claude and use the same rubric.
 - **No person has checked Claude's grading.** Every label in the judge set and every blind grade is Claude's. The maintainer closed the task for a second opinion on Dec 24 (D7 in `TODO.md`). The page for it is kept: `docs/labeling/label-20261222.html` asks a person 24 yes/no questions; `key-20261222.json` maps the numbers back and should not be opened first. The sample is weighted toward disputed checks (6 where the Claude graders disagree, 8 where Jev contradicts both, 5 met and 5 unmet where all agree), so report it per group, not as one accuracy. `python scripts/eval-report.py labels "LABELS-20261222: ..."` does that: per group, how often each grader and Jev side with the person.
 - Run Laya locally with the versions pinned in its workflow: `bash scripts/fetch-laya-pilot.sh /tmp/laya-pilot`, then `python scripts/laya-pilot.py /tmp/laya-pilot`.
