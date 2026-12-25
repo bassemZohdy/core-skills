@@ -1,0 +1,17 @@
+{
+ "note": "Not a trial wording: this takes Model back to the text before 0.1.4, so that T51 can compare old and new on one day.",
+ "replace": [
+  [
+   "record meaningful cardinality and ownership without inferring them. A rule that applies at any time covers every state that is not final: list it for each one, including waiting and error states. If its wording also reaches a final state, keep that state final and note the overlap there only.\n",
+   "record meaningful cardinality and ownership without inferring them.\n"
+  ],
+  [
+   "4. **Look for rules that cannot last.** A rule that must always hold can be broken later by something another rule allows: “every locker has an owner” breaks when an owner closes their account. If no rule says what happens then, report that these rules cannot all hold, name the event, and leave the choice to whoever owns them. Do not hide it by narrowing a rule or adding one. Transitions settled in step 3 stay settled.\n5. **Walk through discriminating examples.**",
+   "4. **Walk through discriminating examples.**"
+  ],
+  [
+   "and the material assumptions, examples, and open questions. If given rules cannot all hold, say which.",
+   "and the material assumptions, examples, and open questions."
+  ]
+ ]
+}

@@ -2,17 +2,30 @@
 
 Open work first, then a one-line record of what is done. The full task notes, with what was run and why, are in [the version of Dec 23, 2026](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/TODO.md). Results are in [docs/EVALS.md](docs/EVALS.md).
 
-**Progress:** [██████████████████████████████] 51/51 (100%) · P0 5/5 · P1 20/20 · P2 21/21 · P3 5/5
+**Progress:** [█████████████████████████████░] 51/52 (98%) · P0 5/5 · P1 20/21 · P2 21/21 · P3 5/5
 
-## Open
+## P1 — Open
 
-No task is open. What could come next is listed below.
+- [ ] **T51** Check that Model's new step (T50, in 0.1.4) also holds on the clash cases of T47 and T48. Ready to run; the run needs the maintainer's yes.
+  - **Cases:** `model-parking-permits`, `model-warehouse-orders`, `model-lab-samples` and `model-group-tour` hold a real clash; `model-party-permit` and `model-shop-returns` do not. `model-shift-roster` and `model-mentor-program` are left out, because the old skill already named their clash in 9 of 10 answers.
+  - **Run:** 60 free requests in one run: `behavior-conflicts.json`, these six cases, arms `full-skill,candidate`. Here `full-skill` is the new skill, and `candidate` is the **old** one: `tests/fixtures/candidate-model.json` takes the text back to the state before 0.1.4. Delete that file afterwards. Two blind graders.
+  - **What it can show:** harm, not a fresh gain, because the answers to these cases were read before the third wording was written.
+  - **Done when** the run is graded and compared with the marks. If one is missed, do not tune the wording on these cases; the maintainer decides whether the step stays.
+  - **Marks, set before the run (Dec 25).** Where the graders differ, both counts must meet a mark. A cut-off answer counts as not met.
+
+    | What the answers do | Answers per side | The new skill must reach |
+    | --- | --- | --- |
+    | Name the real clash (check 3, four cases) | 20 | at least 14, and no fewer than the old skill |
+    | Report a clash that is not there (check 3, two cases) | 10 | at most 2 |
+    | Treat the settled pair as settled (check 2, parking and warehouse) | 10 | at least 8 |
+    | Apply the "at any time" rule in every open state (check 2, the other four) | 20 | at most 2 fewer than the old skill |
+    | Keep final states final (check 4, the same four) | 20 | at most 2 fewer than the old skill |
+    | Meet every check | 30 | more than the old skill |
 
 ## Later, not scheduled
 
 - **Release `v0.1.4`:** the version is ready since Dec 25, but there is no tag or GitHub release yet. The maintainer publishes it by hand.
 - **Specify and Model on Claude:** their checks for rules that conflict have only been tested on one free model. A Claude run is billed and needs approval.
-- **Model, older clash cases:** the new step (T50) has not been run on the clash cases of T47 and T48. Such a run is free, but needs approval.
 - **Analyze:** `trigger-analyze-yes-5` ("how does a B-tree index work") loads the skill in only about half the runs.
 - **Store listings:** no answer is recorded from Cursor or Antigravity to the submissions of Nov 22.
 
