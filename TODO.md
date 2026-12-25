@@ -10,7 +10,6 @@ No task is open. What could come next is listed below.
 
 ## Later, not scheduled
 
-- **Release `v0.1.3`:** the version is on `main` since Dec 24, but there is no tag or GitHub release yet. The maintainer publishes it by hand. `0.1.2` was never tagged, so the release text covers both.
 - **Specify on Claude:** the rule-conflict check has only been tested on one free model. A Claude run is billed and needs approval.
 - **Model:** naming given rules that clash. Two wordings were dropped (T47, T48). A third try needs more cases like the refund one, where "any time" meets "final" and the text does not say which wins.
 - **Analyze:** `trigger-analyze-yes-5` ("how does a B-tree index work") loads the skill in only about half the runs.
