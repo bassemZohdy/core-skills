@@ -6,12 +6,12 @@ Open work first, then a one-line record of what is done. The full task notes, wi
 
 ## P1 — Open
 
-- [ ] **T50** Test a third wording for Model: name given rules that clash, without doubting what the rules plainly allow. Ready to run; the run needs the maintainer's yes.
+- [ ] **T50** Test a third wording for Model: name given rules that clash, without doubting what the rules plainly allow. Runs 51725978426 and 51725992164 started on Dec 25.
   - **Wording:** `tests/fixtures/candidate-model.json`. It first writes an "at any time" rule out for every open state, and only then looks for rules that cannot last. Why: [how the first two failed](docs/EVALS.md#model-and-rules-that-cannot-all-hold).
   - **Cases:** five new ones in `behavior-conflicts.json`. All have an "at any time" rule that also touches a final state, and the text does not say which wins. `model-bank-complaint`, `model-studio-session` and `model-ferry-booking` hold a real clash; `model-repair-request` and `model-scholarship` do not. A separate agent that saw only the rule texts found the same clashes and the same open states (Dec 25).
   - **Run:** 60 free requests, the current skill and the wording on the same day: 50 for the new cases, 10 for `model-refund-request` in `behavior-hard.json`. Two blind graders.
   - **Done when** the run is graded and the wording is either in the skill or dropped.
-  - **Marks, set before the run (Dec 25).** If one is missed, the wording is dropped:
+  - **Marks, set before the run (Dec 25).** If one is missed, the wording is dropped. Where the two graders differ, a mark has to be met by both counts. An answer that is cut off counts as not met.
 
     | What the answers do | Answers per side | The new wording must reach |
     | --- | --- | --- |
