@@ -29,7 +29,7 @@ Updated 2026-12-25. Open work is in [TODO.md](TODO.md), results are in [docs/EVA
 ## Known weak spots
 
 - On two older cases, Specify's new step left a settled rule open in 5 of 10 answers. On four new cases it did so in none of 20.
-- Model's new step names 13 of 15 clashes on three new cases (2 of 15 before). It has not been run on the older clash cases. In `model-studio-session` three of five answers still leave out an allowed transition, and in `model-repair-request` two of five report a clash that the rules settle.
+- Model's new step names 13 of 15 clashes on three new cases (2 of 15 before) and 18 of 20 on four older ones (8 of 20 before). In `model-studio-session` three of five answers still leave out an allowed transition, and in `model-repair-request` two of five report a clash that the rules settle.
 - Design answers run past a 300-word limit in 16 of 35 cases (Dec 24), 10 of them by 30 words or fewer. In `design-seat-holds` some leave out what happens after a late callback, or the check that stops two customers at once. A wording against this was tested and dropped on Dec 24.
 - `trigger-analyze-yes-5` loads Analyze in about half the runs.
 - Jev is a usable first check for Specify answers, but not for Model or Design ([numbers](docs/EVALS.md#judges)).

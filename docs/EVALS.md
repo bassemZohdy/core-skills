@@ -123,8 +123,23 @@ Model tends to miss that a rule which must always hold can be broken later by so
 - **Still weak:** only 1 of 5 answers on `model-studio-session` meets every check. Three leave out calling off a requested or interrupted session, and two miss that a session which runs over blocks the next one. Both false alarms are on `model-repair-request`: they say that a rule breaks until a successor is named, although the rules say that the successor takes over at that moment.
 - **No mark was set for this:** 3 of 5 refund answers keep final states final, against 4 of 5. The other two ask whether a rejected request can still be withdrawn, which the checks of the five new cases allow.
 - **Cost:** about a third more output tokens (1,979 against 1,467 per answer) and 149 more prompt tokens. 5 of 30 answers run past 300 words, against 2.
-- **Not tested:** the clash cases of the first two tests with this wording, and Claude as the executor.
+- **Not tested:** Claude as the executor.
 - Two blind graders agreed on all 310 checks. One free model, five answers per case, and Claude wrote the wording, the cases and the grades. Runs 51725978426 (new cases) and 51725992164 (refund case); all grades are in `blind-grades-51725978426.jsonl`.
+
+**The same wording on six older cases (Dec 25, after 0.1.4).** The old and the new skill ran on the same day. This can show harm, but not a fresh gain, because the answers to these cases were read before the wording was written. No harm shows, and every mark is met. Where the two graders differ, both counts are given.
+
+| Answers | Before 0.1.4 | Since 0.1.4 | Mark set before the run |
+| --- | --- | --- | --- |
+| Four cases with a clash: name it | 8 of 20 | 18 of 20 | at least 14, and no fewer than before: met |
+| Two cases without a clash: report one | 0 of 10 | 0 of 10 | at most 2: met |
+| Parking and warehouse: treat the settled pair as settled | 10 of 10 | 10 of 10 | at least 8: met |
+| Four lifecycle cases: apply the "at any time" rule in every open state | 15 of 20 | 18 or 17 of 20 | at most 2 fewer than before: met |
+| Four lifecycle cases: keep final states final | 20 of 20 | 19 of 20 | at most 2 fewer than before: met |
+| Six cases: meet every check | 15 of 30 | 24 or 23 of 30 | more than before: met |
+
+- Most of the gain is in `model-parking-permits` (names the clash in 5 of 5, before 1 of 5) and `model-warehouse-orders` (3 of 5, before 0 of 5).
+- **Still weak:** some answers list a transition and then ask whether it is allowed. The old skill does this too.
+- Output tokens: 1,661 against 1,509 per answer. The graders differ on 1 of 300 checks. Run 51784941285; in its files `full-skill` is the new skill and `candidate` is the **old** one. Grades are in `blind-grades-51784941285.jsonl`.
 
 **First wording, dropped.** It asked, for every allowed event, whether each rule that must always hold is still true, and to report the rules that clash instead of narrowing one. Two blind graders agreed on all checks of the 48 graded new answers.
 
@@ -202,7 +217,7 @@ Both were measured on the same 112 labeled answers: 86 that meet the requirement
 - **What it misses:** answers that say the right thing in one place and undo it in another, for example a stated rule that later appears as undecided. All seven false passes of Dec 23 are of this kind. On Model, 9 of 16 are one check: an archived project with no members cannot have a lead.
 - **Still no gate.** The mark set before the Dec 23 runs was at most 1 in 20 failures passed. Jev met it with nothing to spare (7 of 153), and those answers are all Specify; over all skills it passes 1 in 8.
 - Jev runs and the answers they judged: 50954337585 on 50948091050; 51331009021 on 51237846817; 51331095244 on 50959682128; 51331182188 on 51058055397; 51331273271 on 51061725759; 51331344459 on 51069048491. The five of Dec 23 used 211,688 input tokens, under one US cent.
-- **There are now enough real failures, but few kinds.** The fifteen blind-graded runs up to Dec 25 hold 2,579 single checks: the graders agree on 323 as not met and 2,234 as met, and split on 22. The failures cover 42 different checks, and 99 of them come from two (naming the conflict in `specify-cancellation-notes` and in `specify-message-retention`), so report results per check as well.
+- **There are now enough real failures, but few kinds.** The sixteen blind-graded runs up to Dec 25 hold 2,879 single checks: the graders agree on 347 as not met and 2,509 as met, and split on 23. The failures cover 45 different checks, and 99 of them come from two (naming the conflict in `specify-cancellation-notes` and in `specify-message-retention`), so report results per check as well.
 - **The Claude graders are mostly consistent, which does not make them right.** Fifty-nine answers were graded again by new graders in a later batch: 273 of 280 checks kept their verdict. The 7 that changed are all on Model, mostly on whether an answer presents its own exemption as a given rule, and on how clearly it has to say that rules clash. All graders are Claude and use the same rubric.
 - **No person has checked Claude's grading.** Every label in the judge set and every blind grade is Claude's. The maintainer closed the task for a second opinion on Dec 24 (D7 in `TODO.md`). The page for it is kept: `docs/labeling/label-20261222.html` asks a person 24 yes/no questions; `key-20261222.json` maps the numbers back and should not be opened first. The sample is weighted toward disputed checks (6 where the Claude graders disagree, 8 where Jev contradicts both, 5 met and 5 unmet where all agree), so report it per group, not as one accuracy. `python scripts/eval-report.py labels "LABELS-20261222: ..."` does that: per group, how often each grader and Jev side with the person.
 - Run Laya locally with the versions pinned in its workflow: `bash scripts/fetch-laya-pilot.sh /tmp/laya-pilot`, then `python scripts/laya-pilot.py /tmp/laya-pilot`.

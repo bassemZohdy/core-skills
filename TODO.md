@@ -2,7 +2,7 @@
 
 Open work first, then a one-line record of what is done. The full task notes, with what was run and why, are in [the version of Dec 23, 2026](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/TODO.md). Results are in [docs/EVALS.md](docs/EVALS.md).
 
-**Progress:** [██████████████████████████████] 51/51 (100%) · P0 5/5 · P1 20/20 · P2 21/21 · P3 5/5
+**Progress:** [██████████████████████████████] 52/52 (100%) · P0 5/5 · P1 21/21 · P2 21/21 · P3 5/5
 
 ## Open
 
@@ -12,7 +12,6 @@ No task is open. What could come next is listed below.
 
 - **Release `v0.1.4`:** the version is ready since Dec 25, but there is no tag or GitHub release yet. The maintainer publishes it by hand.
 - **Specify and Model on Claude:** their checks for rules that conflict have only been tested on one free model. A Claude run is billed and needs approval.
-- **Model, older clash cases:** the new step (T50) has not been run on the clash cases of T47 and T48. Such a run is free, but needs approval.
 - **Analyze:** `trigger-analyze-yes-5` ("how does a B-tree index work") loads the skill in only about half the runs.
 - **Store listings:** no answer is recorded from Cursor or Antigravity to the submissions of Nov 22.
 
@@ -58,6 +57,7 @@ No task is open. What could come next is listed below.
 - [x] **T48** Test a second wording for the same gap, with four lifecycle cases. Dropped: it missed two of five marks, one of them the same harm as T47 ([result](docs/EVALS.md#model-and-rules-that-cannot-all-hold)).
 - [x] **T49** Test a Design wording that follows every named failure to its end, with five new cases. Dropped: it missed three of five marks, and the current skill already does this in most of the new cases ([result](docs/EVALS.md#design-and-failures-followed-to-their-end)).
 - [x] **T50** Test a third wording for the gap of T47 and T48, with five new cases. It met all six marks set before the run and is in the skill ([result](docs/EVALS.md#model-and-rules-that-cannot-all-hold)).
+- [x] **T51** Check the same wording on six older cases, old skill against new. No harm shows; all six marks are met ([result](docs/EVALS.md#model-and-rules-that-cannot-all-hold)).
 
 ## P2 — Done: skill content, packaging, checker and CI
 
