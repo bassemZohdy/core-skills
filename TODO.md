@@ -6,7 +6,7 @@ Open work first, then a one-line record of what is done. The full task notes, wi
 
 ## P1 — Open
 
-- [ ] **T51** Check that Model's new step (T50, in 0.1.4) also holds on the clash cases of T47 and T48. Ready to run; the run needs the maintainer's yes.
+- [ ] **T51** Check that Model's new step (T50, in 0.1.4) also holds on the clash cases of T47 and T48. Run 51784941285 started on Dec 25.
   - **Cases:** `model-parking-permits`, `model-warehouse-orders`, `model-lab-samples` and `model-group-tour` hold a real clash; `model-party-permit` and `model-shop-returns` do not. `model-shift-roster` and `model-mentor-program` are left out, because the old skill already named their clash in 9 of 10 answers.
   - **Run:** 60 free requests in one run: `behavior-conflicts.json`, these six cases, arms `full-skill,candidate`. Here `full-skill` is the new skill, and `candidate` is the **old** one: `tests/fixtures/candidate-model.json` takes the text back to the state before 0.1.4. Delete that file afterwards. Two blind graders.
   - **What it can show:** harm, not a fresh gain, because the answers to these cases were read before the third wording was written.
