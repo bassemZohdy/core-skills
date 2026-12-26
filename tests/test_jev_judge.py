@@ -48,7 +48,9 @@ class JevJudgeTests(unittest.TestCase):
     def test_every_graded_run_after_the_easy_ones_can_be_judged(self):
         cases = jev.checked_cases()
         for path in sorted(jev.RUNS.glob("blind-grades-*.jsonl")):
-            saved = jev.RUNS / path.name.replace("blind-grades", "openrouter")
+            # Claude runs are saved under their own name, free ones as openrouter-<run>.
+            run = path.name.removeprefix("blind-grades-")
+            saved = jev.RUNS / (run if run.startswith("claude-") else f"openrouter-{run}")
             rows = [json.loads(line) for line in saved.read_text(encoding="utf-8").splitlines()]
             with self.subTest(run=saved.name):
                 self.assertEqual(len(list(jev.answer_requests(rows, cases))), sum(r["finished"] == "stop" for r in rows))
