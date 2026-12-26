@@ -2,15 +2,28 @@
 
 Open work first, then a one-line record of what is done. The full task notes, with what was run and why, are in [the version of Dec 23, 2026](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/TODO.md). Results are in [docs/EVALS.md](docs/EVALS.md).
 
-**Progress:** [██████████████████████████████] 52/52 (100%) · P0 5/5 · P1 21/21 · P2 21/21 · P3 5/5
+**Progress:** [█████████████████████████████░] 52/53 (98%) · P0 5/5 · P1 21/22 · P2 21/21 · P3 5/5
 
-## Open
+## P1 — Open
 
-No task is open. What could come next is listed below.
+- [ ] **T52** Test the rule-conflict steps of Specify (0.1.3) and Model (0.1.4) on Claude, old skill text against current. Billed, about $2 with a stop at $3; approved by the maintainer on Dec 26.
+  - **Run:** `scripts/claude-execution-pilot.py`, Claude Sonnet 5.6 through Claude Code, no tools, three answers per case and side, same prompts as on the free model (60 requests). Specify before is `dfeb8ee^`, Model before is `0685917`.
+  - **Cases:** the four Specify cases and the five Model cases of T50 in `behavior-conflicts.json`, and `model-refund-request`.
+  - **What it can show:** whether the steps help or harm on Claude. Where the old skill already gets all but one answer right, the case is too easy to show a gain.
+  - **Done when** the answers are graded by two blind graders and compared with the marks. If a harm mark is missed, the maintainer decides whether that step stays; nothing is tuned on these cases.
+  - **Marks, set before the run (Dec 26).** Where the graders differ, both counts must meet a mark.
+
+    | What the answers do | Answers per side | Mark |
+    | --- | --- | --- |
+    | Specify: name the real conflict (check 3) | 12 | no fewer than before; a gain is 3 more |
+    | Specify: keep the settled rules settled (check 2) | 12 | at most 1 fewer than before |
+    | Model: name the real clash (check 4, three cases) | 9 | no fewer than before; a gain is 3 more |
+    | Model: apply the "at any time" rule in every open state (check 2, six cases) | 18 | at most 1 fewer than before |
+    | Model: report a clash that is not there (check 4, two cases) | 6 | at most 1 |
+    | Both: meet every check | 30 | no fewer than before |
 
 ## Later, not scheduled
 
-- **Specify and Model on Claude:** their checks for rules that conflict have only been tested on one free model. A Claude run is billed and needs approval.
 - **Analyze:** `trigger-analyze-yes-5` ("how does a B-tree index work") loads the skill in only about half the runs.
 - **Store listings:** no answer is recorded from Cursor or Antigravity to the submissions of Nov 22.
 
