@@ -8,7 +8,8 @@ Updated 2026-12-26. Open work is in [TODO.md](TODO.md), results are in [docs/EVA
 - `0.1.3` (Dec 24) brings Specify's check for agreed rules that conflict. It is published on GitHub as `v0.1.3` (Dec 25) and also covers `0.1.2`, which had no tag. The maintainer does this by hand: a Claude cloud session gets HTTP 403 when it creates a tag or a release, or deletes a branch.
 - `0.1.4` (Dec 25) brings Model's step for rules that cannot last (T50). It has no tag and no GitHub release: the maintainer decided to skip them (Dec 25). Plugin updates come from `main` and do not need them. The next release text should cover `0.1.4` too.
 - T45 is closed without labels from a person (Dec 24): **no person has checked Claude's grading**, and both automatic judges stay advisory. To take it up again, someone other than Claude answers the 24 questions in `docs/labeling/label-20261222.html`. Then run `python scripts/eval-report.py labels "LABELS-20261222: 1Y 2N ..."` and restate the judge results in `docs/EVALS.md`. The maintainer has a private copy of the labeling page on claude.ai, "Label the test answers", which saves every tap: read its database collection `labels-20261222` (documents `q01` to `q24`, field `answer`: Y, N or U).
-- The maintainer's priority (Dec 22): make progress, keep everything pushed, leave release work for last. No task is open; candidates are under "Later" in `TODO.md`.
+- The maintainer's priority (Dec 22): make progress, keep everything pushed, leave release work for last. The two open tasks, T53 and T54 in `TODO.md`, need the maintainer; nothing is urgent.
+- `ai-skills` is archived since Dec 26. Its other skills live in [`open-workflow-skills`](https://github.com/bassemZohdy/open-workflow-skills) and [`sandbox-skills`](https://github.com/bassemZohdy/sandbox-skills), each with its own `TODO.md`. `critical-doc-review` is retired in favor of Review.
 
 ## Rules
 

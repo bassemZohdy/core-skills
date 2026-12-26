@@ -2,15 +2,20 @@
 
 Open work first, then a one-line record of what is done. The full task notes, with what was run and why, are in [the version of Dec 23, 2026](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/TODO.md). Results are in [docs/EVALS.md](docs/EVALS.md).
 
-**Progress:** [██████████████████████████████] 53/53 (100%) · P0 5/5 · P1 22/22 · P2 21/21 · P3 5/5
+**Progress:** [█████████████████████████████░] 53/55 (96%) · P0 5/5 · P1 22/22 · P2 21/23 · P3 5/5
 
-## Open
+## P2 — Open
 
-No task is open. What could come next is listed below.
+Nothing is urgent. Both tasks need the maintainer.
+
+- [ ] **T53** Decide whether Model's step for rules that clash stays. It helps the free model a lot, does nothing measurable on Claude and may add one unneeded question there (T52). Claude recommends keeping it. A narrower wording would need new cases.
+  - **Done when** the decision is in the table below. If the step goes or changes, that is a new version.
+- [ ] **T54** Check the store submissions of Nov 22 to Cursor and Antigravity. No answer is recorded from either.
+  - **Done when** the result is noted in `HANDOFF.md`.
 
 ## Later, not scheduled
 
-- **Model's conflict step (decision for the maintainer):** it helps the free model a lot, does nothing measurable on Claude and may add one unneeded question there (T52). Claude recommends keeping it. A narrower wording would need new cases.
+- **Next release:** its text should cover `0.1.4` too, which has no tag or GitHub release of its own.
 - **Analyze:** `trigger-analyze-yes-5` ("how does a B-tree index work") loads the skill in only about half the runs.
 - **Store listings:** no answer is recorded from Cursor or Antigravity to the submissions of Nov 22.
 
@@ -18,7 +23,7 @@ No task is open. What could come next is listed below.
 
 | # | Decision |
 | --- | --- |
-| D1 | `core-skills` is the canonical home of these skills (Nov 11, 2026). The old copies in `ai-skills` were removed on Dec 24, 2026. |
+| D1 | `core-skills` is the canonical home of these skills (Nov 11, 2026). The old copies in `ai-skills` were removed on Dec 24, 2026, and that repository was archived on Dec 26. |
 | D2 | Superseded: the Claude manifest had no `version` until Dec 5, 2026. It is now pinned and equal to the Codex and Antigravity versions. |
 | D3 | `define` is an on-demand skill with a real trigger, not an always-on guard. |
 | D4 | Keep the generic skill names; the plugin namespace separates them. Collisions are described in `docs/INSTALL.md`. |
