@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to this repository. The tags are `v0.1.0`, `v0.1.1` and `v0.1.3`. `0.1.2` was not tagged; the `v0.1.3` release covers it.
+All notable changes to this repository. The tags are `v0.1.0`, `v0.1.1` and `v0.1.3`. `0.1.2` was not tagged; the `v0.1.3` release covers it. `0.1.4` has no tag or release either.
 
 ## 0.1.4 - 2026-12-25
 
