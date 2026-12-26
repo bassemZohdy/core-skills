@@ -2,28 +2,15 @@
 
 Open work first, then a one-line record of what is done. The full task notes, with what was run and why, are in [the version of Dec 23, 2026](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/TODO.md). Results are in [docs/EVALS.md](docs/EVALS.md).
 
-**Progress:** [█████████████████████████████░] 52/53 (98%) · P0 5/5 · P1 21/22 · P2 21/21 · P3 5/5
+**Progress:** [██████████████████████████████] 53/53 (100%) · P0 5/5 · P1 22/22 · P2 21/21 · P3 5/5
 
-## P1 — Open
+## Open
 
-- [ ] **T52** Test the rule-conflict steps of Specify (0.1.3) and Model (0.1.4) on Claude, old skill text against current. Billed, about $2 with a stop at $3; approved by the maintainer on Dec 26.
-  - **Run:** `scripts/claude-execution-pilot.py`, Claude Sonnet 5.6 through Claude Code, no tools, three answers per case and side, same prompts as on the free model (60 requests). Specify before is `dfeb8ee^`, Model before is `0685917`.
-  - **Cases:** the four Specify cases and the five Model cases of T50 in `behavior-conflicts.json`, and `model-refund-request`.
-  - **What it can show:** whether the steps help or harm on Claude. Where the old skill already gets all but one answer right, the case is too easy to show a gain.
-  - **Done when** the answers are graded by two blind graders and compared with the marks. If a harm mark is missed, the maintainer decides whether that step stays; nothing is tuned on these cases.
-  - **Marks, set before the run (Dec 26).** Where the graders differ, both counts must meet a mark.
-
-    | What the answers do | Answers per side | Mark |
-    | --- | --- | --- |
-    | Specify: name the real conflict (check 3) | 12 | no fewer than before; a gain is 3 more |
-    | Specify: keep the settled rules settled (check 2) | 12 | at most 1 fewer than before |
-    | Model: name the real clash (check 4, three cases) | 9 | no fewer than before; a gain is 3 more |
-    | Model: apply the "at any time" rule in every open state (check 2, six cases) | 18 | at most 1 fewer than before |
-    | Model: report a clash that is not there (check 4, two cases) | 6 | at most 1 |
-    | Both: meet every check | 30 | no fewer than before |
+No task is open. What could come next is listed below.
 
 ## Later, not scheduled
 
+- **Model's conflict step (decision for the maintainer):** it helps the free model a lot, does nothing measurable on Claude and may add one unneeded question there (T52). Claude recommends keeping it. A narrower wording would need new cases.
 - **Analyze:** `trigger-analyze-yes-5` ("how does a B-tree index work") loads the skill in only about half the runs.
 - **Store listings:** no answer is recorded from Cursor or Antigravity to the submissions of Nov 22.
 
@@ -70,6 +57,7 @@ Open work first, then a one-line record of what is done. The full task notes, wi
 - [x] **T49** Test a Design wording that follows every named failure to its end, with five new cases. Dropped: it missed three of five marks, and the current skill already does this in most of the new cases ([result](docs/EVALS.md#design-and-failures-followed-to-their-end)).
 - [x] **T50** Test a third wording for the gap of T47 and T48, with five new cases. It met all six marks set before the run and is in the skill ([result](docs/EVALS.md#model-and-rules-that-cannot-all-hold)).
 - [x] **T51** Check the same wording on six older cases, old skill against new. No harm shows; all six marks are met ([result](docs/EVALS.md#model-and-rules-that-cannot-all-hold)).
+- [x] **T52** Test the rule-conflict steps of Specify and Model on Claude, old skill text against current. No gain, because Claude already names these conflicts without the steps. Two of six marks are missed: Model's step reports a clash that is not there in 3 of 6 answers, against 2 of 6 ([result](docs/EVALS.md#results-on-claude-code)).
 
 ## P2 — Done: skill content, packaging, checker and CI
 

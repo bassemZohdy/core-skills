@@ -1,6 +1,6 @@
 # Handoff
 
-Updated 2026-12-25. Open work is in [TODO.md](TODO.md), results are in [docs/EVALS.md](docs/EVALS.md). The run-by-run notes that used to be here are in [the version of Dec 23](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/HANDOFF.md).
+Updated 2026-12-26. Open work is in [TODO.md](TODO.md), results are in [docs/EVALS.md](docs/EVALS.md). The run-by-run notes that used to be here are in [the version of Dec 23](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/HANDOFF.md).
 
 ## State
 
@@ -12,7 +12,7 @@ Updated 2026-12-25. Open work is in [TODO.md](TODO.md), results are in [docs/EVA
 
 ## Rules
 
-- **Ask before any hosted or billed run,** each time. This covers OpenRouter, Jev, Laya and `claude plugin eval`. All these workflows are manual-only.
+- **Ask before any hosted or billed run,** each time. This covers OpenRouter, Jev, Laya, `claude plugin eval` and `scripts/claude-execution-pilot.py`. All these workflows are manual-only.
 - **OpenRouter:** only `nvidia/nemotron-3.5-super-vl:free`, NVIDIA only, no fallback, zero-price caps. If it refuses or rate-limits, stop and report; do not switch model, provider or billing.
 - **Send only the public synthetic fixtures.** Keys stay in Actions secrets (`OPENROUTER_API_KEY`, `TYPESAFE_API_KEY`). Never print them, copy them into the repository or ask for them in chat. Leave the unused `GROQ_API_KEY` secret alone.
 - **Keep three questions apart:** what a skill makes the model write, whether a grader judges it correctly, and whether the host loads the right skill. Passing CI answers none of them.
@@ -29,7 +29,8 @@ Updated 2026-12-25. Open work is in [TODO.md](TODO.md), results are in [docs/EVA
 ## Known weak spots
 
 - On two older cases, Specify's new step left a settled rule open in 5 of 10 answers. On four new cases it did so in none of 20.
-- Model's new step names 13 of 15 clashes on three new cases (2 of 15 before) and 18 of 20 on four older ones (8 of 20 before). In `model-studio-session` three of five answers still leave out an allowed transition, and in `model-repair-request` two of five report a clash that the rules settle.
+- Model's new step names 13 of 15 clashes on three new cases (2 of 15 before) and 18 of 20 on four older ones (8 of 20 before). In `model-studio-session` three of five answers still leave out an allowed transition, and in `model-repair-request` two of five report a clash that the rules settle. All of this is on the free model.
+- On Claude (Dec 26) neither step shows a gain, because Claude names the conflicts without them. With Model's step, all three answers on `model-repair-request` report the settled clash ([numbers](docs/EVALS.md#results-on-claude-code)). Whether the step stays is the maintainer's decision; Claude recommends keeping it.
 - Design answers run past a 300-word limit in 16 of 35 cases (Dec 24), 10 of them by 30 words or fewer. In `design-seat-holds` some leave out what happens after a late callback, or the check that stops two customers at once. A wording against this was tested and dropped on Dec 24.
 - `trigger-analyze-yes-5` loads Analyze in about half the runs.
 - Jev is a usable first check for Specify answers, but not for Model or Design ([numbers](docs/EVALS.md#judges)).
