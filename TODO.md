@@ -15,6 +15,7 @@ Nothing is urgent. The task needs the maintainer.
 
 - **Next release:** its text should cover `0.1.4` too, which has no tag or GitHub release of its own.
 - **Analyze:** `trigger-analyze-yes-5` ("how does a B-tree index work") loads the skill in only about half the runs.
+- **Labeling (D7):** postponed on Dec 31, 2026 until a core-skills release is near; the 24 questions are in `docs/labeling/label-20261222.html`.
 - **Store listings:** no answer is recorded from Cursor or Antigravity to the submissions of Nov 22.
 
 ## Decisions
@@ -27,7 +28,7 @@ Nothing is urgent. The task needs the maintainer.
 | D4 | Keep the generic skill names; the plugin namespace separates them. Collisions are described in `docs/INSTALL.md`. |
 | D5 | First deferred, then done: submitted to the Claude directory and published there on Dec 15, 2026 as Reasoning Skills. |
 | D6 | Hosted and billed runs are started by hand, each with the maintainer's approval (Dec 22, 2026). |
-| D7 | T45 is closed without labels from a person (Dec 24, 2026). **No person has checked Claude's grading.** Both judges stay advisory, and the labeling page is kept in case someone takes it up later. |
+| D7 | T45 is closed without labels from a person (Dec 24, 2026). **No person has checked Claude's grading.** Both judges stay advisory, and the labeling page is kept in case someone takes it up later. On Dec 31, 2026 the maintainer postponed the labels, because no core-skills release is near. |
 | D8 | Model's step for rules that cannot last (T50, in `0.1.4`) stays as it is (Dec 31, 2026, the maintainer's decision). It helps the free model a lot and shows no gain on Claude, where it may add one unneeded question ([T52](docs/EVALS.md#results-on-claude-code)). |
 
 ## P0 — Done: wrong or contradictory
