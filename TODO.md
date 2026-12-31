@@ -2,14 +2,12 @@
 
 Open work first, then a one-line record of what is done. The full task notes, with what was run and why, are in [the version of Dec 23, 2026](https://github.com/bassemZohdy/core-skills/blob/dfeb8ee/TODO.md). Results are in [docs/EVALS.md](docs/EVALS.md).
 
-**Progress:** [█████████████████████████████░] 53/55 (96%) · P0 5/5 · P1 22/22 · P2 21/23 · P3 5/5
+**Progress:** [█████████████████████████████░] 54/55 (98%) · P0 5/5 · P1 22/22 · P2 22/23 · P3 5/5
 
 ## P2 — Open
 
-Nothing is urgent. Both tasks need the maintainer.
+Nothing is urgent. The task needs the maintainer.
 
-- [ ] **T53** Decide whether Model's step for rules that clash stays. It helps the free model a lot, does nothing measurable on Claude and may add one unneeded question there (T52). Claude recommends keeping it. A narrower wording would need new cases.
-  - **Done when** the decision is in the table below. If the step goes or changes, that is a new version.
 - [ ] **T54** Check the store submissions of Nov 22 to Cursor and Antigravity. No answer is recorded from either.
   - **Done when** the result is noted in `HANDOFF.md`.
 
@@ -30,6 +28,7 @@ Nothing is urgent. Both tasks need the maintainer.
 | D5 | First deferred, then done: submitted to the Claude directory and published there on Dec 15, 2026 as Reasoning Skills. |
 | D6 | Hosted and billed runs are started by hand, each with the maintainer's approval (Dec 22, 2026). |
 | D7 | T45 is closed without labels from a person (Dec 24, 2026). **No person has checked Claude's grading.** Both judges stay advisory, and the labeling page is kept in case someone takes it up later. |
+| D8 | Model's step for rules that cannot last (T50, in `0.1.4`) stays as it is (Dec 31, 2026, the maintainer's decision). It helps the free model a lot and shows no gain on Claude, where it may add one unneeded question ([T52](docs/EVALS.md#results-on-claude-code)). |
 
 ## P0 — Done: wrong or contradictory
 
@@ -87,6 +86,7 @@ Nothing is urgent. Both tasks need the maintainer.
 - [x] **T32** Test the checker.
 - [x] **T33** Extend CI (`.github/workflows/validate.yml`).
 - [x] **T34** Add `.gitattributes` with `* text=auto eol=lf`.
+- [x] **T53** Decide whether Model's step for rules that clash stays. It stays (D8).
 
 ## P3 — Done: docs and repository
 
